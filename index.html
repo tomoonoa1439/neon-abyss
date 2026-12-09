@@ -718,6 +718,9 @@ body.dark .floor{box-shadow:inset 0 0 0 999px rgba(50,0,8,.6)}
 body.dark #dvBanner,body.dark .capnote{display:none}
 body.dark #hud{border-bottom:1px solid #ff3d4e}
 body.dark .hero .t{color:#ff5a4d;text-shadow:0 0 18px #ff1030;letter-spacing:.3em}
+
+.ps-cups{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ps-c{aspect-ratio:1;font-size:24px;border-radius:12px;border:1px solid #b48cff;background:#1a0f2e;padding:0}.ps-c.used{opacity:.55;border-color:#444}
+.gou-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}.gou-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a2e,#ffd36b)}
 </style>
 </head>
 <body>
@@ -2912,12 +2915,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=15;
+const NEWS_VER=16;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#6fa8ff"><b style="color:#6fa8ff">🚨 闇カジノ専用のアクシデント</b><p>闇では、表とは別の事件が起きます。ガサ入れ、サマ師のキリ、闇金のトイチ、支配人の毒杯、用心棒ゴウ、仮面の大富豪。</p></div>
      <div class="rsec"><b>🎚 表カジノに上限</b><p>チップ10万／1回の賭け100万／1回の払い戻し1,000万NOAまで。その先は闇で。カジノ経営は終了し、投資額は全額返金されます。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🕹 NEON ARCADE（新フロア・4ゲーム）</b><p>🚀アビス・ロケット（爆発前に脱出、最大×5000）／💣ボム・パネル（めくるほど倍率アップ）／🔴ネオン・プリンコ（最大×1000）／👑ホロ・スクラッチ（3つそろえば最大1000倍）。最初から遊べます。</p></div>
      <div class="rsec" style="border-color:#c77dff"><b style="color:#c77dff">🐴 ネオン競馬（新ゲーム）</b><p>歌舞伎フロアに8頭立ての競馬が登場。脚質と馬場状態を読んで3連単まで。オッズ100倍以上が当たると「万馬券ボーナス」で払い戻し2倍。</p></div>
@@ -3395,6 +3399,48 @@ const _dlD=decorateLobby;decorateLobby=function(){_dlD();const b=$('#lfMc');if(b
   if(S.mc&&!S.mcSold){const m=S.mc;let r=Math.floor(m.vault||0);for(const k in MC_TRACKS)for(let i=0;i<(m[k]||0);i++)r+=MC_TRACKS[k].cost[i];S.mcSold=1;save();
     if(r>0&&!window.__noJP)setTimeout(()=>{showModal(`<div class="center"><div style="font-size:44px">🏢</div><h2>マイカジノを売却しました</h2><p style="font-size:13px;line-height:1.8">カジノ経営は終了しました。<br>これまでの投資額と金庫の残りを、全額お返しします。</p><div class="kv" style="grid-template-columns:1fr;margin:8px 0"><div><small>返金額</small><b>${fmt(r)} NOA</b></div></div><button class="btn gold" id="mcRf" style="width:100%">受け取る</button></div>`);$('#mcRf').onclick=e=>{closeModal();award(r,e.target,{big:r>=20000})}},900);else if(r>0)S.cr+=r}};
 const _thD=thHud;thHud=function(){_thD();const el=$('#thx');if(el&&DK())el.innerHTML='<b style="color:#ff5a4d">💀 闇倍率 最大×100</b>　勝ちも負けも跳ね上がる'};
+
+/* ---------- v16: happenings of the underworld (separate pool from the surface) ---------- */
+for(const k in EVENTS){const o=EVENTS[k].ok;EVENTS[k].ok=()=>!DK()&&o()}
+ACH.push({id:'raid',name:'逃げ足だけは一流',desc:'ガサ入れから逃げ切る',rw:{t:3}},{id:'poison',name:'毒を喰らわば',desc:'毒杯を5杯すべて飲み干す',rw:{t:10}},{id:'gou',name:'用心棒を黙らせた',desc:'用心棒ゴウに腕相撲で勝つ',rw:{t:3}});
+const dkBusy=()=>$('#modal').classList.contains('on')||$('#banner').classList.contains('on')||document.querySelector('#stampLayer .stamp')||$('.dubtn')||scenePlaying||jpPending||bankruptOpen||lcOpen;
+function dkCollect(){const d=S.dkDebt;if(!d||d.n>0)return;if(dkBusy()){setTimeout(dkCollect,2500);return}S.dkDebt=null;const n=evLose(d.amt);AU.slam(.8);vignette('rgba(255,30,80,.9)');shakeApp(2);
+  evModal(`${evAv('toichi','#ff5a4d')}<div class="ev-t" style="color:#ff5a4d">取り立てだ</div><p>「約束の日だ。耳を揃えて返してもらおうか」<br>闇金のトイチが、いつの間にか背後に立っていた。</p><div class="ev-n" style="color:#ff3d6e">−${fmt(n)} NOA</div>${n<d.amt?'<p class="dim" style="font-size:12px">「足りねぇ分は…まあいい、身ぐるみで勘弁してやる」</p>':''}<button class="btn ghost" id="evOk" style="width:100%">…払う</button>`);$('#evOk').onclick=()=>evClose()}
+const _recD=record;record=function(game,bet,ret){_recD(game,bet,ret);const d=S.dkDebt;if(d&&bet>0&&d.n>0){d.n--;if(d.n===3)toast('💀 闇金の返済まで あと3ゲーム');if(d.n<=0)setTimeout(dkCollect,4500)}};
+Object.assign(EVENTS,{
+  raid:{w:22,ok:()=>DK()&&S.cr>=DARK_MIN,run(){const bribe=Math.floor(S.cr*.1);AU.slam(1);glitch();flashColor('#3d7bff',.7);shakeApp(2);
+    evModal(`<div style="font-size:54px">🚨</div><div class="ev-t" style="color:#6fa8ff">ガサ入れだ！！</div><p>扉が蹴破られた。「全員動くな！治安局だ！」<br>捕まれば、所持金の <b>4割</b> を没収される。</p><p class="dim" style="font-size:12px">逃げ道は3つ。1つには捜査官が待ち構えている。</p><div class="ev-alleys">${['排気ダクト','厨房の裏口','VIP室の隠し扉'].map((n,i)=>`<button class="btn ghost ev-al" data-i="${i}">🚪<br><small>${n}</small></button>`).join('')}</div><button class="btn ghost sm" id="evNo" style="margin-top:10px">捜査官に袖の下を渡す（−${fmt(bribe)}）</button>`);
+    const trap=ri(0,2);$('#evNo').onclick=()=>{evLose(bribe);evClose();toast('🤝「…何も見なかったことにしよう」')};
+    $$('.ev-al').forEach(b=>b.onclick=async()=>{$$('.ev-al,#evNo').forEach(x=>x.disabled=true);for(let k=0;k<3;k++){AU.heart();b.animate([{transform:'scale(1.08)'},{transform:'none'}],{duration:250});await sleep(280)}
+      if(+b.dataset.i!==trap){const g=Math.floor(S.cr*.15);evClose();achv('raid');await stamp('逃げ切った！',{col:'#3dffa8',sub:`どさくさで卓のチップをつかんできた +${fmt(g)} NOA`,size:.9,shake:2});award(g,null,{big:true})}
+      else{const n=evLose(S.cr*.4);evClose();vignette('rgba(60,120,255,.9)');stamp('確保！',{col:'#6fa8ff',sub:`没収 −${fmt(n)} NOA`,size:1,shake:2.5,ring:false})}})}},
+  kiri:{w:18,ok:()=>DK()&&S.cr>=DARK_MIN,run(){const fee=Math.floor(S.cr*.05);
+    evModal(`${evAv('kiri','#3dffa8')}<div class="ev-t" style="color:#3dffa8">サマ師のキリ</div><p>「旦那、いい話がある。<br>これから5ゲーム、俺が卓に細工してやる。<b>勝ち分は5倍</b>だ。<br>ただし…バレたら用心棒が黙っちゃいない」</p><div style="display:grid;gap:8px"><button class="btn" id="evYes" style="background:linear-gradient(180deg,#8dffcf,#0f9a63);color:#04140d">乗る（手数料 ${fmt(fee)} NOA）<br><small style="font-weight:400">4回に1回はバレて、所持金の3割を取られる</small></button><button class="btn ghost" id="evNo">イカサマはしない</button></div>`);
+    $('#evNo').onclick=()=>evClose();$('#evYes').onclick=async()=>{$$('#evYes,#evNo').forEach(x=>x.disabled=true);evLose(fee);for(let k=0;k<4;k++){AU.heart();await sleep(300)}evClose();
+      if(Math.random()<.75){S.luck={x:5,n:5};save();luckHud();stamp('仕込み完了',{col:'#3dffa8',sub:'これから5ゲーム、勝ち分が5倍！',size:1,shake:2})}else{const n=evLose(S.cr*.3);vignette('rgba(255,30,80,.9)');stamp('バレた！',{col:'#ff3d6e',sub:`用心棒に締め上げられた −${fmt(n)} NOA`,size:.95,shake:2.5,ring:false})}}}},
+  toichi:{w:16,ok:()=>DK()&&!S.dkDebt&&S.cr>=DARK_MIN,run(){const amt=S.cr,back=Math.floor(amt*1.5);
+    evModal(`${evAv('toichi','#ff5a4d')}<div class="ev-t" style="color:#ff5a4d">闇金のトイチ</div><p>「いい張りっぷりだ。だが、タネ銭が足りねぇだろ？<br>今の所持金と同じだけ、貸してやるよ」</p><div class="kv" style="margin:8px 0"><div><small>いま借りる</small><b>+${fmt(amt)}</b></div><div><small>10ゲーム後に返す</small><b style="color:#ff5a4d">−${fmt(back)}</b></div></div><p class="dim" style="font-size:12px">返済は自動。足りなければ、あるだけ全部持っていかれる。</p><div class="actions"><button class="btn ghost" id="evNo">借りない</button><button class="btn red" id="evYes" style="flex:2">借りる</button></div>`);
+    $('#evNo').onclick=()=>{evClose();toast('「気が変わったら、いつでも言いな」')};$('#evYes').onclick=()=>{S.dkDebt={amt:back,n:10};evClose();award(amt,null,{big:true});stamp('借りた',{col:'#ff5a4d',sub:`+${fmt(amt)} NOA　10ゲームで増やせ`,size:.9,shake:1.5})}}},
+  poison:{w:16,ok:()=>DK()&&S.cr>=DARK_MIN,run(){const stake=Math.floor(S.cr*.2);const X=[1.3,1.8,2.6,4,8];let k=0,dead=ri(0,5),done=false;
+    evModal(`${evAv('noir','#b48cff')}<div class="ev-t" style="color:#b48cff">支配人ノワールの毒杯</div><p>「余興をひとつ。6つの杯のうち、ひとつだけ毒入りです。<br>無事な杯を飲むたび、賭け金が増えていく。いつ降りても結構」</p><div class="kv" style="margin:8px 0"><div><small>賭け金（所持金の2割）</small><b>${fmt(stake)}</b></div><div><small>いまの受け取り額</small><b id="psNow" style="color:var(--gold)">-</b></div></div><div class="ps-cups">${[0,1,2,3,4,5].map(i=>`<button class="ps-c" data-i="${i}">🍷</button>`).join('')}</div><div class="dim" style="font-size:11px;margin:6px 0">1杯 ×1.3 → 2杯 ×1.8 → 3杯 ×2.6 → 4杯 ×4 → 5杯 ×8</div><button class="btn ghost" id="evNo" style="width:100%">参加しない</button>`);
+    const fin=()=>{done=true;$$('.ps-c').forEach(c=>c.disabled=true)};
+    $('#evNo').onclick=()=>{if(done)return;fin();evClose();if(k){const g=Math.floor(stake*X[k-1]);award(g,null,{big:true});stamp('降りた',{col:'#3dffa8',sub:`${k}杯で ×${X[k-1]}　+${fmt(g)} NOA`,size:.9,shake:1.5})}};
+    $$('.ps-c').forEach(c=>c.onclick=async()=>{if(done||c.classList.contains('used'))return;if(!k)evLose(stake);c.classList.add('used');$$('.ps-c,#evNo').forEach(x=>x.disabled=true);for(let j=0;j<3;j++){AU.heart();c.animate([{transform:'scale(1.15) rotate(-8deg)'},{transform:'none'}],{duration:260});await sleep(300)}
+      if(+c.dataset.i===dead){c.textContent='☠️';fin();AU.lose();vignette('rgba(160,60,255,.9)');await sleep(700);evClose();stamp('毒だ…',{col:'#b48cff',sub:`−${fmt(stake)} NOA`,size:1,shake:2.5,ring:false});return}
+      k++;c.textContent='✨';AU.win();$('#psNow').textContent=`${fmt(Math.floor(stake*X[k-1]))}（×${X[k-1]}）`;$('#evNo').textContent='ここで降りる';
+      if(k===5){fin();await sleep(500);evClose();achv('poison');const g=Math.floor(stake*8);lightning(innerWidth/2,innerHeight*.4,3,'#ffd36b');await stamp('飲み干した！',{col:'#ffd36b',sub:`×8　+${fmt(g)} NOA`,size:1.1,shake:3});award(g,null,{big:true});return}
+      $$('.ps-c:not(.used),#evNo').forEach(x=>x.disabled=false)})}},
+  gou:{w:16,ok:()=>DK()&&S.cr>=DARK_MIN,run(){const due=Math.floor(S.cr*.15),NEED=22;
+    evModal(`${evAv('gou','#ff7a2e','robot')}<div class="ev-t" style="color:#ff7a2e">用心棒ゴウ</div><p>「見ねぇ顔だな。ここで遊ぶなら<b>ショバ代</b>を払いな。<br>…嫌なら、腕相撲で俺に勝ってみろ」</p><div class="ev-n" style="color:#ff7a2e">ショバ代 ${fmt(due)} NOA</div><div id="gouA" style="display:grid;gap:8px"><button class="btn ghost" id="evPay">払う（−${fmt(due)}）</button><button class="btn red" id="evFight">腕相撲で勝負<br><small style="font-weight:400">4秒で${NEED}回連打。勝てば逆にショバ代をもらう／負けたら2倍払い</small></button></div>`);
+    $('#evPay').onclick=()=>{evLose(due);evClose();toast('「毎度あり」')};
+    $('#evFight').onclick=()=>{let n=0,over=false;$('#gouA').innerHTML=`<div class="gou-bar"><i id="gouB"></i></div><button class="btn red" id="gouT" style="font-size:22px;padding:22px 0">連打！！</button><div class="dim" id="gouN" style="font-size:12px">0 / ${NEED}</div>`;const t0=performance.now();
+      const end=async win=>{if(over)return;over=true;$('#gouT').disabled=true;await sleep(400);evClose();if(win){achv('gou');const g=due;await stamp('勝った！',{col:'#3dffa8',sub:`「…参った。持ってけ」 +${fmt(g)} NOA`,size:1,shake:2.5});award(g,null,{big:true})}else{const x=evLose(due*2);vignette('rgba(255,30,80,.9)');stamp('負けた…',{col:'#ff3d6e',sub:`ショバ代2倍 −${fmt(x)} NOA`,size:.95,shake:2,ring:false})}};
+      $('#gouT').onclick=()=>{if(over)return;n++;AU.tick();$('#gouB').style.width=Math.min(100,n/NEED*100)+'%';$('#gouN').textContent=`${n} / ${NEED}`;if(n>=NEED)end(true)};
+      const tm=setInterval(()=>{const el=$('#gouT');if(!el||over){clearInterval(tm);return}const left=4-(performance.now()-t0)/1000;if(left<=0){clearInterval(tm);end(false)}else el.textContent=`連打！！ ${left.toFixed(1)}`},100)}}},
+  patron:{w:12,ok:()=>DK(),run(){AU.big();flashColor('#ffd36b',.6);
+    evModal(`<div style="font-size:54px">🎭</div><div class="ev-t" style="color:#ffd36b">仮面の大富豪</div><p>奥のVIP席から、仮面の人物がグラスを掲げた。<br>「君の張り方は面白い。<b>次の勝ち</b>、私が上乗せしよう」</p><div class="ev-n" style="color:#ffd36b">次に勝ったゲームの勝ち分 ×10</div><button class="btn gold" id="evOk" style="width:100%">光栄です</button>`);
+    $('#evOk').onclick=()=>{S.luck={x:10,n:1};evClose();luckHud();stamp('パトロン',{col:'#ffd36b',sub:'次の勝ち分が10倍（闇倍率とも掛け算）',size:.9,shake:2})}}},
+});
 /* ================= GACHA ================= */
 function itemPreview(it){if(it.cat==='cardback')return `<div style="width:34px;height:48px;border-radius:5px;background:${it.css};border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 6px #000"></div>`;
   if(it.cat==='chip'){const p=it.pal;const cs=p.chips||DEF_CHIP_COLORS;const c=p.coin;return `<div style="display:flex;align-items:center;gap:3px"><div style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 50%,${c[2]});border:2px solid ${c[3]}"></div><div style="width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,${shade(cs[2],-.5)} 0 50%,transparent 52%),repeating-conic-gradient(${cs[2]} 0 15deg,#fff 15deg 22deg,${cs[2]} 22deg 45deg)"></div></div>`}
