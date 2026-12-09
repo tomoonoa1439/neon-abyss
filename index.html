@@ -703,6 +703,21 @@ body.fever #feverfx{animation:fvp .9s ease-in-out infinite alternate}@keyframes 
 .sc-cv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#aab3c6,#aab3c6 6px,#c9d3e6 6px,#c9d3e6 12px);color:#5a657e;font-family:var(--font-d);font-weight:900;font-size:26px;transition:opacity .25s,transform .25s}
 .sc-c.open .sc-cv{opacity:0;transform:scale(1.4)}.sc-c.reach{box-shadow:0 0 0 3px #ff2bd6,0 0 14px #ff2bd6}.sc-c.hit{box-shadow:0 0 0 4px #ffd36b,0 0 20px #ffd36b;background:#fff6c9}
 .sc-pt{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-top:10px;font-size:10.5px;color:#fff}.sc-pt b{color:#ffd36b}
+
+/* v15 dark casino */
+.capnote{font-size:10.5px;text-align:center;color:var(--dim);margin:8px 0 2px}.capnote b{color:var(--gold)}
+.dk-door{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1px solid rgba(255,90,77,.35);background:linear-gradient(135deg,#16060a,#07070c);color:#cfd6e6;text-align:left;font:inherit}
+.dk-door b{display:block;font-size:14px;color:#ff8a7d}.dk-door small{display:block;font-size:10.5px;opacity:.8;line-height:1.5;margin-top:2px}.dk-ic{font-size:26px}
+.dk-door.open{border-color:#ff3d4e;box-shadow:0 0 14px rgba(255,40,60,.45);cursor:pointer}.dk-door.open b{color:#fff}.dk-go{color:#ff5a4d;font-size:18px}
+.dk-bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}.dk-bar i{display:block;height:100%;background:#ff5a4d}
+.dk-panel{margin:10px 0 0;padding:12px;border-radius:14px;border:1px solid #ff3d4e;background:linear-gradient(135deg,#2a060c,#0a0406)}
+.dk-h{font-weight:900;font-size:16px;color:#ff8a7d}.dk-h small{font-family:var(--font-d);font-size:10px;letter-spacing:.25em;color:#ffd36b;margin-left:8px}
+.dk-r{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin-top:6px}.dk-r b{color:#ffd36b}
+body.dark{--bg:#0a0204;--bg2:#1a0508;--cyan:#ff6a5a;--mag:#d1002c;--line:rgba(255,90,80,.28);--glass:rgba(60,10,16,.45);--felt1:#3a0610;--felt2:#120204;--feltline:rgba(255,90,80,.45);background:#0a0204}
+body.dark .floor{box-shadow:inset 0 0 0 999px rgba(50,0,8,.6)}
+body.dark #dvBanner,body.dark .capnote{display:none}
+body.dark #hud{border-bottom:1px solid #ff3d4e}
+body.dark .hero .t{color:#ff5a4d;text-shadow:0 0 18px #ff1030;letter-spacing:.3em}
 </style>
 </head>
 <body>
@@ -1111,7 +1126,7 @@ function stamp(text,{col='#ffd36b',col2,sub='',size=1,dur=1150,shake=1,ring=true
   setTimeout(res,dur*.62)}));return stampQ}
 
 /* ---------- settle: every result gets a big moment ---------- */
-async function settle(game,bet,ret,fromEl,dealer){record(game,bet,ret);const net=ret-bet;const msg=$('#gmsg');const big=net>=bet*10&&net>=1000;
+async function settle(game,bet,ret,fromEl,dealer){if(!DK()&&ret-bet>CAP_WIN){ret=bet+CAP_WIN;setTimeout(()=>toast('表カジノの払い戻し上限（1,000万NOA）に到達'),1200)}record(game,bet,ret);const net=ret-bet;const msg=$('#gmsg');const big=net>=bet*10&&net>=1000;
   if(ret>0){if(net>0){AU.win();if(msg)msg.innerHTML=`<span class="neon-g">WIN +${fmt(net)} NOA</span>`;
       if(!big){const r=fromEl?.getBoundingClientRect?.();if(r){FX.ring(r.left+r.width/2,r.top+r.height/2,{col:'#ffd36b',max:180,w:8});FX.shaft(r.left+r.width/2,r.top+r.height/2,{n:12,life:1})}flashColor('rgba(255,211,107,.55)',.6);stamp('WIN',{col:'#ffd36b',sub:`+${fmt(net)} NOA`,size:net>=bet*3?1.1:.9,shake:net>=bet*3?1.5:1})}}
     else if(net===0){if(msg)msg.innerHTML='<span class="neon-c">PUSH（返却）</span>';stamp('PUSH',{col:'#29f3ff',size:.7,shake:0,dur:900})}else{if(msg)msg.innerHTML=`<span class="neon-c">一部的中　収支 −${fmt(-net)} NOA</span>`;stamp('HIT',{col:'#29f3ff',sub:`払い戻し ${fmt(ret)}（収支 −${fmt(-net)}）`,size:.7,shake:0,dur:1000})}
@@ -2347,9 +2362,9 @@ GAME_MOUNT.race=(v)=>{const st={bets:{},chip:100,busy:false,card:raceCard(),hist
     $('#bBuy').onclick=buy;const bx=$('#bBox');if(bx)bx.onclick=()=>{st.box=!st.box;st.sel=[];renderCards();renderSel()}};
   const renderList=()=>{const ks=Object.keys(st.bets);$('#blist').innerHTML=ks.length?`<div class="bl-h">購入した馬券（${ks.length}点・合計 ${fmt(totalBets(st.bets))} NOA）</div>`+ks.map(k=>{const {t,sel}=parseKey(k);const o=raceOdds(st.card,t,sel);return `<div class="bl-r" data-k="${k}"><span class="bl-t">${BT[t].n}</span><b>${selLabel(t,sel)}</b><span>${fmt(st.bets[k])}</span><span class="bl-o">×${o.toFixed(1)}</span></div>`}).join(''):''};
   function addBet(k,amt,from){st.bets[k]=(st.bets[k]||0)+amt;flyChip(st.chip,$('#chipbar .chip.sel')||$('#wallet'),from)}
-  function tapDrone(i){if(st.busy)return;const b=BT[st.type];if(b.k===1){if(!spend(st.chip)){toast('NOAが足りません');return}addBet(selKey(st.type,[i]),st.chip,$(`#rcards [data-i="${i}"]`));refreshChipBar();renderList();return}
+  function tapDrone(i){if(st.busy)return;const b=BT[st.type];if(b.k===1){if(!capOK(st,st.chip))return;if(!spend(st.chip)){toast('NOAが足りません');return}addBet(selKey(st.type,[i]),st.chip,$(`#rcards [data-i="${i}"]`));refreshChipBar();renderList();return}
     const n=st.sel.indexOf(i);if(n>=0)st.sel.splice(n,1);else{const max=st.box?6:b.k;if(st.sel.length>=max){if(!st.box)st.sel.shift();else return}st.sel.push(i)}AU.click();renderCards();renderSel()}
-  function buy(){const cs=combos();if(!cs.length)return;const cost=st.chip*cs.length;if(!spend(cost)){toast('NOAが足りません');return}cs.forEach(s=>addBet(selKey(st.type,s),st.chip,$('#bBuy')));st.sel=[];refreshChipBar();renderCards();renderSel();renderList();AU.chip()}
+  function buy(){const cs=combos();if(!cs.length)return;const cost=st.chip*cs.length;if(!capOK(st,cost))return;if(!spend(cost)){toast('NOAが足りません');return}cs.forEach(s=>addBet(selKey(st.type,s),st.chip,$('#bBuy')));st.sel=[];refreshChipBar();renderCards();renderSel();renderList();AU.chip()}
   $$('#btabs button').forEach(b=>b.onclick=()=>{if(st.busy)return;st.type=b.dataset.t;st.sel=[];st.box=false;renderTabs();renderCards();renderSel()});
   renderTabs();renderCards();renderSel();renderList();
   $('#clr').onclick=()=>{if(st.busy)return;refund(totalBets(st.bets));st.bets={};renderList();refreshChipBar();AU.chip()};
@@ -2548,11 +2563,9 @@ function cpuPer(c){const lv=cpuLv(c.id);const p=c.p;return{tight:p.tight,aggr:Ma
 const _seat9=seatHTML;seatHTML=function(c,extra){return _seat9(c,extra).replace('<div class="nm">'+c.name+'</div>',`<div class="nm">${c.name} <span class="cplv">Lv${cpuLv(c.id)}</span></div>`)};
 const _rec9=record;record=function(game,bet,ret){const before={};tableCpus.forEach(id=>before[id]=cpuLv(id));_rec9(game,bet,ret);if(bet<=0)return;
   tableCpus.forEach(id=>{if(cpuLv(id)>before[id])setTimeout(()=>toast(`⚡ ${CPU[id].name}が腕を上げた！（Lv${cpuLv(id)}）`),1500)});
-  const m=mc();if(m.shop){const inc=mcIncome();m.vault+=inc;m.total+=inc}
   S.rounds=(S.rounds||0)+1;(S.lent||[]).forEach(l=>{if(!l.done&&S.rounds>=l.due){l.done=1;const c=CPU[l.id];const back=Math.round(l.amt*(c.id==='vargas'?2:1.5));setTimeout(()=>{stamp('借りを返しに来た',{col:c.col,sub:`${c.name}「この前はありがとな！」 +${fmt(back)}`,size:.6,shake:.6});award(back,null)},2200)}});S.lent=(S.lent||[]).filter(l=>!l.done);save()};
 /* broke CPUs sometimes ask you for help in the lobby */
 const _dl9=decorateLobby;decorateLobby=function(){_dl9();
-  if($('#lfMc')==null){const lf=$('.lobbyfoot');if(lf){const m=mc();lf.insertAdjacentHTML('beforeend',`<button class="gamebtn" id="lfMc" onclick="go('mycasino')" style="position:relative"><svg viewBox="0 0 40 40" class="gi"><rect x="8" y="14" width="24" height="20" rx="2" fill="none" stroke="#ffd36b" stroke-width="2"/><path d="M6 15 L20 5 L34 15" fill="none" stroke="#ff2bd6" stroke-width="2"/><rect x="16" y="24" width="8" height="10" fill="#29f3ff"/></svg><b>マイカジノ</b><small>${m.shop?'金庫 '+fmtK(Math.floor(m.vault)):'50Kで開業'}</small>${m.vault>=1000?'<span class="albnew">$</span>':''}</button><button class="gamebtn" onclick="go('cup')"><svg viewBox="0 0 40 40" class="gi"><path d="M10 8 H30 V14 Q30 24 20 24 Q10 24 10 14Z" fill="none" stroke="#29f3ff" stroke-width="2"/><path d="M20 24 V30 M13 34 H27" stroke="#29f3ff" stroke-width="2"/><path d="M16 12 L18 16 L22 16 L19 19 L20 22 L17 20" fill="#ffd36b"/></svg><b>トーナメント</b><small>優勝 ${S.cupWins||0}回</small></button>`)}}
   if(Math.random()<.22&&S.cr>=20000&&!$('#modal').classList.contains('on')&&!scenePlaying){const poor=CPUS.filter(c=>cpuBank(c.id)<6000&&!(S.lent||[]).some(l=>l.id===c.id));if(poor.length){const c=pick(poor);const amt=Math.min(10000,Math.max(3000,Math.round(S.cr*.05/1000)*1000));
     setTimeout(()=>{if($('#modal').classList.contains('on')||CUR!=='lobby')return;showModal(`<div class="center"><div class="sc-av" style="--c:${c.col};margin:0 auto">${avatarSVG(c.id,c.col,c.kind)}</div><h2 style="margin:10px 0 4px;color:${c.col}">${c.name}</h2><p style="font-size:14px;line-height:1.7">「${c.id==='vargas'?'よォ…ちょいと負けが込んでな。少し回してくれねぇか？倍にして返す！':c.id==='pico'?'あのっ、すみません…配達のお給料、全部すっちゃって…':c.id==='celes'?'…勘違いしないで。一時的に現金が手元にないだけよ。':'少しだけ、お金を貸してもらえませんか…？'}」</p><p class="dim" style="font-size:12px">${fmt(amt)} NOA を貸しますか？（あとで多めに返ってくるかも）</p><div class="row" style="justify-content:center;gap:8px"><button class="btn ghost" id="lnNo">断る</button><button class="btn gold" id="lnYes">貸す</button></div></div>`);
       $('#lnNo').onclick=()=>{closeModal();toast(`${c.name}はしょんぼり帰っていった…`)};$('#lnYes').onclick=()=>{if(!spend(amt))return;cpuAdj(c.id,amt);S.lent=[...(S.lent||[]),{id:c.id,amt,due:(S.rounds||0)+ri(12,35)}];save();closeModal();toast(`🤝 ${c.name}に ${fmt(amt)} NOA 貸した。いつか返しに来るはず…`)}},1200)}}};
@@ -2899,11 +2912,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=14;
+const NEWS_VER=15;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
+     <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec"><b>🎚 表カジノに上限</b><p>チップ10万／1回の賭け100万／1回の払い戻し1,000万NOAまで。その先は闇で。カジノ経営は終了し、投資額は全額返金されます。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🕹 NEON ARCADE（新フロア・4ゲーム）</b><p>🚀アビス・ロケット（爆発前に脱出、最大×5000）／💣ボム・パネル（めくるほど倍率アップ）／🔴ネオン・プリンコ（最大×1000）／👑ホロ・スクラッチ（3つそろえば最大1000倍）。最初から遊べます。</p></div>
      <div class="rsec" style="border-color:#c77dff"><b style="color:#c77dff">🐴 ネオン競馬（新ゲーム）</b><p>歌舞伎フロアに8頭立ての競馬が登場。脚質と馬場状態を読んで3連単まで。オッズ100倍以上が当たると「万馬券ボーナス」で払い戻し2倍。</p></div>
      <div class="rsec"><b>🎭 ハプニングが10種類に</b><p>一発屋のジョー、酔っ払いの大富豪、停電、必勝法売りのマルコ、流れ星が追加。</p></div>
@@ -2961,9 +2976,9 @@ GAME_MOUNT.keiba=(v)=>{const st={bets:{},chip:100,busy:false,card:keibaCard(),hi
     $('#bBuy').onclick=buy;const bx=$('#bBox');if(bx)bx.onclick=()=>{st.box=!st.box;st.sel=[];renderCards();renderSel()}};
   const renderList=()=>{const ks=Object.keys(st.bets);$('#blist').innerHTML=ks.length?`<div class="bl-h">購入した馬券（${ks.length}点・合計 ${fmt(totalBets(st.bets))} NOA）</div>`+ks.map(k=>{const {t,sel}=parseKey(k);return `<div class="bl-r" data-k="${k}"><span class="bl-t">${BT[t].n}</span><b>${selLabel(t,sel)}</b><span>${fmt(st.bets[k])}</span><span class="bl-o">×${kOdds(st.card,t,sel).toFixed(1)}</span></div>`}).join(''):''};
   const addBet=(k,from)=>{st.bets[k]=(st.bets[k]||0)+st.chip;flyChip(st.chip,$('#chipbar .chip.sel')||$('#wallet'),from)};
-  function tap(i){if(st.busy)return;const b=BT[st.type];if(b.k===1){if(!spend(st.chip)){toast('NOAが足りません');return}addBet(selKey(st.type,[i]),$(`#rcards [data-i="${i}"]`));refreshChipBar();renderList();return}
+  function tap(i){if(st.busy)return;const b=BT[st.type];if(b.k===1){if(!capOK(st,st.chip))return;if(!spend(st.chip)){toast('NOAが足りません');return}addBet(selKey(st.type,[i]),$(`#rcards [data-i="${i}"]`));refreshChipBar();renderList();return}
     const n=st.sel.indexOf(i);if(n>=0)st.sel.splice(n,1);else{const max=st.box?5:b.k;if(st.sel.length>=max){if(!st.box)st.sel.shift();else{toast('BOXは5頭まで');return}}st.sel.push(i)}AU.click();renderCards();renderSel()}
-  function buy(){const cs=combos();if(!cs.length)return;if(!spend(st.chip*cs.length)){toast('NOAが足りません');return}cs.forEach(s=>addBet(selKey(st.type,s),$('#bBuy')));st.sel=[];refreshChipBar();renderCards();renderSel();renderList();AU.chip()}
+  function buy(){const cs=combos();if(!cs.length)return;if(!capOK(st,st.chip*cs.length))return;if(!spend(st.chip*cs.length)){toast('NOAが足りません');return}cs.forEach(s=>addBet(selKey(st.type,s),$('#bBuy')));st.sel=[];refreshChipBar();renderCards();renderSel();renderList();AU.chip()}
   $$('#btabs button').forEach(b=>b.onclick=()=>{if(st.busy)return;st.type=b.dataset.t;st.sel=[];st.box=false;renderTabs();renderCards();renderSel()});
   renderTabs();renderCards();renderSel();renderList();
   $('#clr').onclick=()=>{if(st.busy)return;refund(totalBets(st.bets));st.bets={};renderList();refreshChipBar();AU.chip()};
@@ -3107,7 +3122,7 @@ const DU={el:null,timer:0,
     const guess=async g=>{if(busy)return;busy=true;$$('.dug,#duCol').forEach(b=>b.disabled=true);const c={r:ri(0,12),s:ri(0,3)};const red=c.s===1||c.s===2;const ok=g==='r'?red:g==='b'?!red:+g===c.s;const x=(g==='r'||g==='b')?2:4;
       for(let k=0;k<3;k++){AU.heart();$('#duCard').animate([{transform:'rotate(-5deg) scale(1.04)'},{transform:'rotate(5deg) scale(1.04)'},{transform:'none'}],{duration:260});await sleep(300)}
       $('#duFace').innerHTML=`<b style="color:${red?'#e0136e':'#0b1030'}">${RANKS[c.r]}</b><i style="color:${red?'#e0136e':'#0b1030'}">${SU[c.s]}</i>`;$('#duCard').classList.add('open');AU.slam(1.3);await sleep(650);
-      if(ok){stake*=x;step++;AU.win();flashColor('#3dffa8',.5);const r=$('#duCard').getBoundingClientRect();FX.firework(r.left+r.width/2,r.top+r.height/2,{col:'#3dffa8'});if(step>=3)emit('du3');if(step>=5)achv('du5');if(step>=10)achv('du10');await stamp('×'+fmt(stake/stake0),{col:'#3dffa8',sub:`${fmt(stake)} NOA　${step}連続！`,size:.9,shake:Math.min(3,1+step*.4)});busy=false;draw()}
+      if(ok){stake*=x;step++;AU.win();flashColor('#3dffa8',.5);const r=$('#duCard').getBoundingClientRect();FX.firework(r.left+r.width/2,r.top+r.height/2,{col:'#3dffa8'});if(step>=3)emit('du3');if(step>=5)achv('du5');if(step>=10)achv('du10');await stamp('×'+fmt(stake/stake0),{col:'#3dffa8',sub:`${fmt(stake)} NOA　${step}連続！`,size:.9,shake:Math.min(3,1+step*.4)});busy=false;if(!DK()&&stake>=CAP_WIN){stake=CAP_WIN;toast('表カジノの上限 1,000万NOA に到達。自動で回収します');collect()}else draw()}
       else{end();vignette('rgba(255,30,80,.9)');AU.lose();stamp('BUST',{col:'#ff3d6e',sub:`${fmt(stake)} NOA が消えた…`,size:1,shake:2,ring:false});save();setTimeout(checkBankrupt,1500)}};
     draw()}};
 
@@ -3117,7 +3132,7 @@ const gName=g=>g==='doubleup'?'ダブルアップ':GAMES[g]?GAMES[g].name:g;
 const _rs11=renderStats;renderStats=function(v){if(S.bestGame&&!GAMES[S.bestGame])S.bestGame='';_rs11(v);const w=$('.wrap',v);if(!w)return;const L=S.legends||[];w.insertAdjacentHTML('beforeend',`<div class="albsec" style="margin-top:18px">伝説の一撃 TOP10</div><div class="glass" style="padding:8px">${L.length?`<table class="stat"><tr><th>#</th><th>ゲーム</th><th>倍率</th><th>獲得</th></tr>${L.map((l,i)=>`<tr><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td style="text-align:left">${gName(l.g)}</td><td>×${fmt(l.x)}</td><td class="neon-g">+${fmt(l.net)}</td></tr>`).join('')}</table>`:'<p class="dim center" style="font-size:12px">まだ記録がありません。大きく勝つとここに刻まれます。</p>'}</div><p class="dim center" style="font-size:10px">最高倍率：×${fmt(S.bestX||0)}</p>`)};
 
 /* ---------- bottom tab bar ---------- */
-(function(){$('#view').insertAdjacentHTML('afterend',`<nav id="tabbar">${[['lobby','ロビー','<path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4Z"/>'],['dive','ダイブ','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'],['album','アルバム','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M5 17 L10 12 L13 15 L16 11 L19 15"/>'],['mycasino','マイカジノ','<path d="M4 20 V10 L12 4 L20 10 V20Z"/><rect x="10" y="14" width="4" height="6"/>'],['stats','戦績','<path d="M5 20 V12 M12 20 V5 M19 20 V9"/>']].map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24">${p}</svg><span>${n}</span></button>`).join('')}</nav>`);$$('#tabbar button').forEach(b=>b.onclick=()=>{AU.click();navTo(b.dataset.v)})})();
+(function(){$('#view').insertAdjacentHTML('afterend',`<nav id="tabbar">${[['lobby','ロビー','<path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4Z"/>'],['dive','ダイブ','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'],['album','アルバム','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M5 17 L10 12 L13 15 L16 11 L19 15"/>'],['dark','闇カジノ','<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.2 4.3 3 5.4V19h8v-3.6c1.8-1.1 3-2.9 3-5.4a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/>'],['stats','戦績','<path d="M5 20 V12 M12 20 V5 M19 20 V9"/>']].map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24">${p}</svg><span>${n}</span></button>`).join('')}</nav>`);$$('#tabbar button').forEach(b=>b.onclick=()=>{AU.click();navTo(b.dataset.v)})})();
 function tabbar(){const tb=$('#tabbar');if(!tb)return;const hide=GAMES[CUR]||CUR==='duel'||(CUR==='dive'&&S.dive)||(CUR==='cup'&&typeof CUP!=='undefined'&&CUP);tb.style.display=hide?'none':'';$$('button',tb).forEach(b=>b.classList.toggle('on',b.dataset.v===CUR))}
 
 /* ---------- lobby: resume last game ---------- */
@@ -3282,7 +3297,7 @@ GAME_MOUNT.plinko=(v)=>{const st={bet:1000,busy:false,risk:'mid',balls:[],live:0
       x.fillStyle=b.col;x.globalAlpha=.3;x.beginPath();x.arc(bx,by-10,8,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(bx,by,10,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(bx-3,by-3,3,0,7);x.fill();return true});
     if(st.balls.length||Object.values(hitPegs).some(t=>n-t<200))raf=requestAnimationFrame(frame);else{raf=0;x.clearRect(0,0,W,H);pegs(1e15)}}
   pegs(1e15);
-  function land(b){st.live--;const t=PK_TAB[b.risk];const m=t.m[b.slot];const ret=Math.floor(b.bet*m);record('plinko',b.bet,ret);st.sess+=ret-b.bet;const T=$('#plT');if(!T)return;T.textContent=(st.sess>=0?'+':'')+fmt(st.sess);T.style.color=st.sess>=0?'var(--gold)':'var(--red)';
+  function land(b){st.live--;const t=PK_TAB[b.risk];const m=t.m[b.slot];let ret=Math.floor(b.bet*m);{const d=darkBall(b.bet,ret);ret=d.ret;b.bet=d.bet}record('plinko',b.bet,ret);st.sess+=ret-b.bet;const T=$('#plT');if(!T)return;T.textContent=(st.sess>=0?'+':'')+fmt(st.sess);T.style.color=st.sess>=0?'var(--gold)':'var(--red)';
     const el=$(`#plS i[data-i="${b.slot}"]`);if(el){el.animate([{transform:'translateY(0)'},{transform:'translateY(10px) scale(1.2)',filter:'brightness(2)'},{transform:'none'}],{duration:320});if(ret>0)award(ret,el,{big:m>=10})}
     if(m>=100){achv('plinkoedge');legendAdd('plinko',ret-b.bet,m);lightning(innerWidth/2,innerHeight*.4,3,'#ffd36b');stamp('×'+m+'!!',{col:'#ffd36b',sub:`+${fmt(ret)} NOA`,size:1.2,shake:3});dealerSay('pixel','big');setTimeout(()=>bigWin(ret,b.bet),900)}
     else if(m>=10){legendAdd('plinko',ret-b.bet,m);stamp('×'+m,{col:'#ff2bd6',sub:`+${fmt(ret)} NOA`,size:.85,shake:1.5,dur:900});AU.win()}else if(m>=2)AU.coin(1.2);else AU.tick();
@@ -3319,6 +3334,67 @@ GAME_MOUNT.scratch=(v)=>{const st={bet:500,busy:false,card:null,open:0};
 
 /* chain HUD text for the arcade games */
 const _thA=thHud;thHud=function(){_thA();const el=$('#thx');if(!el)return;const t={rocket:'🚀 倍率は ×5000 まで上がり続ける。降りるタイミングがすべて',mines:'💣 めくるほど倍率アップ。爆弾10個で全部めくれば ×320万',plinko:'🔴 「極」リスクの端は ×1000',scratch:'👑 クラウン3つで 1000倍'}[CUR];if(t){el.innerHTML=t;el.classList.remove('hot')}};
+/* ================= v15: 闇カジノ「奈落」 — table limits upstairs, no limits below ================= */
+const CAP_CHIP=100000,CAP_BET=1000000,CAP_WIN=10000000,DARK_MIN=100000,DARK_SHOW=1000000,DARK_FEE=500000,DARK_RANK=6;
+const DK=()=>!!S.dark;
+const DARK_BETS=[1e5,1e6,1e7,1e8,1e9],DARK_LBL={1e5:'10万',1e6:'100万',1e7:'1000万',1e8:'1億',1e9:'10億'};
+const DARK_TAB=[[1,35],[2,30],[3,15],[5,10],[10,6],[20,2.5],[50,1.2],[100,.3]];
+const DARK_OFF=['poker','dive','duel','cup'];
+function darkRoll(){let r=Math.random()*100;for(const [m,w] of DARK_TAB){if((r-=w)<0)return m}return 1}
+function capOK(st,add){if(DK()||totalBets(st.bets)+add<=CAP_BET)return true;toast('表カジノの賭け金は 1回 100万NOA まで');return false}
+/* chips */
+DENOMS.push(100000000,1000000000);
+const _ccD=chipColors;chipColors=function(){return [..._ccD(),'#1a1a22','#8a0018']};
+const _ceD=chipEl;chipEl=function(v,cls){const e=_ceD(v,cls);if(v>=1e8)e.querySelector('span').textContent=v>=1e9?'10億':'1億';return e};
+const _scbD=setupChipBar;setupChipBar=function(state,min){if(DK()){const p=S.peak;S.peak=1e18;try{_scbD(state,Math.max(min||100,DARK_MIN))}finally{S.peak=p}}
+  else{_scbD(state,min);$$('#chipbar .chip').forEach(c=>{if(+c.dataset.v>CAP_CHIP)c.remove()});if(!$('#chipbar .chip.sel')){const f=$('#chipbar .chip');if(f){f.classList.add('sel');state.chip=+f.dataset.v}}}};
+const _pbD=placeBet;placeBet=async function(state,key,spot){if(!capOK(state,state.chip))return false;return _pbD(state,key,spot)};
+const _bsD=betSel;betSel=function(st,opts,id='betsel'){if(!DK()){const o=opts.filter(v=>v<=CAP_CHIP);if(!o.includes(st.bet))st.bet=o[Math.min(1,o.length-1)];return _bsD(st,o,id)}
+  if(!DARK_BETS.includes(st.bet))st.bet=DARK_BETS[0];return `<div class="row" id="${id}" style="justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:6px">${DARK_BETS.map(v=>`<button class="btn sm ${v===st.bet?'gold':'ghost'}" data-v="${v}">${DARK_LBL[v]}</button>`).join('')}</div>`};
+/* the dark multiplier: decided at the moment of settlement, applies to wins AND losses */
+async function darkShow(m,win){if(m<2)return;AU.heart();if(m>=10){flashColor('#ff1030',.6);lightning(innerWidth/2,innerHeight*.4,m>=50?4:2,'#ff3d6e')}
+  await stamp(`闇倍率 ×${m}`,{col:win?'#ffd36b':'#ff3d6e',sub:win?'勝ち分が跳ね上がる！':'負け分も跳ね上がる…',size:m>=20?1.2:m>=5?.95:.75,shake:m>=20?3:m>=5?2:1,dur:m>=5?1100:750,ring:win})}
+function darkBall(bet,ret){if(!DK()){if(ret-bet>CAP_WIN)ret=bet+CAP_WIN;return{bet,ret}}const m=darkRoll(),net=ret-bet;if(m>1&&net>0){ret=bet+net*m;if(m>=10)toast(`💀 闇倍率 ×${m}！`)}else if(m>1&&net<0){const ex=Math.min(S.cr,Math.floor(-net*(m-1)));if(ex>0){spend(ex);bet+=ex;if(m>=10)toast(`💀 闇倍率 ×${m}… 追加で ${fmt(ex)} NOA 没収`)}}return{bet,ret}}
+const _stD=settle;settle=async function(game,bet,ret,fromEl,dealer){
+  if(DK()&&bet>0){const m=darkRoll(),net=ret-bet;if(net!==0&&m>1){await darkShow(m,net>0);if(net>0){ret=bet+net*m;if(m>=50)achv('dark50')}else{const ex=Math.min(S.cr,Math.floor(-net*(m-1)));if(ex>0){spend(ex);bet+=ex;const g=$('#gmsg');toast(`💀 闇の取り立て　追加で ${fmt(ex)} NOA`)}}}}
+  await _stD(game,bet,ret,fromEl,dealer);if(S.cr>=1e9)achv('dark1b')};
+ACH.push({id:'darkmember',name:'奈落の会員',desc:'闇カジノに入会する',rw:{t:5}},{id:'dark50',name:'闇に愛された者',desc:'闇倍率×50以上で勝つ',rw:{t:10}},{id:'dark1b',name:'10億の夜',desc:'所持金10億NOAに到達',rw:{t:20}});
+{const i=ACH.findIndex(a=>a.id==='tycoon');if(i>=0)ACH.splice(i,1)}
+VIEWS.mycasino=function(){go('lobby')};
+THEMES.dark={bpm:100,ch:[[38,45,50],[36,43,48],[41,48,53],[40,47,52]],arp:[0,2,1,2,0,1,2,1],arpOct:0,wave:'sawtooth',bass:2,kick:[0,6,8,14],hat:[2,6,10,14],snare:[4,12],pad:.04,arpVol:.014};
+const _tfD=themeFor;themeFor=function(v){return DK()?'dark':_tfD(v)};
+/* routing */
+const _goD=go;go=function(v,a){if(v==='dark'){if(DK())darkLeave();else if(S.darkMem)darkEnter();else if(rankOf(S.peak||0)>=DARK_RANK){if(CUR!=='lobby')_goD('lobby');darkInvite()}else toast('🔒 「上限のない賭場があるらしい」― BLACK会員（最高到達100万NOA）に招待状が届くという噂');return}if(DK()){if(DARK_OFF.includes(v)){toast('💀 ここ（闇カジノ）では開かれていない。表に戻ってから');return}
+    if(v==='lobby'&&S.cr<DARK_MIN){S.dark=false;save();setTimeout(()=>showModal(`<div class="center"><div style="font-size:44px">🚪</div><h2 style="color:var(--red)">叩き出された</h2><p style="font-size:13px;line-height:1.8">所持金が <b>10万NOA</b> を切った。<br>「金のない奴に用はない」<br>…表のカジノで、また稼いで戻ってこよう。</p><button class="btn gold" style="width:100%;margin-top:10px" onclick="closeModal()">表のカジノへ</button></div>`),500)}}
+  document.body.classList.toggle('dark',DK());_goD(v,a)};
+function darkEnter(){if(S.cr<DARK_SHOW){toast('見せ金が足りない。所持金 100万NOA 以上で入れる');return}S.dark=true;save();AU.boom();flashColor('#ff1030',.7);go('lobby');stamp('奈落へ',{col:'#ff3d6e',sub:'ここから先、上限はない',size:1.1,shake:2})}
+function darkLeave(){S.dark=false;save();go('lobby');toast('表のカジノに戻った')}
+function darkRules(){showModal(`<h2 style="color:#ff5a4d">💀 闇カジノ「奈落」の掟</h2>
+  <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">① レートが桁違い</b><p>チップは 10万・100万・1000万・1億・10億。賭け金にも払い戻しにも上限なし。</p></div>
+  <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">② 闇倍率</b><p>勝負が決まった瞬間に倍率が決まる。<b>勝てば勝ち分が、負ければ負け分が、その倍率になる</b>（負けは所持金まで）。</p>
+   <div class="kv" style="grid-template-columns:repeat(4,1fr);margin-top:6px">${DARK_TAB.map(([m,w])=>`<div><small>${w}%</small><b>×${m}</b></div>`).join('')}</div></div>
+  <div class="rsec"><b>③ 表の仕掛けもそのまま</b><p>ライトニング、連勝ボーナス、ダブルアップ、ジャックポットは闇でも有効。闇倍率とすべて掛け算される。</p></div>
+  <div class="rsec"><b>④ 金のない奴は叩き出す</b><p>入るには所持金100万NOA以上。10万NOAを切ったら表に戻される。ポーカー・ダイブ・ボス戦・大会は表だけ。</p></div>
+  <p class="dim" style="font-size:11px">コツ：1回の賭けは所持金の数％に。×20以上で負けると、一撃で全部持っていかれる。</p>
+  <button class="btn gold" style="width:100%;margin-top:8px" onclick="closeModal()">わかった</button>`)}
+function darkInvite(){S.darkInv=1;save();AU.heart();showModal(`<div class="center"><div style="font-size:48px">🎭</div><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px;margin-top:4px">INVITATION</div><h2 style="color:#ff5a4d;margin:6px 0">黒い封筒が届いた</h2>
+  <p style="font-size:13px;line-height:1.9;text-align:left">「BLACK会員様。<br>表のカジノの上限に、退屈しておられませんか。<br>この街の最下層に、<b style="color:#ffd36b">上限のない賭場</b>がございます。<br>レートは百倍。倍率は、天井知らず。<br>ご興味があれば――」<br><span class="dim">― 支配人 ノワール</span></p>
+  <div class="kv" style="margin:8px 0"><div><small>入会金</small><b>${fmt(DARK_FEE)} NOA</b></div><div><small>入場条件</small><b>所持金100万〜</b></div></div>
+  <div class="actions"><button class="btn ghost" onclick="closeModal()">今はやめておく</button><button class="btn red" id="dkJoin" style="flex:2">入会する</button></div></div>`);
+  $('#dkJoin').onclick=async()=>{if(!spend(DARK_FEE)){toast('入会金が足りません');return}S.darkMem=1;save();closeModal();achv('darkmember');AU.big();await stamp('入会',{col:'#ff3d6e',sub:'闇カジノ「奈落」会員証を手に入れた',size:1,shake:2});go('lobby')}}
+const _dlD=decorateLobby;decorateLobby=function(){_dlD();const b=$('#lfMc');if(b)b.remove();const hero=$('.hero')||$('.kvh');const anchor=$('#dvBanner')||hero;if(!anchor||$('#dkDoor'))return;
+  if(DK()){const t=$('.hero .t');if(t)t.textContent='奈 落';const s=$('.hero .s');if(s)s.textContent='UNDERGROUND CASINO · NO LIMIT';
+    anchor.insertAdjacentHTML('afterend',`<div class="dk-panel" id="dkDoor"><div class="dk-h">💀 闇カジノ「奈落」<small>NO LIMIT</small></div><div class="dk-r"><span>チップ <b>10万〜10億</b></span><span>上限 <b>なし</b></span><span>闇倍率 <b>最大×100</b></span></div><div class="dim" style="font-size:11px;margin:6px 0">勝ちも負けも、決着の瞬間の「闇倍率」で跳ね上がる。</div><div class="actions"><button class="btn ghost sm" onclick="darkRules()">掟を読む</button><button class="btn ghost sm" onclick="darkLeave()">🚪 表のカジノへ戻る</button></div></div>`);return}
+  const rk=rankOf(S.peak||0);
+  if(S.darkMem)anchor.insertAdjacentHTML('afterend',`<button class="dk-door open" id="dkDoor" onclick="darkEnter()"><span class="dk-ic">💀</span><span style="flex:1;text-align:left"><b>闇カジノ「奈落」へ降りる</b><small>上限なし・チップ10万〜10億・闇倍率 最大×100（所持金100万NOA〜）</small></span><span class="dk-go">▶</span></button>`);
+  else if(rk>=DARK_RANK){anchor.insertAdjacentHTML('afterend',`<button class="dk-door open" id="dkDoor" onclick="darkInvite()"><span class="dk-ic">🎭</span><span style="flex:1;text-align:left"><b>黒い封筒が届いている</b><small>タップして開ける</small></span><span class="dk-go">▶</span></button>`);
+    if(!S.darkInv&&!window.__noJP)setTimeout(()=>{if(CUR==='lobby'&&!$('#modal').classList.contains('on')&&!scenePlaying)darkInvite()},1800)}
+  else anchor.insertAdjacentHTML('afterend',`<div class="dk-door" id="dkDoor"><span class="dk-ic">🔒</span><span style="flex:1;text-align:left"><b>？？？</b><small>「この街には、上限のない賭場があるらしい」― BLACK会員（最高到達 100万NOA）に招待状が届くという噂</small><span class="dk-bar"><i style="width:${clamp((S.peak||0)/VRANKS[DARK_RANK].need,0,1)*100}%"></i></span></span></div>`);
+  if(!$('#capNote')){const f=$('.floors');if(f)f.insertAdjacentHTML('beforebegin',`<div class="capnote" id="capNote">表カジノの上限：チップ <b>10万</b> ／ 1回の賭け <b>100万</b> ／ 1回の払い戻し <b>1,000万</b> NOA</div>`)}
+  /* my casino closed: refund what was invested */
+  if(S.mc&&!S.mcSold){const m=S.mc;let r=Math.floor(m.vault||0);for(const k in MC_TRACKS)for(let i=0;i<(m[k]||0);i++)r+=MC_TRACKS[k].cost[i];S.mcSold=1;save();
+    if(r>0&&!window.__noJP)setTimeout(()=>{showModal(`<div class="center"><div style="font-size:44px">🏢</div><h2>マイカジノを売却しました</h2><p style="font-size:13px;line-height:1.8">カジノ経営は終了しました。<br>これまでの投資額と金庫の残りを、全額お返しします。</p><div class="kv" style="grid-template-columns:1fr;margin:8px 0"><div><small>返金額</small><b>${fmt(r)} NOA</b></div></div><button class="btn gold" id="mcRf" style="width:100%">受け取る</button></div>`);$('#mcRf').onclick=e=>{closeModal();award(r,e.target,{big:r>=20000})}},900);else if(r>0)S.cr+=r}};
+const _thD=thHud;thHud=function(){_thD();const el=$('#thx');if(el&&DK())el.innerHTML='<b style="color:#ff5a4d">💀 闇倍率 最大×100</b>　勝ちも負けも跳ね上がる'};
 /* ================= GACHA ================= */
 function itemPreview(it){if(it.cat==='cardback')return `<div style="width:34px;height:48px;border-radius:5px;background:${it.css};border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 6px #000"></div>`;
   if(it.cat==='chip'){const p=it.pal;const cs=p.chips||DEF_CHIP_COLORS;const c=p.coin;return `<div style="display:flex;align-items:center;gap:3px"><div style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 50%,${c[2]});border:2px solid ${c[3]}"></div><div style="width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,${shade(cs[2],-.5)} 0 50%,transparent 52%),repeating-conic-gradient(${cs[2]} 0 15deg,#fff 15deg 22deg,${cs[2]} 22deg 45deg)"></div></div>`}
