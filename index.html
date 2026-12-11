@@ -721,6 +721,34 @@ body.dark .hero .t{color:#ff5a4d;text-shadow:0 0 18px #ff1030;letter-spacing:.3e
 
 .ps-cups{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ps-c{aspect-ratio:1;font-size:24px;border-radius:12px;border:1px solid #b48cff;background:#1a0f2e;padding:0}.ps-c.used{opacity:.55;border-color:#444}
 .gou-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}.gou-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a2e,#ffd36b)}
+
+/* v17 nation */
+.wr-banner{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1px solid rgba(41,243,255,.45);background:linear-gradient(135deg,#071a2e,#0a0d1f);color:#e9f4ff;font:inherit;text-align:left;cursor:pointer}
+.wr-banner b{display:block;font-size:14px}.wr-banner small{display:block;font-size:11px;opacity:.85;margin-top:2px}.wr-bi{font-size:26px}
+.wr-banner.alert{border-color:#ff5a4d;box-shadow:0 0 14px rgba(255,60,60,.5);animation:wrpulse 1.2s infinite}@keyframes wrpulse{50%{box-shadow:0 0 4px rgba(255,60,60,.2)}}
+.wr-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.wr-flag{font-size:34px}.wr-top b{font-size:17px;display:block}.wr-top small{font-size:11px;color:var(--dim)}
+.wr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wr-stats>div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}
+.wr-stats small{display:block;font-size:9.5px;color:var(--dim)}.wr-stats b{display:block;font-family:var(--font-d);font-size:16px;color:var(--gold);margin:1px 0}
+.wr-hp{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:8px 0;overflow:hidden}.wr-hp i{display:block;height:100%}
+.wr-alert{padding:10px;border-radius:12px;border:1px solid #ff5a4d;background:rgba(80,10,14,.55);font-size:13px;margin-bottom:8px}.wr-alert small{font-size:11px;opacity:.85}
+.wr-calm{padding:8px 10px;border-radius:10px;background:rgba(41,243,255,.07);font-size:11.5px;color:var(--dim);margin-bottom:8px;text-align:center}
+.wr-vault{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#2a2000,#0a0d1f);border:1px solid rgba(255,211,107,.45);margin-bottom:6px}
+.wr-vault small{display:block;font-size:10px;color:var(--dim)}.wr-vault b{font-family:var(--font-d);color:var(--gold);font-size:18px}
+.wr-sec{font-weight:800;font-size:13px;margin:14px 0 6px}.wr-sec small{font-weight:400;font-size:10.5px;color:var(--dim)}
+.wr-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wr-btns small{display:block;font-weight:400;font-size:10px;opacity:.8}
+.wr-wall{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;text-align:left}.wr-wall b{font-family:var(--font-d);white-space:nowrap}
+.wr-map{display:grid;gap:6px}.wr-n{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(0,0,0,.35)}
+.wr-n b{display:block;font-size:13px;color:var(--c)}.wr-n small{display:block;font-size:10.5px;color:var(--dim);line-height:1.5}.wr-ne{font-size:26px;width:34px;text-align:center}
+.wr-n.own{background:linear-gradient(135deg,rgba(41,243,255,.16),rgba(0,0,0,.35));border-color:#29f3ff}.wr-n.lock{opacity:.45}.wr-own{font-size:22px}.wr-n .btn small{display:block;font-size:9.5px;font-weight:400}
+.wb-t{font-family:var(--font-d);font-weight:900;font-size:24px;letter-spacing:.15em}
+.wb-row{display:flex;align-items:center;gap:6px;margin:10px 0}.wb-s{flex:1;min-width:0}.wb-s b{display:block;font-size:12px;line-height:1.3}.wb-e{font-size:40px}.wb-p{font-family:var(--font-d);font-weight:900;font-size:18px}
+.wb-vs{font-family:var(--font-d);font-weight:900;color:var(--gold);font-size:18px}
+.wb-pips{display:flex;gap:6px;justify-content:center;margin-top:4px}.wb-pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}.wb-pips i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.wb-field{position:relative;height:30px;border-radius:15px;overflow:hidden;margin:8px 0;background:var(--c,#ff3d6e)}
+.wb-a{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#0a5a8a,#29f3ff);transition:width .16s;z-index:1}.wb-b{position:absolute;inset:0;background:var(--c)}
+.wb-x{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 14px #fff;transition:left .16s;z-index:2}
+.wb-log{font-size:14px;min-height:42px}
+body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(135deg,#1a0508,#0a0204)}
 </style>
 </head>
 <body>
@@ -1093,7 +1121,7 @@ function openMenu(){showModal(`<h2>MENU</h2><div style="display:grid;gap:8px">
   $$('.fxlv').forEach(b=>b.onclick=()=>{S.fxlv=+b.dataset.l;save();$$('.fxlv').forEach(x=>{const on=+x.dataset.l===S.fxlv;x.className='btn sm fxlv '+(on?(S.fxlv===3?'mag':''):'ghost')});if(S.fxlv===3){stamp('MAX!!',{col:'#ff2bd6',size:.8})}});
   $('#swSfx').onclick=e=>{S.sfx=!S.sfx;e.target.classList.toggle('on',S.sfx);save();AU.click()};
   $('#swBgm').onclick=e=>{S.bgm=!S.bgm;e.target.classList.toggle('on',S.bgm);AU.init();S.bgm?AU.startBgm():AU.stopBgm();save()};
-  $('#resetBtn').onclick=async()=>{closeModal();if(await confirmBox('データ消去','所持金・コレクション・戦績がすべて消えます。本当によろしいですか？','消去する','btn red')){S=defaultState();save();applyCosmetics();WAL.snap();go('lobby');toast('データを初期化しました')}}}
+  $('#resetBtn').onclick=async()=>{closeModal();if(await confirmBox('データ消去','所持金・コレクション・戦績、そして<b>国（領土・城壁・兵）</b>がすべて消えます。本当によろしいですか？','消去する','btn red')){S=defaultState();save();applyCosmetics();WAL.snap();go('lobby');toast('データを初期化しました')}}}
 $('#navMenu').onclick=openMenu;$('#logoBtn').onclick=()=>leaveGame();
 
 /* ================= bankrupt ================= */
@@ -2234,7 +2262,7 @@ function bindLoan(after){$$('.loanb').forEach(b=>b.onclick=()=>{const l=LOANS[+b
   AU.slam(1.3);vignette('rgba(255,30,80,.7)');stamp('LOAN',{col:'#ff3d6e',sub:`+${fmt(l.amt)} NOA（返済 ${fmt(l.rep)}）`,size:.8,shake:1});_aw7(l.amt,null);after&&after()})}
 function onBankrupt(){if(S.debt>0){S.blk=50}S.debt=0;S.chain=0;save()}
 /* auto-repay from every payout */
-const _aw7=award;award=function(n,from,o){if(S.debt>0&&n>0){const cut=Math.min(S.debt,Math.ceil(n*.3));S.debt-=cut;n-=cut;setTimeout(()=>{toast(S.debt>0?`💸 返済 −${fmt(cut)}（残り ${fmt(S.debt)}）`:'💸 借金を完済しました！');if(S.debt===0){stamp('完済!',{col:'#3dffa8',size:.9,shake:1.5})}},500);save()}
+const _aw7=award;award=function(n,from,o){if(S.debt>0&&n>0){const cut=Math.min(S.debt,Math.ceil(n*.3));S.debt-=cut;n-=cut;setTimeout(()=>{toast(S.debt>0?`🏛 国債返済 −${fmt(cut)}（残り ${fmt(S.debt)}）`:'🏛 国債を完済しました！');if(S.debt===0){stamp('完済!',{col:'#3dffa8',size:.9,shake:1.5})}},500);save()}
   _aw7(n,from,o);storyCheck()};
 /* last chance before bankrupt */
 let lcOpen=false;
@@ -2915,12 +2943,14 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=16;
+const NEWS_VER=17;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">⚔ 国家モード（新）</b><p>下のタブ「国家」から。カジノで稼いだNOAで兵を雇い、8つの国を征服しよう。征服した国からは遊ぶたびに貢ぎ物。30〜50ゲームごとに敵が攻めてくるので、城壁で守ろう。</p></div>
+     <div class="rsec" style="border-color:#ff7a2e"><b style="color:#ff7a2e">🏛 借金は「国債」に</b><p>破産したら国債を発行。国債がある間は民の満足度が下がり、0になると内乱が起きる。国は破産しても残るが、「最初からやり直す」と国も滅びる。</p></div>
      <div class="rsec" style="border-color:#6fa8ff"><b style="color:#6fa8ff">🚨 闇カジノ専用のアクシデント</b><p>闇では、表とは別の事件が起きます。ガサ入れ、サマ師のキリ、闇金のトイチ、支配人の毒杯、用心棒ゴウ、仮面の大富豪。</p></div>
      <div class="rsec"><b>🎚 表カジノに上限</b><p>チップ10万／1回の賭け100万／1回の払い戻し1,000万NOAまで。その先は闇で。カジノ経営は終了し、投資額は全額返金されます。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🕹 NEON ARCADE（新フロア・4ゲーム）</b><p>🚀アビス・ロケット（爆発前に脱出、最大×5000）／💣ボム・パネル（めくるほど倍率アップ）／🔴ネオン・プリンコ（最大×1000）／👑ホロ・スクラッチ（3つそろえば最大1000倍）。最初から遊べます。</p></div>
@@ -3136,7 +3166,7 @@ const gName=g=>g==='doubleup'?'ダブルアップ':GAMES[g]?GAMES[g].name:g;
 const _rs11=renderStats;renderStats=function(v){if(S.bestGame&&!GAMES[S.bestGame])S.bestGame='';_rs11(v);const w=$('.wrap',v);if(!w)return;const L=S.legends||[];w.insertAdjacentHTML('beforeend',`<div class="albsec" style="margin-top:18px">伝説の一撃 TOP10</div><div class="glass" style="padding:8px">${L.length?`<table class="stat"><tr><th>#</th><th>ゲーム</th><th>倍率</th><th>獲得</th></tr>${L.map((l,i)=>`<tr><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td style="text-align:left">${gName(l.g)}</td><td>×${fmt(l.x)}</td><td class="neon-g">+${fmt(l.net)}</td></tr>`).join('')}</table>`:'<p class="dim center" style="font-size:12px">まだ記録がありません。大きく勝つとここに刻まれます。</p>'}</div><p class="dim center" style="font-size:10px">最高倍率：×${fmt(S.bestX||0)}</p>`)};
 
 /* ---------- bottom tab bar ---------- */
-(function(){$('#view').insertAdjacentHTML('afterend',`<nav id="tabbar">${[['lobby','ロビー','<path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4Z"/>'],['dive','ダイブ','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'],['album','アルバム','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M5 17 L10 12 L13 15 L16 11 L19 15"/>'],['dark','闇カジノ','<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.2 4.3 3 5.4V19h8v-3.6c1.8-1.1 3-2.9 3-5.4a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/>'],['stats','戦績','<path d="M5 20 V12 M12 20 V5 M19 20 V9"/>']].map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24">${p}</svg><span>${n}</span></button>`).join('')}</nav>`);$$('#tabbar button').forEach(b=>b.onclick=()=>{AU.click();navTo(b.dataset.v)})})();
+(function(){$('#view').insertAdjacentHTML('afterend',`<nav id="tabbar">${[['lobby','ロビー','<path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4Z"/>'],['dive','ダイブ','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'],['album','アルバム','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M5 17 L10 12 L13 15 L16 11 L19 15"/>'],['dark','闇カジノ','<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.2 4.3 3 5.4V19h8v-3.6c1.8-1.1 3-2.9 3-5.4a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/>'],['war','国家','<path d="M6 21 V4"/><path d="M6 4 H18 L15 8 L18 12 H6"/>'],['stats','戦績','<path d="M5 20 V12 M12 20 V5 M19 20 V9"/>']].map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24">${p}</svg><span>${n}</span></button>`).join('')}</nav>`);$$('#tabbar button').forEach(b=>b.onclick=()=>{AU.click();navTo(b.dataset.v)})})();
 function tabbar(){const tb=$('#tabbar');if(!tb)return;const hide=GAMES[CUR]||CUR==='duel'||(CUR==='dive'&&S.dive)||(CUR==='cup'&&typeof CUP!=='undefined'&&CUP);tb.style.display=hide?'none':'';$$('button',tb).forEach(b=>b.classList.toggle('on',b.dataset.v===CUR))}
 
 /* ---------- lobby: resume last game ---------- */
@@ -3441,6 +3471,162 @@ Object.assign(EVENTS,{
     evModal(`<div style="font-size:54px">🎭</div><div class="ev-t" style="color:#ffd36b">仮面の大富豪</div><p>奥のVIP席から、仮面の人物がグラスを掲げた。<br>「君の張り方は面白い。<b>次の勝ち</b>、私が上乗せしよう」</p><div class="ev-n" style="color:#ffd36b">次に勝ったゲームの勝ち分 ×10</div><button class="btn gold" id="evOk" style="width:100%">光栄です</button>`);
     $('#evOk').onclick=()=>{S.luck={x:10,n:1};evClose();luckHud();stamp('パトロン',{col:'#ffd36b',sub:'次の勝ち分が10倍（闇倍率とも掛け算）',size:.9,shake:2})}}},
 });
+/* ================= v17: NATIONS AT WAR — army, walls, bonds, civil war ================= */
+const NATIONS=[
+  {id:'tide',n:'海賊連合ブラックタイド',e:'☠️',col:'#9aa6c8',p:3e4,d:'海を荒らす無法者の寄せ集め。まずはここから。'},
+  {id:'zahal',n:'砂漠王国ザハル',e:'🏜️',col:'#ffb35a',p:2e5,d:'油田で栄えた王国。傭兵が多い。'},
+  {id:'galba',n:'鉄鋼連邦ガルバ',e:'⚙️',col:'#c9d3e6',p:1e6,d:'工場と装甲車の国。守りが堅い。'},
+  {id:'nord',n:'氷原帝国ノルド',e:'❄️',col:'#9ff8ff',p:5e6,d:'極寒の帝国。冬の兵は倒れない。'},
+  {id:'verde',n:'密林国家ヴェルデ',e:'🌿',col:'#3dffa8',p:2.5e7,d:'ジャングルに潜むゲリラの国。'},
+  {id:'aeris',n:'天空都市アエリス',e:'☁️',col:'#a8c8ff',p:1.2e8,d:'雲の上に浮かぶ富豪の都。'},
+  {id:'volt',n:'機械帝国ヴォルト',e:'🤖',col:'#ff7a2e',p:6e8,d:'AIが統べる無人の軍団。'},
+  {id:'abyssal',n:'深淵帝国アビサル',e:'👁️',col:'#ff2bd6',p:3e9,d:'海の底から世界を狙う、最後の帝国。'},
+];
+const NAT=id=>NATIONS.find(n=>n.id===id);
+const WALL_NAME=['なし','木の柵','石垣','レンガの壁','鉄の壁','鋼鉄の城壁','ネオン障壁','電磁シールド','重力壁','量子城塞','次元障壁','神域結界','絶対防壁'];
+const WALL_MAX=12,wallDef=L=>L?Math.round(1e4*Math.pow(3,L-1)):0,wallCost=L=>Math.round(wallDef(L)*.8);
+const jpn=n=>{n=Math.floor(n);if(n>=1e8){const v=n/1e8;return (v>=100?Math.floor(v):v.toFixed(1).replace(/\.0$/,''))+'億'}if(n>=1e4){const v=n/1e4;return (v>=100?Math.floor(v):v.toFixed(1).replace(/\.0$/,''))+'万'}return fmt(n)};
+function WR(){if(!S.war)S.war={on:0,army:0,wall:0,happy:70,conq:[],vault:0,next:40,warned:0,inv:0,invId:null,invP:0,defW:0,atkW:0,rebels:0};return S.war}
+const happyMult=()=>{const h=WR().happy;return h>=40?1:h>=20?.5:.2};
+const tributeRate=()=>Math.floor(WR().conq.reduce((t,id)=>t+NAT(id).p*.001,0)*happyMult());
+const defPower=()=>wallDef(WR().wall)+WR().army;
+const happyFace=h=>h>=70?['😊','満足','#3dffa8']:h>=40?['🙂','ふつう','#29f3ff']:h>=20?['😠','不満','#ffb35a']:['🔥','暴動寸前','#ff3d6e'];
+function happyAdj(d){const w=WR();const b=w.happy;w.happy=clamp(Math.round((w.happy+d)*10)/10,0,100);
+  if(b>=40&&w.happy<40)toast('😠 民の不満が高まっている…（貢ぎ物の収入が半分に）');if(b>=20&&w.happy<20)toast('🔥 暴動寸前！ 内乱が起きるかもしれない');save()}
+const winChance=(a,b)=>{if(a<=0)return 0;if(b<=0)return 1;let w=0;for(let i=0;i<3000;i++){let x=0,y=0;while(x<2&&y<2){a*rnd(.7,1.3)>b*rnd(.7,1.3)?x++:y++}if(x>=2)w++}return w/3000};
+const pct=p=>p>=.995?'ほぼ確実':p<=.005?'ほぼ不可能':Math.round(p*100)+'%';
+ACH.push({id:'war1',name:'初陣',desc:'はじめて他国を征服する',rw:{t:3}},{id:'war4',name:'覇権国家',desc:'4か国を同時に支配する',rw:{t:8}},{id:'warall',name:'世界統一',desc:'8か国すべてを支配する',rw:{t:30}},
+  {id:'wardef',name:'鉄壁',desc:'侵攻を防ぎきる',rw:{t:3}},{id:'wallmax',name:'絶対防壁',desc:'城壁をLv12まで強化する',rw:{t:15}},{id:'rebel',name:'内乱を制す',desc:'内乱を鎮圧する',rw:{t:3}});
+
+/* ---------- battle scene ---------- */
+async function warBattle(o){$('#modal').dataset.lock='1';
+  showModal(`<div class="center wb"><div class="wb-t" style="color:${o.tc||'#ffd36b'}">${o.title}</div>
+   <div class="wb-row"><div class="wb-s"><div class="wb-e">${o.me.e}</div><b>${o.me.n}</b><div class="wb-p" style="color:#29f3ff">${jpn(o.me.p)}</div><div class="wb-pips" id="wbA"><i></i><i></i></div></div>
+    <div class="wb-vs">VS</div>
+    <div class="wb-s"><div class="wb-e">${o.en.e}</div><b style="color:${o.en.col}">${o.en.n}</b><div class="wb-p" style="color:${o.en.col}">${jpn(o.en.p)}</div><div class="wb-pips" id="wbB"><i></i><i></i></div></div></div>
+   <div class="wb-field"><div class="wb-a" id="wbFa" style="width:50%"></div><div class="wb-b" style="--c:${o.en.col}"></div><div class="wb-x" id="wbX" style="left:50%"></div></div>
+   <div class="wb-log" id="wbL">先に2回押し勝った方の勝ち</div></div>`);
+  AU.slam(1);await sleep(900);let a=0,b=0,k=0;
+  while(a<2&&b<2){k++;const ra=o.me.p*rnd(.7,1.3),rb=o.en.p*rnd(.7,1.3),win=ra>rb;const L=$('#wbL');if(!L)break;
+    L.innerHTML=`<b>第${k}波</b>　突撃！`;AU.whoosh();const fa=$('#wbFa'),x=$('#wbX');
+    const seq=[50,win?38:62,win?44:56,50];for(const s of seq){fa.style.width=s+'%';x.style.left=s+'%';AU.tone(rnd(90,160),.12,{type:'sawtooth',vol:.08});await sleep(170)}
+    const share=clamp(ra/(ra+rb)*100,8,92);fa.style.width=share+'%';x.style.left=share+'%';AU.boom();shakeApp(1.4);const r=x.getBoundingClientRect();FX.firework(r.left,r.top+r.height/2,{col:win?'#29f3ff':o.en.col});
+    win?a++:b++;$$('#wbA i').forEach((e,i)=>e.classList.toggle('on',i<a));$$('#wbB i').forEach((e,i)=>e.classList.toggle('on',i<b));
+    L.innerHTML=`第${k}波：${win?'<span style="color:#3dffa8">押し勝った！</span>':'<span style="color:#ff3d6e">押し負けた…</span>'}<br><small class="dim">${jpn(ra)} vs ${jpn(rb)}</small>`;await sleep(1150)}
+  delete $('#modal').dataset.lock;closeModal();return a>=2}
+const ME=()=>({e:'🏙️',n:'オーシャン・シティ'});
+
+/* ---------- attack ---------- */
+async function warAttack(id){const w=WR(),N=NAT(id);if(w.army<=0){toast('兵がいません。まず兵を雇おう');return}const ch=winChance(w.army,N.p);
+  if(!await confirmBox(`${N.e} ${N.n}に侵攻`,`全軍 <b style="color:#29f3ff">${jpn(w.army)}</b> で、敵兵力 <b style="color:${N.col}">${jpn(N.p)}</b> に挑みます。<br>勝率 <b style="color:var(--gold)">${pct(ch)}</b><br><small class="dim">勝てば戦利品 約${jpn(N.p*.6)} NOA と、毎ゲーム ${jpn(N.p*.001)} NOA の貢ぎ物。負けると兵の半分以上を失う。</small>`,'出撃！','btn red'))return;
+  w.on=1;save();const win=await warBattle({title:'侵攻',me:{...ME(),p:w.army},en:{e:N.e,n:N.n,col:N.col,p:N.p}});
+  if(win){w.army=Math.max(0,Math.floor(w.army-Math.min(w.army*.6,N.p*rnd(.3,.5))));w.conq.push(id);w.atkW++;happyAdj(10);const loot=Math.floor(N.p*.6);
+    achv('war1');if(w.conq.length>=4)achv('war4');lightning(innerWidth/2,innerHeight*.4,3,'#ffd36b');await stamp('征服！',{col:'#ffd36b',sub:`${N.n}を支配下に置いた　戦利品 +${jpn(loot)} NOA`,size:1.1,shake:3});award(loot,null,{big:true});
+    if(w.conq.length===NATIONS.length){achv('warall');setTimeout(()=>{FX.confetti(150);AU.big();showModal(`<div class="center"><div style="font-size:54px">🌐</div><h2 style="color:#ffd36b">世界統一</h2><p style="font-size:13px;line-height:1.9">8つの国すべてが、オーシャン・シティの旗の下にひとつになった。<br>カジノで稼いだ一枚一枚のNOAが、世界を変えたのだ。</p><button class="btn gold" style="width:100%" onclick="closeModal()">統治を続ける</button></div>`)},1500)}}
+  else{w.army=Math.floor(w.army*(1-rnd(.5,.7)));happyAdj(-10);vignette('rgba(255,30,80,.85)');await stamp('撤退…',{col:'#ff3d6e',sub:`${N.n}の守りを崩せなかった`,size:1,shake:2,ring:false})}
+  save();if(CUR==='war')VIEWS.war($('#view'))}
+
+/* ---------- scheduled crises (invasion / civil war) ---------- */
+const warBusy=()=>$('#modal').classList.contains('on')||$('#banner').classList.contains('on')||document.querySelector('#stampLayer .stamp')||$('.dubtn')||scenePlaying||jpPending||bankruptOpen||lcOpen||['duel','dive','cup'].includes(CUR)||(CUR==='poker'&&(PK.active||PK.inHand));
+function warQueue(fn){if(window.__noJP)return;const t=()=>{if(warBusy()){setTimeout(t,2500);return}fn()};setTimeout(t,3500)}
+function pickInvader(){const w=WR();const free=NATIONS.filter(n=>!w.conq.includes(n.id));if(free.length){const n=free[0];return{id:n.id,p:Math.round(n.p*rnd(.4,.8)),rebel:0}}const n=NAT(pick(w.conq));return{id:n.id,p:Math.round(n.p*rnd(.3,.5)),rebel:1}}
+async function runInvasion(){const w=WR();if(!w.invId){const v=pickInvader();w.invId=v.id;w.invP=v.p;w.invRebel=v.rebel}const N=NAT(w.invId),P=w.invP,tribute=Math.floor(P*.5);
+  const done=()=>{w.invId=null;w.next=ri(35,50);w.warned=0;w.inv++;save();if(CUR==='war')VIEWS.war($('#view'))};
+  AU.slam(1.2);vignette('rgba(255,60,40,.9)');shakeApp(2);$('#modal').dataset.lock='1';
+  showModal(`<div class="center ev"><div style="font-size:50px">${N.e}</div><div class="ev-t" style="color:#ff5a4d">侵攻だ！！</div><p><b style="color:${N.col}">${N.n}</b>${w.invRebel?'の残党が反旗をひるがえし':'の軍勢が'}、オーシャン・シティに迫っている！</p>
+   <div class="kv" style="margin:8px 0"><div><small>敵の兵力</small><b style="color:${N.col}">${jpn(P)}</b></div><div><small>こちらの守り</small><b style="color:#29f3ff">${jpn(defPower())}</b><small>城壁 ${jpn(wallDef(w.wall))}＋兵 ${jpn(w.army)}</small></div></div>
+   <div class="dim" style="font-size:12px;margin-bottom:8px">防衛の勝率 <b style="color:var(--gold)">${pct(winChance(defPower(),P))}</b></div>
+   <div style="display:grid;gap:8px"><button class="btn red" id="ivFight">迎え撃つ<br><small style="font-weight:400">負けると城壁−1、兵半減、所持金の略奪、領土をひとつ失う</small></button><button class="btn ghost" id="ivPay" ${S.cr<tribute?'disabled':''}>貢ぎ物を差し出して帰ってもらう（−${jpn(tribute)} NOA）</button></div></div>`);
+  $('#ivPay').onclick=()=>{delete $('#modal').dataset.lock;closeModal();evLose(tribute);happyAdj(-5);toast(`💰 ${N.n}は貢ぎ物を受け取って引き上げた。民は少し失望している`);done()};
+  $('#ivFight').onclick=async()=>{delete $('#modal').dataset.lock;closeModal();await sleep(200);const win=await warBattle({title:'防衛戦',tc:'#29f3ff',me:{...ME(),p:defPower()},en:{e:N.e,n:N.n,col:N.col,p:P}});
+    if(win){w.army=Math.max(0,Math.floor(w.army-Math.min(w.army*.4,P*rnd(.1,.25))));w.defW++;happyAdj(8);achv('wardef');const g=Math.floor(P*.2);await stamp('防衛成功！',{col:'#29f3ff',sub:`敵が置いていった物資 +${jpn(g)} NOA`,size:1,shake:2.5});award(g,null,{big:true})}
+    else{w.wall=Math.max(0,w.wall-1);w.army=Math.floor(w.army*.5);const loot=evLose(Math.min(S.cr*.2,P*.5));happyAdj(-20);let lost='';if(w.conq.length){const id=w.conq.includes(N.id)?N.id:w.conq[w.conq.length-1];w.conq=w.conq.filter(x=>x!==id);lost=`　${NAT(id).n}を奪われた`}
+      vignette('rgba(255,30,80,.95)');await stamp('陥落…',{col:'#ff3d6e',sub:`城壁が崩れ、${jpn(loot)} NOA を略奪された${lost}`,size:1,shake:3,ring:false});setTimeout(checkBankrupt,1500)}
+    done()}}
+async function runRebellion(){const w=WR();w.rebelOn=0;const R=Math.round(Math.max(1e4,defPower()*rnd(.5,1)+S.peak*.03)),half=Math.floor(S.cr*.5);
+  AU.slam(1.3);vignette('rgba(255,120,30,.9)');glitch();shakeApp(2.5);$('#modal').dataset.lock='1';
+  showModal(`<div class="center ev"><div style="font-size:50px">🔥</div><div class="ev-t" style="color:#ff7a2e">内乱勃発！！</div><p>重い国債と失政に耐えかねた民衆が、ついに立ち上がった。<br>反乱軍が議事堂を取り囲んでいる！</p>
+   <div class="kv" style="margin:8px 0"><div><small>反乱軍</small><b style="color:#ff7a2e">${jpn(R)}</b></div><div><small>鎮圧に使える力</small><b style="color:#29f3ff">${jpn(w.army+wallDef(w.wall)*.5)}</b><small>兵＋城壁の半分</small></div></div>
+   <div class="dim" style="font-size:12px;margin-bottom:8px">鎮圧の勝率 <b style="color:var(--gold)">${pct(winChance(w.army+wallDef(w.wall)*.5,R))}</b></div>
+   <div style="display:grid;gap:8px"><button class="btn red" id="rbFight">武力で鎮圧する<br><small style="font-weight:400">負けると政権転覆：領土の半分・城壁3段・兵すべて・所持金の半分を失う</small></button><button class="btn ghost" id="rbPay">民の要求をのむ（所持金の半分 ${jpn(half)} NOA を分配）<br><small style="font-weight:400">満足度が50に戻る</small></button></div></div>`);
+  $('#rbPay').onclick=()=>{delete $('#modal').dataset.lock;closeModal();evLose(half);w.happy=50;save();stamp('和解',{col:'#3dffa8',sub:'民衆は武器を置いた',size:.9,shake:1});setTimeout(checkBankrupt,1500)};
+  $('#rbFight').onclick=async()=>{delete $('#modal').dataset.lock;closeModal();await sleep(200);const win=await warBattle({title:'内乱鎮圧',tc:'#ff7a2e',me:{e:'🏛️',n:'政府軍',p:w.army+wallDef(w.wall)*.5},en:{e:'🔥',n:'反乱軍',col:'#ff7a2e',p:R}});
+    if(win){w.army=Math.floor(w.army*.6);w.happy=30;w.rebels++;achv('rebel');save();await stamp('鎮圧',{col:'#29f3ff',sub:'秩序は戻った…だが民の心は冷えている',size:1,shake:2})}
+    else{const n=Math.ceil(w.conq.length/2);const lost=w.conq.splice(-n,n);w.wall=Math.max(0,w.wall-3);w.army=0;evLose(S.cr*.5);w.happy=50;save();vignette('rgba(255,30,80,.95)');
+      await stamp('政権転覆',{col:'#ff3d6e',sub:lost.length?`${lost.map(id=>NAT(id).n).join('・')}が独立した`:'すべてを失った',size:1.1,shake:3,ring:false});setTimeout(checkBankrupt,1500)}
+    if(CUR==='war')VIEWS.war($('#view'))}}
+
+/* ---------- per-game tick ---------- */
+const _recW=record;record=function(game,bet,ret){_recW(game,bet,ret);if(bet<=0)return;const w=WR();
+  const t=tributeRate();if(t>0)w.vault+=t;
+  if(S.debt>0)happyAdj(-Math.min(1.5,.2+Math.min(1,S.debt/Math.max(1e4,S.peak*.2))));else if(w.happy<75)w.happy=Math.min(75,w.happy+.2);
+  if(w.on){w.next--;if(w.next===8&&!w.warned){w.warned=1;const v=pickInvader();w.invId=v.id;w.invP=v.p;w.invRebel=v.rebel;const N=NAT(v.id);setTimeout(()=>toast(`⚔ ${N.e} ${N.n}${v.rebel?'の残党':''}が侵攻の準備中！ あと8ゲーム`),1200)}
+    if(w.next<=0&&!w.invQ){w.invQ=1;warQueue(()=>{w.invQ=0;runInvasion()})}}
+  if(!w.rebelOn&&(w.happy<=0||(w.happy<20&&Math.random()<.06))){w.rebelOn=1;warQueue(runRebellion)}
+  save()};
+
+/* ---------- national bonds (replace the loan shark) ---------- */
+const bondBase=()=>Math.max(1e4,Math.round((S.peak*.05+tributeRate()*30)/1000)*1000);
+const BOND_OPT=[[1,15],[3,25],[10,40]];
+loanHTML=function(){const b=bondBase();return `<div class="loanbox"><div style="font-size:12px;text-align:left"><b style="color:#ffd36b">🏛 国債を発行する</b>　国の借金でNOAを用意します。返済は勝つたびに払い戻しの30%から自動。<br><span class="dim">借金がある間、民の満足度は下がり続け、0になると内乱が起きます。</span></div>
+  <div class="row" style="gap:6px;margin-top:8px">${BOND_OPT.map(([x,h],i)=>`<button class="btn ${i?'red':'gold'} sm bondb" data-i="${i}" style="flex:1">${jpn(b*x)}<br><small style="font-weight:400">返済${jpn(b*x*1.3)}／満足度−${h}</small></button>`).join('')}</div>${S.debt>0?`<div class="dim" style="font-size:10px;margin-top:6px">いまの国債残高 ${jpn(S.debt)} NOA</div>`:''}</div>`};
+bindLoan=function(after){$$('.bondb').forEach(btn=>btn.onclick=()=>{const [x,h]=BOND_OPT[+btn.dataset.i];const amt=bondBase()*x;S.debt=(S.debt||0)+Math.round(amt*1.3);WR().on=1;happyAdj(-h);save();
+  if(bankruptOpen){bankruptOpen=false;delete $('#modal').dataset.lock}closeModal();AU.slam(1.2);vignette('rgba(255,200,60,.6)');stamp('国債発行',{col:'#ffd36b',sub:`+${jpn(amt)} NOA（返済 ${jpn(amt*1.3)}）`,size:.85,shake:1.2});_aw7(amt,null);after&&after()})};
+onBankrupt=function(){S.chain=0;happyAdj(-25);save()};
+renderDebtPanel=function(){const el=$('#dbPanel');if(!el)return;
+  if(S.debt>0){const f=happyFace(WR().happy);el.innerHTML=`<div class="pn-h"><b style="color:#ffd36b">🏛 国債残高</b><span style="font-family:var(--font-d);color:#ffd36b">${fmt(S.debt)} NOA</span></div><div class="dim" style="font-size:11px">勝つたびに払い戻しの30%で自動返済。残高がある間は民の満足度が下がります（いま ${f[0]} ${Math.round(WR().happy)}）。</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn ghost sm" id="payAll" style="flex:1" ${S.cr<S.debt?'disabled':''}>全額返済</button><button class="btn ghost sm" id="payTen" style="flex:1" ${S.cr<1000?'disabled':''}>1割返済</button></div>`;
+    $('#payAll').onclick=()=>{if(spend(S.debt)){S.debt=0;happyAdj(10);stamp('完済!',{col:'#3dffa8',sub:'民の満足度 +10',size:.9});renderDebtPanel()}};$('#payTen').onclick=()=>{const n=Math.min(S.cr,Math.max(1000,Math.ceil(S.debt*.1)),S.debt);if(spend(n)){S.debt-=n;save();renderDebtPanel()}};el.style.display=''}
+  else if(S.cr<3000){el.innerHTML=loanHTML();bindLoan(()=>go('lobby'));el.style.display=''}else el.style.display='none'};
+/* bankrupt screen: small restart hurts the people, full reset destroys the nation */
+function warPatchBR(){const w=WR();const r=$('#brReset');if(!r||r.dataset.w)return;r.dataset.w=1;
+  const sm=$('#brSmall small');if(sm)sm.innerHTML='コレクション・国はそのまま。国庫が空になり民の満足度 −25';
+  const orig=r.onclick;let armed=false;r.querySelector('small').innerHTML='すべて初期化して10,000NOAから。<b>国も滅びます</b>';
+  r.onclick=()=>{if(!armed){armed=true;r.innerHTML=`本当に国を滅ぼす？<br><small style="font-weight:400">領土${w.conq.length}か国・城壁Lv${w.wall}・兵${jpn(w.army)}・国債もすべて消える。もう一度押すと初期化</small>`;AU.heart();return}orig()}}
+const _smW=showModal;showModal=function(...a){const r=_smW(...a);if($('#brReset'))setTimeout(warPatchBR,0);return r};
+
+/* ---------- nation screen ---------- */
+VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);save()}const f=happyFace(w.happy),t=tributeRate(),nextW=w.wall<WALL_MAX?wallCost(w.wall+1):0;
+  const reach=w.conq.length;const inv=w.invId&&w.warned?NAT(w.invId):null;
+  v.innerHTML=`<div class="wrap"><div class="gtop" style="padding:0 0 8px">${backBtn()}<div><div class="title neon-c">NATION</div><div class="sub">カジノで稼いだNOAで、国を守り、世界を獲る</div></div><button class="btn ghost sm" id="wrHelp" style="margin-left:auto">？遊び方</button></div>
+   <div class="wr-top"><div class="wr-flag">🏙️</div><div style="flex:1;min-width:0"><b>オーシャン・シティ</b><small>領土 ${1+w.conq.length}／${NATIONS.length+1}　｜　征服${w.atkW}・防衛${w.defW}</small></div></div>
+   <div class="wr-stats"><div><small>⚔ 兵力</small><b>${jpn(w.army)}</b></div><div><small>🧱 城壁 Lv${w.wall}</small><b>${jpn(wallDef(w.wall))}</b><small>${WALL_NAME[w.wall]}</small></div><div><small>🛡 守り合計</small><b>${jpn(defPower())}</b></div>
+    <div><small>${f[0]} 民の満足度</small><b style="color:${f[2]}">${Math.round(w.happy)}</b><small>${f[1]}</small></div><div><small>🏛 国債</small><b style="color:${S.debt>0?'#ff5a4d':'inherit'}">${S.debt>0?jpn(S.debt):'なし'}</b></div><div><small>💰 貢ぎ物</small><b>${jpn(t)}</b><small>／ゲーム${happyMult()<1?'（不満で減少）':''}</small></div></div>
+   <div class="wr-hp"><i style="width:${w.happy}%;background:${f[2]}"></i></div>
+   ${inv?`<div class="wr-alert">⚔ ${inv.e} <b>${inv.n}</b>${w.invRebel?'の残党':''}が侵攻準備中　あと <b>${Math.max(0,w.next)}</b> ゲーム<br><small>敵兵力 ${jpn(w.invP)} ／ こちらの守り ${jpn(defPower())}（防衛勝率 ${pct(winChance(defPower(),w.invP))}）</small></div>`:`<div class="wr-calm">次の侵攻まで 約${Math.max(0,w.next)}ゲーム（8ゲーム前に予告されます）</div>`}
+   <div class="wr-vault"><div><small>国庫（貢ぎ物）</small><b id="wrV">${fmt(Math.floor(w.vault))} NOA</b></div><button class="btn gold" id="wrCol" ${w.vault<1?'disabled':''}>回収</button></div>
+   <div class="wr-sec">⚔ 兵を雇う <small>（1 NOA ＝ 兵力1。攻めにも守りにも使える。戦うと減る）</small></div>
+   <div class="wr-btns">${[1e4,1e5,1e6,1e7,1e8,1e9].map(n=>`<button class="btn ghost sm wrA" data-n="${n}" ${S.cr<n?'disabled':''}>+${jpn(n)}</button>`).join('')}</div>
+   <div class="wr-sec">🧱 城壁を強化 <small>（守り専用。兵より安いが、侵攻に負けると1段崩れる）</small></div>
+   ${w.wall<WALL_MAX?`<button class="btn wr-wall" id="wrWall" ${S.cr<nextW?'disabled':''}><span>Lv${w.wall+1}「${WALL_NAME[w.wall+1]}」　守り ${jpn(wallDef(w.wall+1))}</span><b>${jpn(nextW)} NOA</b></button>`:'<div class="wr-calm">城壁は最大強化済み</div>'}
+   <div class="wr-sec">🏛 内政</div>
+   <div class="wr-btns"><button class="btn ghost sm" id="wrFest" ${S.cr<festCost()?'disabled':''}>🎆 祭りを開く<br><small>${jpn(festCost())}／満足度+15</small></button><button class="btn ghost sm" id="wrTax">💸 増税する<br><small>+${jpn(taxGain())}／満足度−15</small></button><button class="btn ghost sm" id="wrBond">🏛 国債を発行<br><small>${jpn(bondBase())}〜</small></button></div>
+   <div class="wr-sec">🌐 世界地図 <small>（ひとつ征服すると、次の国に攻め込める）</small></div>
+   <div class="wr-map">${NATIONS.map((N,i)=>{const own=w.conq.includes(N.id),can=!own&&i<=reach;return `<div class="wr-n ${own?'own':can?'can':'lock'}" style="--c:${N.col}"><div class="wr-ne">${can||own?N.e:'❔'}</div><div style="flex:1;min-width:0"><b>${can||own?N.n:'？？？'}</b><small>${own?`支配中　貢ぎ物 ${jpn(N.p*.001)}／ゲーム`:can?`敵兵力 ${jpn(N.p)}　｜　${N.d}`:'前の国を征服すると見える'}</small></div>${can?`<button class="btn red sm wrGo" data-id="${N.id}">侵攻<br><small>勝率${pct(winChance(w.army,N.p))}</small></button>`:own?'<span class="wr-own">🏳</span>':''}</div>`}).join('')}</div>
+   <p class="dim center" style="font-size:10px;margin-top:12px;line-height:1.6">国（領土・城壁・兵・国債）は破産しても残ります。「最初からやり直す」と国は滅びます。</p></div>`;
+  const re=()=>VIEWS.war(v);
+  $('#wrHelp').onclick=warHelp;
+  $('#wrCol').onclick=e=>{const n=Math.floor(w.vault);if(n<1)return;w.vault-=n;save();award(n,e.target,{big:n>=1e5});stamp('貢ぎ物',{col:'#ffd36b',sub:`+${jpn(n)} NOA`,size:.8});setTimeout(re,900)};
+  $$('.wrA',v).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!spend(n))return;w.army+=n;save();AU.whoosh();AU.chip();toast(`⚔ 兵力 +${jpn(n)}`);re()});
+  const wb=$('#wrWall');if(wb)wb.onclick=async()=>{const c=wallCost(w.wall+1);if(!spend(c))return;w.wall++;save();AU.big();const r=wb.getBoundingClientRect();FX.firework(r.left+r.width/2,r.top,{col:'#29f3ff'});if(w.wall>=WALL_MAX)achv('wallmax');await stamp(`城壁 Lv${w.wall}`,{col:'#29f3ff',sub:WALL_NAME[w.wall],size:.85,shake:1.5});re()};
+  $('#wrFest').onclick=()=>{const c=festCost();if(!spend(c))return;happyAdj(15);FX.confetti(70);AU.win();stamp('祭りだ！',{col:'#ffd36b',sub:'民の満足度 +15',size:.9,shake:1});setTimeout(re,600)};
+  $('#wrTax').onclick=async()=>{if(!await confirmBox('増税','民から税を取り立てます。満足度が15下がります。<br>20を切ると内乱の危険があります。','取り立てる','btn red'))return;const g=taxGain();happyAdj(-15);award(g,null);stamp('増税',{col:'#ff7a2e',sub:`+${jpn(g)} NOA`,size:.8});re()};
+  $('#wrBond').onclick=()=>{showModal(loanHTML()+'<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal()">やめる</button>');bindLoan(re)};
+  $$('.wrGo',v).forEach(b=>b.onclick=()=>warAttack(b.dataset.id));
+  if(!S.warSeen){S.warSeen=1;save();setTimeout(warHelp,500)}};
+const festCost=()=>Math.max(2000,Math.round(S.peak*.03/1000)*1000);
+const taxGain=()=>Math.max(2000,Math.round((S.peak*.03+tributeRate()*20)/1000)*1000);
+function warHelp(){showModal(`<h2>⚔ 国家モードの遊び方</h2>
+  <div class="rsec"><b>① 兵を雇って、他国を征服</b><p>NOAで兵を雇い（1NOA＝兵力1）、世界地図の国に侵攻。2回押し勝てば征服。征服した国からは、カジノで1ゲーム遊ぶたびに「貢ぎ物」が国庫に入る。</p></div>
+  <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">② 城壁で自国を守る</b><p>30〜50ゲームごとに、他国が攻めてくる（8ゲーム前に予告）。守り＝城壁＋兵。負けると城壁が崩れ、所持金を略奪され、領土を奪われる。</p></div>
+  <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">③ お金がなくなったら国債</b><p>破産したら、国債を発行してNOAを用意できる。返済は勝ち分から自動。ただし国債がある間、民の満足度は下がり続ける。</p></div>
+  <div class="rsec" style="border-color:#ff7a2e"><b style="color:#ff7a2e">④ 民が苦しむと内乱</b><p>満足度が20を切ると内乱の危険、0で確実に起きる。鎮圧に負けると政権転覆で領土の半分を失う。祭りで満足度を上げ、国債は早めに返そう。</p></div>
+  <p class="dim" style="font-size:11px">国は破産しても残ります。「最初からやり直す」と国は滅びます。</p><button class="btn gold" style="width:100%;margin-top:8px" onclick="closeModal()">わかった</button>`)}
+
+/* ---------- lobby, tab, theme, news ---------- */
+THEMES.war={bpm:118,ch:[[45,48,52],[41,45,48],[43,47,50],[40,44,47]],arp:[0,0,1,0,2,0,1,2],arpOct:-12,wave:'sawtooth',bass:2,kick:[0,4,8,10,12],snare:[4,12],hat:[2,6,10,14],pad:.04,arpVol:.02,gong:1};
+const _tfW=themeFor;themeFor=function(v){return v==='war'&&!DK()?'war':_tfW(v)};
+const _dlW=decorateLobby;decorateLobby=function(){_dlW();if($('#wrBanner'))return;const a=$('#dkDoor')||$('#dvBanner')||$('.hero');if(!a)return;const w=WR(),f=happyFace(w.happy);const inv=w.invId&&w.warned&&w.on;
+  a.insertAdjacentHTML('afterend',`<button class="wr-banner ${inv?'alert':''}" id="wrBanner" onclick="go('war')"><span class="wr-bi">${inv?'⚔':'🏙️'}</span><span style="flex:1;text-align:left"><b>${w.on?'国家：オーシャン・シティ':'国家モード（NEW）'}</b><small>${w.on?`領土 ${1+w.conq.length}/${NATIONS.length+1}　${f[0]}満足度 ${Math.round(w.happy)}　${inv?`<span style="color:#ff5a4d">侵攻まで ${Math.max(0,w.next)}ゲーム！</span>`:`国庫 ${jpn(w.vault)}`}`:'兵を雇い、城壁を築き、世界を獲れ'}</small></span><span class="dk-go">▶</span></button>`)};
 /* ================= GACHA ================= */
 function itemPreview(it){if(it.cat==='cardback')return `<div style="width:34px;height:48px;border-radius:5px;background:${it.css};border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 6px #000"></div>`;
   if(it.cat==='chip'){const p=it.pal;const cs=p.chips||DEF_CHIP_COLORS;const c=p.coin;return `<div style="display:flex;align-items:center;gap:3px"><div style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 50%,${c[2]});border:2px solid ${c[3]}"></div><div style="width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,${shade(cs[2],-.5)} 0 50%,transparent 52%),repeating-conic-gradient(${cs[2]} 0 15deg,#fff 15deg 22deg,${cs[2]} 22deg 45deg)"></div></div>`}
