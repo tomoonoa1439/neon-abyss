@@ -851,6 +851,16 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 .fin-h{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:800}.fin-h span:first-child{flex:1}.fin-h b{font-family:var(--font-d);color:#ffd36b;width:44px;text-align:right}.fin-v{font-family:var(--font-d);font-size:12px;min-width:64px;text-align:right}
 .fin-r{width:100%;accent-color:#3dffa8;margin:6px 0 0}.fin-r.b{accent-color:#ff9d2e}
 .fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.fr-grid>div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.fr-grid .wide{grid-column:1/-1}.fr-grid small{display:block;font-size:10px;color:var(--dim)}.fr-grid b{display:block;font-family:var(--font-d);font-size:17px}
+
+/* v25 market & lottery */
+.mk-entry{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.mk-b{display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:12px;border:1px solid rgba(255,211,107,.45);background:linear-gradient(135deg,#1e1a05,#0a0d1f);color:#e9f4ff;font:inherit;font-size:22px;cursor:pointer}.mk-b b{font-size:13px;margin-top:2px}.mk-b small{font-size:10px;color:var(--dim)}
+.stk-list{display:grid;gap:6px}.stk-i{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:rgba(0,0,0,.35);color:#e9f4ff;font:inherit;text-align:left;cursor:pointer}
+.stk-e{font-size:24px}.stk-n{flex:1;min-width:0}.stk-n b{display:block;font-size:13px}.stk-n small{display:block;font-size:10px;color:var(--dim)}.stk-p{text-align:right;min-width:62px}.stk-p b{display:block;font-family:var(--font-d);font-size:14px}.stk-p small{font-size:10px;font-family:var(--font-d)}
+.spk{display:block;width:70px;height:28px}.modal .spk,#modal .spk{width:100%;height:auto}
+.lt-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lt-o{padding:12px 4px;border-radius:12px;border:1px solid rgba(255,211,107,.5);background:linear-gradient(135deg,#2a2000,#0a0d1f);color:#e9f4ff;font:inherit;cursor:pointer}.lt-o b{display:block;font-family:var(--font-d);font-size:17px;color:#ffd36b}.lt-o small{display:block;font-size:10px;color:var(--dim)}
+.lt-tbl{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px}.lt-tbl span{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.06)}
+.lt-mine{display:flex;flex-wrap:wrap;gap:4px}.lt-mine span{font-family:var(--font-d);font-size:11px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07)}.lt-mine .k1{background:rgba(41,243,255,.25)}.lt-mine .k2{background:rgba(61,255,168,.3)}.lt-mine .k3{background:rgba(255,211,107,.45);color:#000}.lt-mine .k4{background:#ffd36b;color:#000;box-shadow:0 0 10px #ffd36b}
+.lt-reel{display:flex;justify-content:center;gap:8px;margin:14px 0}.lt-reel span{width:52px;height:68px;border-radius:12px;background:#06071a;border:2px solid rgba(255,211,107,.4);font-family:var(--font-d);font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center;color:#e9f4ff}.lt-reel span.on{border-color:#ffd36b;color:#ffd36b;box-shadow:0 0 16px rgba(255,211,107,.6)}
 </style>
 </head>
 <body>
@@ -3045,12 +3055,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=22;
+const NEWS_VER=23;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">📈 株式市場・🎫 国営宝くじ・🕵 諜報・🎰 カジノ税</b><p>8社の株を売買（戦争やニュースで株価が動く）。国営宝くじの胴元になって国民に売る（1等が出たら国が払う）。外交画面から他国に破壊工作・技術窃取・世論工作。財政にカジノ税が加わった。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">💴 財政</b><p>国家に「財政」タブ。住民税・法人税・消費税・関税の税率と、防衛・福祉・教育・治安・インフラ・外交の予算を決めて、国の収支を回そう。経済規模（GDP）が育ち、30ゲームごとに年度決算。赤字が続くと国債が増え、格付けが下がる。</p></div>
      <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">🏙 国家が「国を築くゲーム」に</b><p>国家画面が5つのタブに。都市（7種の建物で街を育てる）、軍事、外交（贈り物・条約・貿易・同盟・降伏勧告）、統治（征服した国の忠誠度とライバル総督）、内政。国名と国旗も決められ、豊作・疫病・地震・選挙などの世界の出来事も起きる。</p></div>
      <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">💰 資産ランク</b><p>所持金と預金の合計が多いほど、勝ち分ボーナス（最大+15%）、スリよけのボディガード、20ゲームごとの配当金、保険・祭りの割引がつく。持っている間だけの特典なので、減ると下がる。</p></div>
@@ -3626,7 +3637,7 @@ ACH.push({id:'war1',name:'初陣',desc:'はじめて他国を征服する',rw:{t
   {id:'wardef',name:'鉄壁',desc:'侵攻を防ぎきる',rw:{t:3}},{id:'wallmax',name:'絶対防壁',desc:'城壁をLv12まで強化する',rw:{t:15}},{id:'rebel',name:'内乱を制す',desc:'内乱を鎮圧する',rw:{t:3}});
 
 /* ---------- battle scene ---------- */
-async function warBattle(o){$('#modal').dataset.lock='1';
+async function warBattle(o){$('#modal').dataset.lock='1';stockShock('war');
   showModal(`<div class="center wb"><div class="wb-t" style="color:${o.tc||'#ffd36b'}">${o.title}</div>
    <div class="wb-row"><div class="wb-s"><div class="wb-e">${o.me.e}</div><b>${o.me.n}</b><div class="wb-p" style="color:#29f3ff">${jpn(o.me.p)}</div><div class="wb-pips" id="wbA"><i></i><i></i></div></div>
     <div class="wb-vs">VS</div>
@@ -3644,10 +3655,10 @@ async function warBattle(o){$('#modal').dataset.lock='1';
 const ME=()=>({e:natFlag(46),n:natName()});
 
 /* ---------- attack ---------- */
-async function warAttack(id){const w=WR(),N=NAT(id);if(w.army<=0){toast('兵がいません。まず兵を雇おう');return}if(!await dipBreakCheck(id))return;const ch=winChance(atkPower(),N.p);
-  if(!await confirmBox(`${N.e} ${N.n}に侵攻`,`全軍 <b style="color:#29f3ff">${jpn(atkPower())}</b>${allyAtk()?`（同盟軍 ${jpn(allyAtk())} を含む）`:''} で、敵兵力 <b style="color:${N.col}">${jpn(N.p)}</b> に挑みます。<br>勝率 <b style="color:var(--gold)">${pct(ch)}</b><br><small class="dim">勝てば戦利品 約${jpn(N.p*.6)} NOA と、毎ゲーム ${jpn(N.p*.001)} NOA の貢ぎ物。負けると兵の半分以上を失う。</small>`,'出撃！','btn red'))return;
-  w.on=1;save();const win=await warBattle({title:'侵攻',me:{...ME(),p:atkPower()},en:{e:N.e,n:N.n,col:N.col,p:N.p}});
-  if(win){w.army=Math.max(0,Math.floor(w.army-Math.min(w.army*.6,N.p*rnd(.3,.5))*lossMult()));w.conq.push(id);provGain(id,60);w.atkW++;happyAdj(10);const loot=Math.floor(N.p*.6);
+async function warAttack(id){const w=WR(),N=NAT(id);if(w.army<=0){toast('兵がいません。まず兵を雇おう');return}if(!await dipBreakCheck(id))return;const NP=natPow(id);const ch=winChance(atkPower(),NP);
+  if(!await confirmBox(`${N.e} ${N.n}に侵攻`,`全軍 <b style="color:#29f3ff">${jpn(atkPower())}</b>${allyAtk()?`（同盟軍 ${jpn(allyAtk())} を含む）`:''} で、敵兵力 <b style="color:${N.col}">${jpn(NP)}</b> に挑みます。<br>勝率 <b style="color:var(--gold)">${pct(ch)}</b><br><small class="dim">勝てば戦利品 約${jpn(N.p*.6)} NOA と、毎ゲーム ${jpn(N.p*.001)} NOA の貢ぎ物。負けると兵の半分以上を失う。</small>`,'出撃！','btn red'))return;
+  w.on=1;save();const win=await warBattle({title:'侵攻',me:{...ME(),p:atkPower()},en:{e:N.e,n:N.n,col:N.col,p:NP}});
+  if(win){w.army=Math.max(0,Math.floor(w.army-Math.min(w.army*.6,NP*rnd(.3,.5))*lossMult()));w.conq.push(id);provGain(id,60);w.atkW++;happyAdj(10);const loot=Math.floor(N.p*.6);
     achv('war1');if(w.conq.length>=4)achv('war4');lightning(innerWidth/2,innerHeight*.4,3,'#ffd36b');await stamp('征服！',{col:'#ffd36b',sub:`${N.n}を支配下に置いた　戦利品 +${jpn(loot)} NOA`,size:1.1,shake:3});award(loot,null,{big:true});
     if(w.conq.length===NATIONS.length){achv('warall');setTimeout(()=>{FX.confetti(150);AU.big();showModal(`<div class="center"><div style="font-size:54px">🌐</div><h2 style="color:#ffd36b">世界統一</h2><p style="font-size:13px;line-height:1.9">8つの国すべてが、${natName()}の旗の下にひとつになった。<br>カジノで稼いだ一枚一枚のNOAが、世界を変えたのだ。</p><button class="btn gold" style="width:100%" onclick="closeModal()">統治を続ける</button></div>`)},1500)}}
   else{w.army=Math.floor(w.army*(1-rnd(.5,.7)*lossMult()));happyAdj(-10);vignette('rgba(255,30,80,.85)');await stamp('撤退…',{col:'#ff3d6e',sub:`${N.n}の守りを崩せなかった`,size:1,shake:2,ring:false})}
@@ -3919,14 +3930,15 @@ function dipModal(id,re){const N=NAT(id),x=dip(id),p=PERS[NAT_PERS[id]],emb=bLv(
     <button class="dp-a" id="dpTrade" ${x.trade||x.rel<50||!bLv('port')?'disabled':''}><b>🚢 貿易協定</b><small>${x.trade?`締結済み：毎ゲーム 国庫に +${jpn(N.p*.0004*(1+bLv('port')*.15))}`:!bLv('port')?'港（Lv1以上）が必要':x.rel<50?'関係+50から':`成功率 ${pct(chance(50))}　毎ゲーム 国庫に +${jpn(N.p*.0004*(1+bLv('port')*.15))}`}</small></button>
     <button class="dp-a" id="dpAlly" ${x.ally||x.rel<80?'disabled':''}><b>🤝 同盟</b><small>${x.ally?'締結済み':x.rel<80?'関係+80から':`成功率 ${pct(chance(80))}`}　守り +${jpn(N.p*.3)}／侵攻に同行 +${jpn(N.p*.2)}</small></button>
     <button class="dp-a red" id="dpYield" ${ratio<2?'disabled':''}><b>🏳 降伏勧告（無血開城）</b><small>${ratio<2?`兵力が相手の2倍（${jpn(N.p*2)}）以上で使える`:`成功率 ${pct(yieldP)}　成功すれば戦わずに支配。失敗すると関係 −40`}</small></button>
-   </div><button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeModal()">閉じる</button>`);
+   </div>${spyHTML(id)}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeModal()">閉じる</button>`);
   const act=async(ok,good,bad)=>{closeModal();for(let i=0;i<3;i++){AU.heart();await sleep(260)}if(Math.random()<ok){good();AU.win()}else{bad();AU.lose()}save();re()};
   $('#dpGift').onclick=()=>{if(!spend(giftC))return;dipHit(id,15*p.gift);closeModal();AU.coin();toast(`🎁 ${N.n}は贈り物を受け取った（関係 +${Math.round(15*p.gift)}）`);re()};
   $('#dpPact').onclick=()=>act(chance(30),()=>{x.pact=1;stamp('不可侵条約',{col:'#29f3ff',sub:`${N.n}と締結`,size:.85,shake:1})},()=>{dipHit(id,-10);toast(`📜 ${N.n}は条約を拒否した（関係 −10）`)});
   $('#dpTrade').onclick=()=>act(chance(50),()=>{x.trade=1;stamp('貿易協定',{col:'#ffd36b',sub:`${N.n}との交易が始まった`,size:.85,shake:1})},()=>{dipHit(id,-10);toast(`🚢 ${N.n}は貿易を拒否した（関係 −10）`)});
   $('#dpAlly').onclick=()=>act(chance(80),()=>{x.ally=1;x.pact=1;achv('ally');stamp('同盟締結',{col:'#3dffa8',sub:`${N.n}が味方についた`,size:.95,shake:2})},()=>{dipHit(id,-10);toast(`🤝 ${N.n}は同盟を断った（関係 −10）`)});
   $('#dpYield').onclick=()=>act(yieldP,()=>{const w=WR();w.conq.push(id);provGain(id,70);x.pact=x.trade=x.ally=0;w.atkW++;happyAdj(8);achv('war1');achv('peace');if(w.conq.length>=4)achv('war4');if(w.conq.length===NATIONS.length)achv('warall');lightning(innerWidth/2,innerHeight*.4,2,'#ffd36b');stamp('無血開城',{col:'#ffd36b',sub:`${N.n}は戦わずに降伏した`,size:1.1,shake:2.5})},
-    ()=>{dipHit(id,-40);vignette('rgba(255,30,80,.8)');stamp('拒否',{col:'#ff3d6e',sub:`${N.n}は激怒している（関係 −40）`,size:.9,shake:2,ring:false})})}
+    ()=>{dipHit(id,-40);vignette('rgba(255,30,80,.8)');stamp('拒否',{col:'#ff3d6e',sub:`${N.n}は激怒している（関係 −40）`,size:.9,shake:2,ring:false})});
+  bindSpy(id,re)}
 
 /* ---------- provinces: loyalty & governors ---------- */
 const GOV={vargas:{t:'力の支配',d:'独立反乱の鎮圧力 ×2',sup:2,loy:.05,trib:1},mina:{t:'効率経営',d:'貢ぎ物 +40%',sup:1,loy:0,trib:1.4},doc:{t:'仁政',d:'忠誠度 毎ゲーム +0.25',sup:1,loy:.25,trib:1},raven:{t:'監視網',d:'独立反乱が起きにくい（1/3）',sup:1.3,loy:.08,trib:1,calm:.33},
@@ -3968,7 +3980,7 @@ function wevMult(k){const e=WR().wev;if(!e||!(e.n>0))return 1;if(k==='trib')retu
 function bankRateMult(){return wevMult('bank')}
 function lossMult(){return 1-bLv('barracks')*.07}
 async function runWorldEvent(force){const w=WR();const ev=force?WEVS.find(e=>e.id===force):pick(WEVS.filter(e=>(e.id!=='unrest'||w.conq.length)&&(e.id!=='quake'||cityTotal())));w.wevNext=ri(30,45);
-  if(ev.n0)w.wev={id:ev.id,n:ev.n0};ev.go&&ev.go();save();AU.slam(.8);
+  if(ev.n0)w.wev={id:ev.id,n:ev.n0};ev.go&&ev.go();stockShock(ev.id);save();AU.slam(.8);
   showModal(`<div class="center ev"><div style="font-size:52px">${ev.e}</div><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">WORLD EVENT</div><div class="ev-t">${ev.n}</div><p>${ev.d}</p><div id="wevX"></div><button class="btn gold" id="wevOk" style="width:100%">わかった</button></div>`);
   const ok=$('#wevOk');ok.onclick=()=>{closeModal();if(CUR==='war')VIEWS.war($('#view'))};
   if(ev.id==='quake'){const owned=BLDS.filter(b=>bLv(b.id)>0),b=pick(owned);if(typeof insPlan==='function'&&insPlan()&&insPlan().id==='full')$('#wevX').innerHTML=`<div class="ins-pay">💎 完全補償保険で、${b.e}${b.n}は無傷だった</div>`;else{w.bld[b.id]--;save();$('#wevX').innerHTML=`<div class="ev-n" style="color:#ff3d6e">${b.e} ${b.n} Lv${bLv(b.id)+1} → Lv${bLv(b.id)}</div>`;shakeApp(3)}}
@@ -4006,7 +4018,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
     <div class="wr-sec">⚔ 兵を雇う <small>（1 NOA ＝ 兵力1）</small></div><div class="wr-btns">${[1e4,1e5,1e6,1e7,1e8,1e9].map(n=>`<button class="btn ghost sm wrA" data-n="${n}" ${S.cr<n?'disabled':''}>+${jpn(n)}</button>`).join('')}</div>
     <div class="wr-sec">🧱 城壁を強化</div>${w.wall<WALL_MAX?`<button class="btn wr-wall" id="wrWall" ${S.cr<nextW?'disabled':''}><span>Lv${w.wall+1}「${WALL_NAME[w.wall+1]}」　守り ${jpn(wallDef(w.wall+1))}</span><b>${jpn(nextW)} NOA</b></button>`:'<div class="wr-calm">城壁は最大強化済み</div>'}
     <div class="wr-sec">🗡 侵攻先 <small>（外交タブで条約を結んだり、降伏を勧めたりもできる）</small></div>
-    <div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)).map(N=>`<div class="wr-n can" style="--c:${N.col}"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>敵兵力 ${jpn(N.p)}${dip(N.id).pact?'　📜条約あり':''}</small></div><button class="btn red sm wrGo" data-id="${N.id}">侵攻<br><small>勝率${pct(winChance(atkPower(),N.p))}</small></button></div>`).join('')||'<div class="wr-calm">世界はすべてあなたのものだ</div>'}</div>`}
+    <div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)).map(N=>`<div class="wr-n can" style="--c:${N.col}"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>敵兵力 ${jpn(natPow(N.id))}${natPow(N.id)<N.p?'（工作中）':''}${dip(N.id).pact?'　📜条約あり':''}</small></div><button class="btn red sm wrGo" data-id="${N.id}">侵攻<br><small>勝率${pct(winChance(atkPower(),natPow(N.id)))}</small></button></div>`).join('')||'<div class="wr-calm">世界はすべてあなたのものだ</div>'}</div>`}
   if(tab==='dip'){body=`<p class="dim" style="font-size:11.5px;margin:0 0 8px">贈り物で関係を深め、条約を結ぼう。関係が+30で不可侵条約、+50で貿易協定、+80で同盟。兵力が相手の2倍あれば降伏勧告もできる。</p>
     <div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)).map(N=>{const x=dip(N.id);return `<button class="wr-n can dpOpen" data-id="${N.id}" style="--c:${N.col};width:100%;font:inherit;color:inherit;text-align:left"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>${PERS[NAT_PERS[N.id]].n}　関係 <span style="color:${x.rel>=50?'#3dffa8':x.rel>=0?'#ffd36b':'#ff3d6e'}">${x.rel>0?'+':''}${Math.round(x.rel)}</span>　${x.ally?'🤝':''}${x.trade?'🚢':''}${x.pact?'📜':''}</small><span class="dp-mini"><i style="left:${(x.rel+100)/2}%"></i></span></div><span class="dk-go">▶</span></button>`}).join('')||'<div class="wr-calm">外交する相手が残っていない</div>'}</div>`}
   if(tab==='prov'){body=w.conq.length?`<p class="dim" style="font-size:11.5px;margin:0 0 8px">征服した国は、放っておくと忠誠度が下がっていく。20を切ると独立反乱の危険。ライバルを総督に任命しよう。</p>
@@ -4115,6 +4127,109 @@ function finHTML(){const f=FIN(),R=finRev(),E=finExp(),net=R.total-E.total,g=fin
 function bindFin(v,re){const f=FIN();
   $$('.fin-r',v).forEach(r=>{const k=r.dataset.t||r.dataset.b,isT=!!r.dataset.t;r.oninput=()=>{const el=$(`#${isT?'ftv':'fbv'}_${k}`);if(el)el.textContent=r.value+'%'};r.onchange=()=>{(isT?f.tax:f.bud)[k]=+r.value;save();AU.chip();re()}});
   $$('.finInv',v).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!spend(n))return;f.gdp+=n*.02;f.fyAcc.inv+=n;if(f.gdp>=1e8)achv('gdp1b');save();AU.win();stamp('公共投資',{col:'#29f3ff',sub:`GDP +${jpn(n*.02)}／ゲーム`,size:.8,shake:1});re()})}
+/* ================= v25: STOCKS, STATE LOTTERY, CASINO TAX, ESPIONAGE ================= */
+/* ---------- casino tax (a new tax line) & intelligence budget ---------- */
+TAXK.push({k:'casino',n:'カジノ税',e:'🎰',def:5,d:'あなたが賭けた額にかかり、カジノ運営会社が国に納める（あなたの財布からは引かれない）。上げすぎると配当が渋くなる'});
+DEPTS.push({k:'spy',n:'諜報',e:'🕵',def:0,d:'諜報活動の成功率が上がる'});
+{const _F=FIN;FIN=function(){const f=_F();TAXK.forEach(x=>{if(f.tax[x.k]==null)f.tax[x.k]=x.def});DEPTS.forEach(x=>{if(f.bud[x.k]==null)f.bud[x.k]=x.def});return f}}
+{const _r=finRev;finRev=function(){const r=_r();r.casino=Math.floor(FIN().lastCasino||0);return r}}
+const casinoFactor=()=>1+(5-FIN().tax.casino)*.003;
+const _stM=settle;settle=async function(game,bet,ret,fromEl,dealer){if(WR().on&&bet>0&&ret>bet){const f=casinoFactor();if(f!==1){const d=Math.floor((ret-bet)*(f-1));ret+=d;if(Math.abs(d)>=1)setTimeout(()=>wFloat(`🎰 ${d>0?'+':'−'}${fmt(Math.abs(d))}`,d>0?'#3dffa8':'#ff7a2e','カジノ税'),700)}}return _stM(game,bet,ret,fromEl,dealer)};
+
+/* ---------- stock market ---------- */
+const STOCKS=[
+  {id:'neon',n:'ネオン重工',e:'🛡',sec:'軍需',p0:1200,vol:.025,col:'#ff7a2e'},
+  {id:'ship',n:'アビス海運',e:'🚢',sec:'海運',p0:800,vol:.03,col:'#29f3ff'},
+  {id:'bank',n:'オーシャン銀行',e:'🏦',sec:'金融',p0:2000,vol:.015,col:'#ffd36b'},
+  {id:'luna',n:'ルナ・エンタメ',e:'🎰',sec:'娯楽',p0:600,vol:.035,col:'#ff2bd6'},
+  {id:'volt',n:'ヴォルト電脳',e:'🤖',sec:'IT',p0:3000,vol:.05,col:'#9fd8ff'},
+  {id:'oil',n:'ザハル石油',e:'🛢',sec:'資源',p0:1500,vol:.03,col:'#ffb35a'},
+  {id:'bio',n:'深淵バイオ',e:'🧬',sec:'医薬',p0:400,vol:.06,col:'#3dffa8'},
+  {id:'pico',n:'ピコ急便',e:'📦',sec:'新興',p0:50,vol:.12,col:'#ffe36b'},
+];
+const STK=Object.fromEntries(STOCKS.map(s=>[s.id,s]));
+function MK(){if(!S.mk){const p={},h={};STOCKS.forEach(s=>{p[s.id]=s.p0;h[s.id]=[s.p0]});S.mk={p,h,hold:{},real:0}}return S.mk}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function stockShock(kind){const m=MK();const fx={boom:{all:1.06,bank:1.05,oil:1.06},crash:{all:.86,bank:.8},plague:{all:.96,bio:1.3},pirates:{ship:.8,neon:1.08},war:{neon:1.05},quake:{all:.97,neon:1.03},harvest:{all:1.02,ship:1.04},summit:{ship:1.06,oil:1.03},holiday:{luna:1.08},election:{all:1.01}}[kind];if(!fx)return;
+  STOCKS.forEach(s=>{const k=(fx.all||1)*(fx[s.id]||1);if(k!==1)m.p[s.id]=Math.max(1,m.p[s.id]*k)})}
+const NEWS_UP=['新製品が大ヒット！','大型契約を獲得！','好決算を発表！','有名投資家が大量購入！','画期的な技術を発表！'],NEWS_DN=['不祥事が発覚…','工場で事故…','決算が大幅赤字…','社長が突然辞任…','主力商品にリコール…'];
+function stockTick(){const m=MK(),g=typeof finGrowth==='function'?finGrowth():0;
+  STOCKS.forEach(s=>{let p=m.p[s.id];const mu=.0004+g*.4-.01*Math.log(p/s.p0)/30;p=Math.max(1,p*Math.exp(mu+s.vol*gauss()));m.p[s.id]=p});
+  if(Math.random()<.06){const s=pick(STOCKS),up=Math.random()<.5,k=up?1+rnd(.12,.45):1-rnd(.12,.4);m.p[s.id]=Math.max(1,m.p[s.id]*k);if(m.hold[s.id]||Math.random()<.4)toast(`📰 ${s.e} ${s.n}、${pick(up?NEWS_UP:NEWS_DN)} ${up?'+':''}${Math.round((k-1)*100)}%`)}
+  STOCKS.forEach(s=>{const h=m.h[s.id];h.push(Math.round(m.p[s.id]*100)/100);if(h.length>40)h.shift()})}
+const _recM=record;record=function(game,bet,ret){_recM(game,bet,ret);if(bet<=0)return;stockTick();
+  if(WR().on){const c=Math.floor(bet*FIN().tax.casino/100*.5);FIN().lastCasino=c;if(c>0){WR().vault+=c;FIN().fyAcc.rev+=c}lottoTick()}save()};
+const pVal=()=>{const m=MK();return Math.floor(STOCKS.reduce((a,s)=>a+((m.hold[s.id]||{}).n||0)*m.p[s.id],0))};
+const pCost=()=>{const m=MK();return Math.floor(STOCKS.reduce((a,s)=>a+((m.hold[s.id]||{}).cost||0),0))};
+function spark(h,col,W=120,H=34){if(h.length<2)return '';const mx=Math.max(...h),mn=Math.min(...h);const y=v=>mx===mn?H/2:2+(1-(v-mn)/(mx-mn))*(H-4);return `<svg viewBox="0 0 ${W} ${H}" class="spk"><polyline points="${h.map((v,i)=>`${(i/(h.length-1)*W).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6"/></svg>`}
+const pfmt=p=>p>=100?fmt(Math.round(p)):p.toFixed(1);
+VIEWS.stock=function(v){const m=MK(),val=pVal(),cost=pCost(),pl=val-cost;
+  v.innerHTML=`<div class="wrap"><div class="gtop" style="padding:0 0 8px">${backBtn()}<div><div class="title neon-c">STOCK MARKET</div><div class="sub">株式市場　カジノで1ゲーム遊ぶたびに株価が動く</div></div></div>
+   <div class="wr-stats"><div><small>持ち株の評価額</small><b>${jpn(val)}</b></div><div><small>含み損益</small><b style="color:${pl>=0?'#3dffa8':'#ff3d6e'}">${pl>=0?'+':'−'}${jpn(Math.abs(pl))}</b></div><div><small>確定した損益</small><b style="color:${m.real>=0?'#3dffa8':'#ff3d6e'}">${m.real>=0?'+':'−'}${jpn(Math.abs(m.real))}</b></div></div>
+   <p class="dim" style="font-size:11px;margin:8px 0">戦争・世界の出来事・ニュースで株価が上下する。安く買って、高く売ろう。</p>
+   <div class="stk-list">${STOCKS.map(s=>{const h=m.h[s.id],p=m.p[s.id],prev=h.length>1?h[h.length-2]:p,ch=(p/prev-1)*100,hd=m.hold[s.id];const hpl=hd&&hd.n?hd.n*p-hd.cost:0;
+     return `<button class="stk-i" data-id="${s.id}" style="--c:${s.col}"><span class="stk-e">${s.e}</span><span class="stk-n"><b>${s.n}</b><small>${s.sec}${hd&&hd.n?`　保有 ${fmt(hd.n)}株 <span style="color:${hpl>=0?'#3dffa8':'#ff3d6e'}">${hpl>=0?'+':'−'}${jpn(Math.abs(hpl))}</span>`:''}</small></span>${spark(h,s.col,70,28)}<span class="stk-p"><b>${pfmt(p)}</b><small style="color:${ch>=0?'#3dffa8':'#ff3d6e'}">${ch>=0?'▲':'▼'}${Math.abs(ch).toFixed(1)}%</small></span></button>`}).join('')}</div></div>`;
+  $$('.stk-i',v).forEach(b=>b.onclick=()=>stockModal(b.dataset.id,()=>VIEWS.stock(v)))};
+function stockModal(id,re){const s=STK[id],m=MK(),p=m.p[id],hd=m.hold[id]||{n:0,cost:0},maxN=Math.floor(S.cr/p);const avg=hd.n?hd.cost/hd.n:0;
+  showModal(`<div class="center"><div style="font-size:40px">${s.e}</div><h2 style="color:${s.col};margin:2px 0">${s.n}</h2><div class="dim" style="font-size:11px">${s.sec}　値動きの激しさ ${'★'.repeat(Math.min(5,Math.ceil(s.vol*40)))}</div></div>
+   <div style="margin:8px 0">${spark(m.h[id],s.col,320,90)}</div>
+   <div class="kv" style="grid-template-columns:1fr 1fr 1fr"><div><small>株価</small><b>${pfmt(p)}</b></div><div><small>保有</small><b>${fmt(hd.n)}株</b></div><div><small>平均取得</small><b>${hd.n?pfmt(avg):'-'}</b></div></div>
+   <div class="fe-l">買う</div><div class="wr-btns" style="grid-template-columns:repeat(4,1fr)">${[1,10,100].map(n=>`<button class="btn ghost sm skB" data-n="${n}" ${maxN<n?'disabled':''}>${n}株<br><small>${jpn(n*p)}</small></button>`).join('')}<button class="btn gold sm skB" data-n="${maxN}" ${maxN<1?'disabled':''}>最大<br><small>${fmt(maxN)}株</small></button></div>
+   <div class="fe-l">売る</div><div class="wr-btns" style="grid-template-columns:repeat(4,1fr)">${[1,10,100].map(n=>`<button class="btn ghost sm skS" data-n="${n}" ${hd.n<n?'disabled':''}>${n}株</button>`).join('')}<button class="btn red sm skS" data-n="${hd.n}" ${hd.n<1?'disabled':''}>全部</button></div>
+   <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal()">閉じる</button>`);
+  $$('.skB').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,c=Math.ceil(n*p);if(n<1||!spend(c))return;const h=m.hold[id]=m.hold[id]||{n:0,cost:0};h.n+=n;h.cost+=c;save();AU.coin();toast(`📈 ${s.n}を${fmt(n)}株 買った`);closeModal();re()});
+  $$('.skS').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,h=m.hold[id];if(!h||n<1||h.n<n)return;const c=h.cost*n/h.n,g=Math.floor(n*p);h.n-=n;h.cost-=c;const pl=g-c;m.real+=pl;if(!h.n)delete m.hold[id];save();award(g,null,{big:g>=1e6});
+    if(pl>0&&pl>=c){stamp('大儲け！',{col:'#3dffa8',sub:`${s.n} +${jpn(pl)} NOA（${Math.round(pl/c*100)}%）`,size:.9,shake:1.5})}else toast(`📉 ${s.n}を${fmt(n)}株 売った（${pl>=0?'+':'−'}${jpn(Math.abs(pl))}）`);if(m.real>=1e6)achv('trader');if(pl>=c*9)achv('tenbagger');closeModal();re()})}
+
+/* ---------- state lottery ---------- */
+function LT(){if(!S.lotto)S.lotto={st:'idle',round:1};return S.lotto}
+const lottoOpts=()=>{const g=FIN().gdp;return [10,100,1000].map(x=>Math.max(1e5,Math.round(g*x/1e4)*1e4))};
+function lottoTick(){const L=LT();if(L.st!=='sell')return;const f=FIN(),hype=clamp(.6+Math.log10(L.jp/1e5)*.5,.5,3);const t=Math.floor(natPop()*.0005*hype*(.7+Math.random()*.6));L.sold+=t;L.n--;if(L.n<=0){L.st='draw';warQueue(()=>lottoDraw())}}
+function lottoDraw(){const L=LT();if(L.st!=='draw')return;const win=String(ri(0,9999)).padStart(4,'0');const price=L.price,J=L.jp;
+  const sales=L.sold*price,citizenHit=Math.random()<1-Math.pow(1-1e-4,L.sold),small=Math.floor(sales*.22);let pay=small+(citizenHit?J:0);
+  const mine=L.mine.map(n=>{const k=n===win?4:n.slice(1)===win.slice(1)?3:n.slice(2)===win.slice(2)?2:n.slice(3)===win.slice(3)?1:0;const prize=[0,price,price*10,Math.floor(J/50),J][k];return{n,k,prize}});const myWin=mine.reduce((a,x)=>a+x.prize,0);
+  const profit=sales-pay-myWin;const w=WR();w.vault+=profit;FIN().fyAcc.rev+=profit;if(w.vault<0){S.debt=(S.debt||0)+Math.ceil(-w.vault);w.vault=0}
+  L.st='idle';L.round++;L.last={win,sales,pay,citizenHit,profit,myWin};save();$('#modal').dataset.lock='1';
+  showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">STATE LOTTERY DRAW</div><h2 style="margin:4px 0">🎫 第${L.round-1}回 国営宝くじ 抽選</h2><div class="lt-reel">${[0,1,2,3].map(i=>`<span id="ltd${i}">?</span>`).join('')}</div><div id="ltRes"></div></div>`);
+  (async()=>{for(let i=0;i<4;i++){const el=$(`#ltd${i}`);if(!el)return;for(let k=0;k<14;k++){if(!el.isConnected)return;el.textContent=ri(0,9);AU.tick();await sleep(45+i*12)}el.textContent=win[i];el.classList.add('on');AU.slam(.5+i*.15);await sleep(380)}
+    const best=mine.reduce((a,x)=>x.k>a.k?x:a,{k:0});if(best.k>=3){lightning(innerWidth/2,innerHeight*.4,3,'#ffd36b');FX.confetti(120)}
+    if(!$('#ltRes'))return;$('#ltRes').innerHTML=`<div class="fr-grid"><div><small>売上</small><b class="neon-g">+${jpn(sales)}</b><small>${fmt(L.sold)}枚</small></div><div><small>国民への当せん金</small><b style="color:#ff7a2e">−${jpn(pay)}</b><small>${citizenHit?'<b style="color:#ff3d6e">1等が出た！</b>':'1等は出なかった'}</small></div>
+      <div class="wide"><small>国の収益（国庫へ）</small><b style="color:${profit>=0?'#3dffa8':'#ff3d6e'};font-size:22px">${profit>=0?'+':'−'}${jpn(Math.abs(profit))} NOA</b></div></div>
+     ${mine.length?`<div class="fe-l">あなたの宝くじ（${mine.length}枚）</div><div class="lt-mine">${mine.slice(0,40).map(x=>`<span class="k${x.k}">${x.n}</span>`).join('')}</div><div style="margin:6px 0;font-size:13px">${myWin?`当せん金 <b class="neon-g">+${fmt(myWin)} NOA</b>${best.k===4?'　<b style="color:#ffd36b">1等！！</b>':best.k===3?'　<b style="color:#ffd36b">2等！</b>':''}`:'ハズレ…'}</div>`:''}
+     <button class="btn gold" style="width:100%" id="ltOk">OK</button>`;
+    $('#ltOk').onclick=e=>{delete $('#modal').dataset.lock;closeModal();if(myWin)award(myWin,e.target,{big:myWin>=1e5});if(best.k===4)achv('lotto1');if(CUR==='lotto')VIEWS.lotto($('#view'))}})()}
+VIEWS.lotto=function(v){const L=LT(),re=()=>VIEWS.lotto(v);let body='';
+  if(L.st==='idle'){body=`<p style="font-size:12.5px;line-height:1.8">あなたが胴元になって、国民に宝くじを売ります。売上の多くは国の収益になりますが、<b>国民に1等が出ると、その賞金は国が払います</b>。賞金を大きくするほど、よく売れて儲かる一方、当たったときの痛手も大きくなります。</p>
+     <div class="fe-l">1等の賞金を決めて発行する（発行費 1万NOA）</div><div class="lt-opts">${lottoOpts().map(j=>`<button class="lt-o" data-j="${j}"><b>${jpn(j)}</b><small>1枚 ${jpn(Math.max(100,j/2000))}</small></button>`).join('')}</div>
+     ${L.last?`<div class="wr-calm">前回：当せん番号 ${L.last.win}　国の収益 ${L.last.profit>=0?'+':'−'}${jpn(Math.abs(L.last.profit))}</div>`:''}`}
+  else if(L.st==='sell'){const maxN=Math.floor(S.cr/L.price);body=`<div class="wr-stats"><div><small>1等賞金</small><b>${jpn(L.jp)}</b></div><div><small>売れた枚数</small><b>${fmt(L.sold)}</b></div><div><small>抽選まで</small><b>${L.n}</b><small>ゲーム</small></div></div>
+     <p class="dim" style="font-size:11px;margin:8px 0">カジノで遊ぶたびに国民が宝くじを買っていく。あなた自身も買える（4桁の番号。下1桁から当たり、4桁全部そろえば1等）。</p>
+     <div class="lt-tbl"><span>1等（4桁）${jpn(L.jp)}</span><span>2等（下3桁）${jpn(L.jp/50)}</span><span>3等（下2桁）${jpn(L.price*10)}</span><span>4等（下1桁）${jpn(L.price)}</span></div>
+     <div class="fe-l">あなたの宝くじ（1枚 ${jpn(L.price)}）　${L.mine.length}枚</div><div class="wr-btns" style="grid-template-columns:repeat(4,1fr)">${[1,10,100].map(n=>`<button class="btn ghost sm ltB" data-n="${n}" ${maxN<n||L.mine.length+n>500?'disabled':''}>${n}枚</button>`).join('')}<button class="btn gold sm" id="ltNow">今すぐ抽選</button></div>
+     ${L.mine.length?`<div class="lt-mine" style="margin-top:8px">${L.mine.slice(-40).map(n=>`<span>${n}</span>`).join('')}</div>`:''}`}
+  else body=`<div class="wr-calm">抽選の準備中…</div><button class="btn gold" style="width:100%" id="ltGo">抽選する</button>`;
+  v.innerHTML=`<div class="wrap"><div class="gtop" style="padding:0 0 8px">${backBtn()}<div><div class="title neon-c">STATE LOTTERY</div><div class="sub">国営宝くじ　第${L.round}回</div></div></div>${body}</div>`;
+  $$('.lt-o',v).forEach(b=>b.onclick=()=>{if(!WR().on){toast('国家モードを始めてから（国家タブ）');return}if(!spend(1e4))return;const j=+b.dataset.j;Object.assign(L,{st:'sell',jp:j,price:Math.max(100,Math.round(j/2000)),n:10,sold:0,mine:[]});save();AU.win();stamp('宝くじ発売',{col:'#ffd36b',sub:`1等 ${jpn(j)} NOA`,size:.85,shake:1});re()});
+  $$('.ltB',v).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!spend(n*L.price))return;for(let i=0;i<n;i++)L.mine.push(String(ri(0,9999)).padStart(4,'0'));save();AU.coin();re()});
+  const now=$('#ltNow');if(now)now.onclick=()=>{L.st='draw';save();lottoDraw()};const go2=$('#ltGo');if(go2)go2.onclick=()=>lottoDraw()};
+
+/* ---------- espionage ---------- */
+function natPow(id){const x=dip(id);if(x.sab&&x.sab.n>0)return Math.floor(NAT(id).p*(1-x.sab.v));return NAT(id).p}
+{const _t=finTick;finTick=function(){_t();NATIONS.forEach(N=>{const x=dip(N.id);if(x.sab&&x.sab.n>0){x.sab.n--;if(x.sab.n<=0)delete x.sab}})}}
+const SPY=[{k:'sab',n:'💣 破壊工作',c:.05,d:'30ゲームのあいだ、相手の兵力 −25%'},{k:'tech',n:'🧪 技術を盗む',c:.04,d:'自国のGDPが上がる'},{k:'pr',n:'🗞 世論工作',c:.03,d:'相手国との関係 +25'}];
+const spyChance=()=>clamp(.45+DL('spy')*.3+bLv('embassy')*.04,.1,.92);
+function spyHTML(id){const N=NAT(id),x=dip(id);return `<div class="fe-l" style="margin-top:10px">🕵 諜報 <span class="dim" style="font-weight:400">成功率 ${pct(spyChance())}（財政の「諜報」予算と大使館で上がる）</span></div>
+  ${x.sab&&x.sab.n>0?`<div class="wr-calm" style="margin-bottom:6px">💣 破壊工作が効いている：兵力 ${jpn(natPow(id))}（あと${x.sab.n}ゲーム）</div>`:''}
+  <div class="dp-acts">${SPY.map(m=>{const c=Math.round(N.p*m.c/1000)*1000||1000;return `<button class="dp-a spyB" data-k="${m.k}" ${S.cr<c?'disabled':''}><b>${m.n}</b><small>${jpn(c)} NOA　${m.d}${m.k==='tech'?`（+${jpn(Math.max(500,N.p*.003))}）`:''}</small></button>`}).join('')}</div>`}
+function bindSpy(id,re){const N=NAT(id),x=dip(id);$$('.spyB').forEach(b=>b.onclick=async()=>{const m=SPY.find(s=>s.k===b.dataset.k),c=Math.round(N.p*m.c/1000)*1000||1000;if(!spend(c))return;closeModal();for(let i=0;i<3;i++){AU.heart();await sleep(300)}
+  if(Math.random()<spyChance()){AU.win();if(m.k==='sab'){x.sab={v:.25,n:30};stamp('工作成功',{col:'#3dffa8',sub:`${N.n}の兵力が25%落ちた`,size:.9,shake:1.5})}if(m.k==='tech'){const g=Math.max(500,N.p*.003);FIN().gdp+=g;stamp('技術入手',{col:'#29f3ff',sub:`GDP +${jpn(g)}／ゲーム`,size:.9,shake:1.5})}if(m.k==='pr'){dipHit(id,25);stamp('世論操作',{col:'#ffd36b',sub:`${N.n}との関係 +25`,size:.9,shake:1.5})}S.spyOK=(S.spyOK||0)+1;if(S.spyOK>=5)achv('spy')}
+  else if(Math.random()<.5){dipHit(id,-30);happyAdj(-3);vignette('rgba(255,30,80,.8)');stamp('スパイ発覚！',{col:'#ff3d6e',sub:`${N.n}との関係 −30`,size:.95,shake:2,ring:false})}else{AU.lose();toast('🕵 工作は失敗したが、正体はバレなかった')}
+  save();re()})}
+ACH.push({id:'trader',name:'相場師',desc:'株の売買で合計100万NOAの利益',rw:{t:5}},{id:'tenbagger',name:'テンバガー',desc:'買った株を10倍以上で売る',rw:{t:10}},{id:'lotto1',name:'国営宝くじ1等',desc:'自分の宝くじで1等を当てる',rw:{t:10}},{id:'spy',name:'一流の諜報員',desc:'諜報活動を5回成功させる',rw:{t:3}});
+
+/* ---------- entry points ---------- */
+const _finH=finHTML;finHTML=function(){return `<div class="mk-entry"><button class="mk-b" onclick="go('stock')">📈<b>株式市場</b><small>評価額 ${jpn(pVal())}</small></button><button class="mk-b" onclick="go('lotto')">🎫<b>国営宝くじ</b><small>${LT().st==='sell'?`発売中 あと${LT().n}ゲーム`:'発行できる'}</small></button></div>`+_finH()};
+const _dlM=decorateLobby;decorateLobby=function(){_dlM();if($('#mkLobby'))return;const a=$('#wlCard');if(!a)return;a.insertAdjacentHTML('afterend',`<div class="mk-entry" id="mkLobby" style="margin-top:10px"><button class="mk-b" onclick="go('stock')">📈<b>株式市場</b><small>評価額 ${jpn(pVal())}</small></button><button class="mk-b" onclick="go('lotto')">🎫<b>国営宝くじ</b><small>${LT().st==='sell'?`発売中 あと${LT().n}ゲーム`:'胴元になって儲けよう'}</small></button></div>`)};
 /* ================= v19: DEALER STAGE — illustrated dealers take the table ================= */
 const DS_FOCUS={luna:'55% 14%',ocho:'58% 18%',pixel:'58% 30%',honglong:'50% 16%',zero:'50% 16%',aria:'50% 16%'};
 function dealerArt(id){for(let l=bondLv(id);l>=1;l--){const k=`${id}_${l}`;if(IMGS[k])return{src:IMGS[k],lv:l}}return null}
