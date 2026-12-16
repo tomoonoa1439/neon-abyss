@@ -3235,7 +3235,7 @@ function hlMilestone(st){const b=HL_MS[st.steps];if(!b)return;st.mult=Math.floor
 function hlNext(n){const nx=Object.keys(HL_MS).map(Number).find(k=>k>n);return nx?`　🎁あと${nx-n}回でボーナス×${HL_MS[nx]}`:''}
 
 /* ---------- poker hot pot ---------- */
-function thPotBoost(){if(Math.random()>.3)return 1;const x=wpick([[2,50],[3,25],[5,15],[10,8],[25,2]]);setTimeout(()=>{stamp('HOT POT',{col:'#ff7a2e',sub:`このハンドのポットは ×${x}！`,size:.8,shake:1.5});flashColor('#ff7a2e',.5)},500);return x}
+function thPotBoost(){return 1;const x=wpick([[2,50],[3,25],[5,15],[10,8],[25,2]]);setTimeout(()=>{stamp('HOT POT',{col:'#ff7a2e',sub:`このハンドのポットは ×${x}！`,size:.8,shake:1.5});flashColor('#ff7a2e',.5)},500);return x}
 
 /* ---------- chain HUD ---------- */
 function thHud(){const g=CUR;let el=$('#thx');const gt=$('.gtop');if(!gt)return;if(!el){el=h('<div id="thx" class="thx"></div>');gt.insertAdjacentElement('afterend',el)}let t='';
@@ -3250,7 +3250,7 @@ function thHud(){const g=CUR;let el=$('#thx');const gt=$('.gtop');if(!gt)return;
   else if(g==='sicbo'){t='⚡ 毎回、ランダムな合計に最大 ×50 倍のライトニング'}
   else if(g==='baccarat'){t='🐉 毎回、賭け枠に最大 ×20 の倍率がつくことがある'}
   else if(g==='hilo'){t='🎁 3・5・7・10連続…で倍率にボーナス。上限なし'}
-  else if(g==='poker'){t='🔥 3割の確率で HOT POT（ポットが最大 ×25）'}
+
   el.innerHTML=t;el.classList.toggle('hot',/次の/.test(t))}
 const _goT=go;go=function(v,a){DU.hide();_goT(v,a);if(GAMES[v])setTimeout(thHud,30);tabbar()};
 const _emT=emit;emit=function(id,v){if(id==='race3')TH.tri=true;_emT(id,v)};
@@ -3318,7 +3318,7 @@ const _dlT=decorateLobby;decorateLobby=function(){_dlT();const bn=$('#dvBanner')
 setTimeout(tabbar,100);
 
 /* ---------- rules: explain the sky-high part ---------- */
-Object.entries({roulette:'⚡ライトニング：毎スピン1〜5個の数字が光り、その数字の1点賭けは配当が ×50〜×500 に。',roulette_hi:'⚡ライトニング：毎スピン1〜5個の数字が光り、1点賭けの配当が ×50〜×500 に。',sicbo:'⚡ライトニング：毎回2〜4個の「合計」が光り、配当が最大50倍に跳ね上がる（例 60:1 → 3000:1）。',baccarat:'🐉龍の息吹：配る前に PLAYER／BANKER／TIE の枠が光ることがあり、勝つと配当が ×2〜×20。',bigsix:'🎰当たるたびに倍率ルーレットが回り、配当がさらに ×2〜×100。',keno:'⭐ゴールデンナンバー：選んだ数字のうち1個（5個以上選ぶと2個）が金色に。当たれば配当 ×5、2個とも当たれば ×25。',videopoker:'✨役ができると、次のハンドの配当に倍率がつく（ジャックス×2 〜 フォーカード以上×12）。',dragontiger:'🔥闘気：連勝するほど配当が ×2→×3→×5→×8→×13… と上がり続ける。上限なし。負けるとリセット。',blackjack:'⚡ライトニング・チェーン：勝つと次の手に倍率（17-18で+2、19で+3、20で+4、21で+6、BJで+8）。勝ち続けるかぎり加算され続ける。',craps:'🎲ホットシューター：勝ちが続くほど配当 ×2→×3→×4… 上限なし。',hilo:'🎁連続ボーナス：3・5・7・10・13・16・20・25・30連続で、倍率がさらに ×1.5〜×100。上限なし。',poker:'🔥HOT POT：3割の確率で、そのハンドのポットが ×2〜×25 に。',race:'💰キャリーオーバー：3連単が外れたレースの賭け金がすべて貯まり、3連単を当てた人が総取り。'}).forEach(([g,t])=>{if(RULES[g])RULES[g].tips+=`<br><br><b style="color:#ffe14a">【青天井ルール】</b><br>${t}<br><br>🎲 どのゲームでも、勝ったあとは「ダブルアップ」に挑戦できます。色当て×2、マーク当て×4。何回でも続けられます。`});
+Object.entries({roulette:'⚡ライトニング：毎スピン1〜5個の数字が光り、その数字の1点賭けは配当が ×50〜×500 に。',roulette_hi:'⚡ライトニング：毎スピン1〜5個の数字が光り、1点賭けの配当が ×50〜×500 に。',sicbo:'⚡ライトニング：毎回2〜4個の「合計」が光り、配当が最大50倍に跳ね上がる（例 60:1 → 3000:1）。',baccarat:'🐉龍の息吹：配る前に PLAYER／BANKER／TIE の枠が光ることがあり、勝つと配当が ×2〜×20。',bigsix:'🎰当たるたびに倍率ルーレットが回り、配当がさらに ×2〜×100。',keno:'⭐ゴールデンナンバー：選んだ数字のうち1個（5個以上選ぶと2個）が金色に。当たれば配当 ×5、2個とも当たれば ×25。',videopoker:'✨役ができると、次のハンドの配当に倍率がつく（ジャックス×2 〜 フォーカード以上×12）。',dragontiger:'🔥闘気：連勝するほど配当が ×2→×3→×5→×8→×13… と上がり続ける。上限なし。負けるとリセット。',blackjack:'⚡ライトニング・チェーン：勝つと次の手に倍率（17-18で+2、19で+3、20で+4、21で+6、BJで+8）。勝ち続けるかぎり加算され続ける。',craps:'🎲ホットシューター：勝ちが続くほど配当 ×2→×3→×4… 上限なし。',hilo:'🎁連続ボーナス：3・5・7・10・13・16・20・25・30連続で、倍率がさらに ×1.5〜×100。上限なし。',race:'💰キャリーオーバー：3連単が外れたレースの賭け金がすべて貯まり、3連単を当てた人が総取り。'}).forEach(([g,t])=>{if(RULES[g])RULES[g].tips+=`<br><br><b style="color:#ffe14a">【青天井ルール】</b><br>${t}<br><br>🎲 どのゲームでも、勝ったあとは「ダブルアップ」に挑戦できます。色当て×2、マーク当て×4。何回でも続けられます。`});
 /* ================= v12: HAPPENINGS — random street events ================= */
 ACH.push({id:'ginji',name:'御用だ！',desc:'スリの銀次を捕まえる',rw:{t:3}},{id:'honest',name:'正直者',desc:'落とし物の財布を届ける',rw:{t:1}},{id:'fuku',name:'福の神に会った',desc:'福の神に出会う',rw:{cr:1000}});
 const EV={pending:null,cool:0};
