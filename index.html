@@ -3475,7 +3475,7 @@ Object.assign(EVENTS,{
 /* ---------- v18: Noir illustrations ---------- */
 Object.assign(IMGS,{noir_1:'img/noir_1.webp',noir_2:'img/noir_2.webp',noir_3:'img/noir_3.webp',noir_4:'img/noir_4.webp'});
 Object.assign(IMG_THUMB,{noir_1:'img/noir_1_s.webp',noir_2:'img/noir_2_s.webp',noir_3:'img/noir_3_s.webp',noir_4:'img/noir_4_s.webp'});
-const AV_IMG={noir:'img/noir_av.webp',toichi:'img/toichi_av.webp',kiri:'img/kiri_av.webp'};
+const AV_IMG={noir:'img/noir_av.webp',toichi:'img/toichi_av.webp',kiri:'img/kiri_av.webp',gou:'img/gou_av.webp'};
 const _avD=avatarSVG;avatarSVG=function(seed,col,kind){return AV_IMG[seed]?`<img src="${AV_IMG[seed]}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%">`:_avD(seed,col,kind)};
 {const has=id=>!!(S.ach||{})[id];ALBUM.push({sec:'ノワール（闇カジノ）',dealer:'noir',items:[
   {id:'noir_1',name:'ノワール「ようこそ、奈落へ」',open:()=>!!S.darkMem,cond:()=>'闇カジノに入会する'},
@@ -3488,8 +3488,10 @@ Object.assign(IMG_THUMB,{toichi_1:'img/toichi_1_s.webp',toichi_2:'img/toichi_2_s
 ALBUM.push({sec:'闇カジノの面々',dealer:'darkfolk',items:[
   {id:'toichi_1',name:'闇金のトイチ「タネ銭、貸してやるよ」',open:()=>!!S.toichiLoan,cond:()=>'闇金のトイチから金を借りる'},
   {id:'kiri_1',name:'サマ師のキリ「細工は流々」',open:()=>!!S.kiriOK,cond:()=>'サマ師キリのイカサマに乗って、バレずに成功する'},
+  {id:'gou_1',name:'用心棒ゴウ「…参った。持ってけ」',open:()=>!!(S.ach||{}).gou,cond:()=>'用心棒ゴウに腕相撲で勝つ'},
   {id:'toichi_2',name:'闇金のトイチ「耳を揃えて、確かに」',open:()=>!!S.toichiPaid,cond:()=>'トイチの取り立てを全額払いきる'}]});
 Object.assign(IMGS,{kiri_1:'img/kiri_1.webp'});Object.assign(IMG_THUMB,{kiri_1:'img/kiri_1_s.webp'});
+Object.assign(IMGS,{gou_1:'img/gou_1.webp'});Object.assign(IMG_THUMB,{gou_1:'img/gou_1_s.webp'});
 /* ================= v17: NATIONS AT WAR — army, walls, bonds, civil war ================= */
 const NATIONS=[
   {id:'tide',n:'海賊連合ブラックタイド',e:'☠️',col:'#9aa6c8',p:3e4,d:'海を荒らす無法者の寄せ集め。まずはここから。'},
