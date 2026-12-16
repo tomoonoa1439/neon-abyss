@@ -768,6 +768,16 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 @keyframes dsGlow{30%{opacity:.9}}
 @keyframes dsFrame{30%{box-shadow:0 0 40px var(--accent),inset 0 0 30px var(--accent)}}
 @keyframes dsLose{30%{filter:grayscale(.7) brightness(.6);transform:translateY(3px)}}
+
+/* v20 bank & insurance */
+.bk-box{padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#06261c,#0a0d1f);border:1px solid rgba(61,255,168,.45);margin-bottom:6px}
+.bk-box small{display:block;font-size:10px;color:var(--dim)}.bk-box b{display:block;font-family:var(--font-d);font-size:20px;color:var(--green,#3dffa8);margin:2px 0}
+.bk-row{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:6px;align-items:center;margin-top:6px;font-size:12px;font-weight:700}
+.ins-list{display:grid;gap:6px}.ins-p{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#e9f4ff;font:inherit;cursor:pointer}
+.ins-p b{display:block;font-size:13px}.ins-p small{display:block;font-size:10.5px;color:var(--dim);line-height:1.5}.ins-e{font-size:24px}.ins-c{font-family:var(--font-d);font-weight:700;color:var(--gold);text-align:right;white-space:nowrap}.ins-c small{text-align:right}
+.ins-p.on{border-color:#29f3ff;box-shadow:0 0 10px rgba(41,243,255,.4)}.ins-p:disabled{opacity:.45}
+.ins-now{padding:8px 10px;border-radius:10px;background:rgba(41,243,255,.1);border:1px solid rgba(41,243,255,.4);font-size:12.5px;margin-bottom:6px}.ins-now small{color:var(--dim);font-size:10.5px}
+.ins-pay{margin:-4px 0 12px;padding:8px;border-radius:10px;background:rgba(41,243,255,.12);border:1px solid #29f3ff;font-size:12px}.ins-pay b{font-family:var(--font-d);color:#3dffa8;font-size:16px}
 </style>
 </head>
 <body>
@@ -2962,12 +2972,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=17;
+const NEWS_VER=18;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🛡 国家保険と🏦 国立銀行</b><p>国家画面から。保険に入るとスリの銀次に遭う確率が下がり、上位の保険なら盗まれても補償される。銀行に預けたNOAは、スリ・略奪・内乱・破産に取られず、時間とともに利息がつく。</p></div>
      <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">⚔ 国家モード（新）</b><p>下のタブ「国家」から。カジノで稼いだNOAで兵を雇い、8つの国を征服しよう。征服した国からは遊ぶたびに貢ぎ物。30〜50ゲームごとに敵が攻めてくるので、城壁で守ろう。</p></div>
      <div class="rsec" style="border-color:#ff7a2e"><b style="color:#ff7a2e">🏛 借金は「国債」に</b><p>破産したら国債を発行。国債がある間は民の満足度が下がり、0になると内乱が起きる。国は破産しても残るが、「最初からやり直す」と国も滅びる。</p></div>
      <div class="rsec" style="border-color:#6fa8ff"><b style="color:#6fa8ff">🚨 闇カジノ専用のアクシデント</b><p>闇では、表とは別の事件が起きます。ガサ入れ、サマ師のキリ、闇金のトイチ、支配人の毒杯、用心棒ゴウ、仮面の大富豪。</p></div>
@@ -3580,7 +3591,7 @@ async function runInvasion(){const w=WR();if(!w.invId){const v=pickInvader();w.i
   $('#ivPay').onclick=()=>{delete $('#modal').dataset.lock;closeModal();evLose(tribute);happyAdj(-5);toast(`💰 ${N.n}は貢ぎ物を受け取って引き上げた。民は少し失望している`);done()};
   $('#ivFight').onclick=async()=>{delete $('#modal').dataset.lock;closeModal();await sleep(200);const win=await warBattle({title:'防衛戦',tc:'#29f3ff',me:{...ME(),p:defPower()},en:{e:N.e,n:N.n,col:N.col,p:P}});
     if(win){w.army=Math.max(0,Math.floor(w.army-Math.min(w.army*.4,P*rnd(.1,.25))));w.defW++;happyAdj(8);achv('wardef');const g=Math.floor(P*.2);await stamp('防衛成功！',{col:'#29f3ff',sub:`敵が置いていった物資 +${jpn(g)} NOA`,size:1,shake:2.5});award(g,null,{big:true})}
-    else{w.wall=Math.max(0,w.wall-1);w.army=Math.floor(w.army*.5);const loot=evLose(Math.min(S.cr*.2,P*.5));happyAdj(-20);let lost='';if(w.conq.length){const id=w.conq.includes(N.id)?N.id:w.conq[w.conq.length-1];w.conq=w.conq.filter(x=>x!==id);lost=`　${NAT(id).n}を奪われた`}
+    else{w.wall=Math.max(0,w.wall-1);w.army=Math.floor(w.army*.5);const loot=evLose(Math.min(S.cr*.2,P*.5)*(typeof insPlan==='function'&&insPlan()?insPlan().pill:1));happyAdj(-20);let lost='';if(w.conq.length){const id=w.conq.includes(N.id)?N.id:w.conq[w.conq.length-1];w.conq=w.conq.filter(x=>x!==id);lost=`　${NAT(id).n}を奪われた`}
       vignette('rgba(255,30,80,.95)');await stamp('陥落…',{col:'#ff3d6e',sub:`城壁が崩れ、${jpn(loot)} NOA を略奪された${lost}`,size:1,shake:3,ring:false});setTimeout(checkBankrupt,1500)}
     done()}}
 async function runRebellion(){const w=WR();w.rebelOn=0;const R=Math.round(Math.max(1e4,defPower()*rnd(.5,1)+S.peak*.03)),half=Math.floor(S.cr*.5);
@@ -3667,6 +3678,51 @@ THEMES.war={bpm:118,ch:[[45,48,52],[41,45,48],[43,47,50],[40,44,47]],arp:[0,0,1,
 const _tfW=themeFor;themeFor=function(v){return v==='war'&&!DK()?'war':_tfW(v)};
 const _dlW=decorateLobby;decorateLobby=function(){_dlW();if($('#wrBanner'))return;const a=$('#dkDoor')||$('#dvBanner')||$('.hero');if(!a)return;const w=WR(),f=happyFace(w.happy);const inv=w.invId&&w.warned&&w.on;
   a.insertAdjacentHTML('afterend',`<button class="wr-banner ${inv?'alert':''}" id="wrBanner" onclick="go('war')"><span class="wr-bi">${inv?'⚔':'🏙️'}</span><span style="flex:1;text-align:left"><b>${w.on?'国家：オーシャン・シティ':'国家モード（NEW）'}</b><small>${w.on?`領土 ${1+w.conq.length}/${NATIONS.length+1}　${f[0]}満足度 ${Math.round(w.happy)}　${inv?`<span style="color:#ff5a4d">侵攻まで ${Math.max(0,w.next)}ゲーム！</span>`:`国庫 ${jpn(w.vault)}`}`:'兵を雇い、城壁を築き、世界を獲れ'}</small></span><span class="dk-go">▶</span></button>`)};
+/* ================= v20: INSURANCE & NATIONAL BANK ================= */
+const INS_PLANS=[
+  {id:'patrol',n:'防犯パトロール保険',e:'👮',rate:.005,games:30,odds:.5,comp:0,pill:1,d:'警邏ドローンが街を見回る。スリに遭う確率が半分に。'},
+  {id:'total',n:'総合補償保険',e:'🛡',rate:.015,games:50,odds:.25,comp:.5,pill:1,d:'スリに遭う確率が1/4に。盗まれても半額を保険金で補償。'},
+  {id:'full',n:'完全補償保険',e:'💎',rate:.04,games:50,odds:.1,comp:1,pill:.5,d:'スリはほぼ来ない（1/10）。盗まれても全額補償。侵攻で略奪される額も半分に。'},
+];
+const insPlan=()=>{const i=S.ins;return i&&i.n>0?INS_PLANS.find(p=>p.id===i.plan):null};
+const insCost=p=>Math.max(1000,Math.round(S.peak*p.rate/100)*100);
+/* fewer pickpockets */
+{const base=EVENTS.ginji.w;Object.defineProperty(EVENTS.ginji,'w',{get:()=>{const p=insPlan();return base*(p?p.odds:1)},configurable:true})}
+/* payout when it happens anyway */
+{const _run=EVENTS.ginji.run;EVENTS.ginji.run=function(){const before=S.cr;_run.call(this);const lost=before-S.cr,p=insPlan();
+  if(p&&p.comp&&lost>0){const c=Math.floor(lost*p.comp);const n=$('#modalBox .ev-n');if(n)n.insertAdjacentHTML('afterend',`<div class="ins-pay">${p.e} ${p.n}が適用されました<br><b>保険金 +${fmt(c)} NOA</b></div>`);setTimeout(()=>award(c,null,{big:c>=1e5}),600)}}}
+/* countdown */
+const _recI=record;record=function(game,bet,ret){_recI(game,bet,ret);if(bet<=0)return;const i=S.ins;if(i&&i.n>0){i.n--;if(i.n===5)toast('🛡 保険の期限まで あと5ゲーム');if(i.n<=0){toast('🛡 保険が切れました。国家画面で更新できます');S.ins=null}save()}};
+
+/* ---------- national bank: safe from pickpockets, raids, rebels and bankruptcy ---------- */
+const BANK_RATE=.002,BANK_CAP_H=24;
+function bankAccrue(){const now=Date.now();if(!S.bankT){S.bankT=now;return 0}const h=Math.min(BANK_CAP_H,(now-S.bankT)/36e5);if(!(S.bank>0)){S.bankT=now;return 0}const g=Math.floor(S.bank*BANK_RATE*h);if(g>=1){S.bank+=g;S.bankT=now;S.bankEarned=(S.bankEarned||0)+g;save()}return g}
+function bankMove(dir,frac){bankAccrue();if(dir==='in'){const n=Math.floor(S.cr*frac);if(n<1)return;spend(n);S.bank=(S.bank||0)+n;S.bankT=S.bankT||Date.now();AU.coin();toast(`🏦 ${fmt(n)} NOA を預けました`);if(S.bank>=1e8)achv('saver')}
+  else{const n=Math.floor((S.bank||0)*frac);if(n<1)return;S.bank-=n;award(n,null,{big:n>=1e6});toast(`🏦 ${fmt(n)} NOA を引き出しました`)}save()}
+/* bankrupt with money in the bank → offer a withdrawal instead */
+const _cbB=checkBankrupt;checkBankrupt=function(){if(S.cr<100&&(S.bank||0)>=100&&!bankruptOpen&&!$('#modal').classList.contains('on')&&!(CUR==='poker'&&(PK.active||PK.inHand))){bankAccrue();
+    showModal(`<div class="center"><div style="font-size:46px">🏦</div><h2>手持ちのNOAが尽きた</h2><p style="font-size:13px;line-height:1.8">でも、国立銀行に <b class="neon-g">${fmt(S.bank)} NOA</b> の預金がある。<br>どれだけ引き出す？</p>
+     <div class="wr-btns" style="margin-top:8px"><button class="btn ghost bkW" data-f=".1">1割</button><button class="btn ghost bkW" data-f=".5">半分</button><button class="btn gold bkW" data-f="1">全額</button></div></div>`);
+    $$('.bkW').forEach(b=>b.onclick=()=>{closeModal();bankMove('out',+b.dataset.f);if(CUR==='war')VIEWS.war($('#view'))});return}
+  _cbB()};
+
+/* ---------- nation screen section ---------- */
+const _vwB=VIEWS.war;VIEWS.war=function(v){_vwB(v);const anchor=[...$$('.wr-sec',v)].find(e=>e.textContent.includes('世界地図'));if(!anchor)return;bankAccrue();const p=insPlan();
+  anchor.insertAdjacentHTML('beforebegin',`<div class="wr-sec">🏦 国立銀行 <small>（預けたNOAは、スリ・略奪・内乱・破産・闇倍率に一切取られない）</small></div>
+   <div class="bk-box"><div><small>預金残高</small><b>${fmt(S.bank||0)} NOA</b><small>金利 1時間ごとに0.2%（最大24時間分）　これまでの利息 ${jpn(S.bankEarned||0)}</small></div></div>
+   <div class="bk-row"><span>預ける</span><button class="btn ghost sm bkM" data-d="in" data-f=".1" ${S.cr<10?'disabled':''}>1割</button><button class="btn ghost sm bkM" data-d="in" data-f=".5" ${S.cr<2?'disabled':''}>半分</button><button class="btn ghost sm bkM" data-d="in" data-f="1" ${S.cr<1?'disabled':''}>全額</button></div>
+   <div class="bk-row"><span>引き出す</span><button class="btn ghost sm bkM" data-d="out" data-f=".1" ${(S.bank||0)<10?'disabled':''}>1割</button><button class="btn ghost sm bkM" data-d="out" data-f=".5" ${(S.bank||0)<2?'disabled':''}>半分</button><button class="btn ghost sm bkM" data-d="out" data-f="1" ${(S.bank||0)<1?'disabled':''}>全額</button></div>
+   <div class="wr-sec">🛡 国家保険 <small>（スリの銀次に取られる確率を下げる）</small></div>
+   ${p?`<div class="ins-now">${p.e} <b>${p.n}</b> に加入中　残り <b>${S.ins.n}</b> ゲーム<br><small>${p.d}</small></div>`:''}
+   <div class="ins-list">${INS_PLANS.map(q=>`<button class="ins-p ${p&&p.id===q.id?'on':''}" data-id="${q.id}" ${S.cr<insCost(q)?'disabled':''}><span class="ins-e">${q.e}</span><span style="flex:1;text-align:left"><b>${q.n}</b><small>${q.d}</small></span><span class="ins-c">${jpn(insCost(q))}<small>${q.games}ゲーム</small></span></button>`).join('')}</div>
+   <div class="dim" style="font-size:10px;margin-top:4px">加入中に別の保険を選ぶと、その保険に切り替わり、期間もそこから数え直しになります。</div>`);
+  const re=()=>VIEWS.war(v);
+  $$('.bkM',v).forEach(b=>b.onclick=()=>{bankMove(b.dataset.d,+b.dataset.f);re()});
+  $$('.ins-p',v).forEach(b=>b.onclick=()=>{const q=INS_PLANS.find(x=>x.id===b.dataset.id),c=insCost(q);if(!spend(c))return;S.ins={plan:q.id,n:q.games};save();AU.win();stamp('保険加入',{col:'#29f3ff',sub:`${q.e} ${q.n}（${q.games}ゲーム）`,size:.8,shake:1});re()})};
+ACH.push({id:'insured',name:'備えあれば',desc:'保険金を受け取る',rw:{t:2}},{id:'saver',name:'堅実な国家',desc:'国立銀行に1億NOAを預ける',rw:{t:5}});
+{const _run=EVENTS.ginji.run;EVENTS.ginji.run=function(){const p=insPlan();_run.call(this);if(p&&p.comp)achv('insured')}}
+/* lobby banner: show the bank */
+const _dlB=decorateLobby;decorateLobby=function(){_dlB();bankAccrue();const b=$('#wrBanner small');if(b&&(S.bank||0)>0)b.insertAdjacentHTML('beforeend',`　🏦 ${jpn(S.bank)}`);if(b&&insPlan())b.insertAdjacentHTML('beforeend','　🛡')};
 /* ================= v19: DEALER STAGE — illustrated dealers take the table ================= */
 const DS_FOCUS={luna:'55% 14%',ocho:'58% 18%',pixel:'58% 30%',honglong:'50% 16%',zero:'50% 16%',aria:'50% 16%'};
 function dealerArt(id){for(let l=bondLv(id);l>=1;l--){const k=`${id}_${l}`;if(IMGS[k])return{src:IMGS[k],lv:l}}return null}
