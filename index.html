@@ -749,6 +749,25 @@ body.dark .hero .t{color:#ff5a4d;text-shadow:0 0 18px #ff1030;letter-spacing:.3e
 .wb-x{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 14px #fff;transition:left .16s;z-index:2}
 .wb-log{font-size:14px;min-height:42px}
 body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(135deg,#1a0508,#0a0204)}
+
+/* v19 dealer stage */
+.dstage{position:relative;height:150px;margin:4px 10px 6px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:radial-gradient(circle at 75% 40%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 65%),linear-gradient(135deg,#070a1e,#04050f);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.ds-img{position:absolute;right:0;top:0;height:100%;width:64%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%);transform-origin:60% 30%;transition:filter .3s}
+.ds-glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 70% 40%,color-mix(in srgb,var(--accent) 70%,#fff 10%),transparent 60%);mix-blend-mode:screen}
+.ds-anchor{position:absolute;right:28%;top:55%;width:2px;height:2px}
+.ds-lv{position:absolute;right:8px;bottom:6px;font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.55);border:1px solid var(--accent);border-radius:8px;padding:2px 7px}
+.ds-bub{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:54%;z-index:2;background:rgba(6,10,30,.82)}
+.ds-bub::before{left:auto;right:-7px;border-right-color:transparent;border-left:7px solid var(--line);border-right:0}
+.dstage.ds-talk .ds-img{animation:dsTalk .45s}
+.dstage.ds-win .ds-img{animation:dsWin .8s}.dstage.ds-win .ds-glow{animation:dsGlow 1s}
+.dstage.ds-big .ds-img{animation:dsBig 1.4s}.dstage.ds-big .ds-glow{animation:dsGlow 1.4s 2}.dstage.ds-big{animation:dsFrame 1.4s}
+.dstage.ds-lose .ds-img{animation:dsLose 1.2s}
+@keyframes dsTalk{30%{transform:translateY(-3px) scale(1.02)}}
+@keyframes dsWin{30%{transform:scale(1.08) translateY(-4px)}}
+@keyframes dsBig{20%{transform:scale(1.22) translateY(6px)}70%{transform:scale(1.18) translateY(4px)}}
+@keyframes dsGlow{30%{opacity:.9}}
+@keyframes dsFrame{30%{box-shadow:0 0 40px var(--accent),inset 0 0 30px var(--accent)}}
+@keyframes dsLose{30%{filter:grayscale(.7) brightness(.6);transform:translateY(3px)}}
 </style>
 </head>
 <body>
@@ -1540,7 +1559,7 @@ GAME_MOUNT.blackjack=(v)=>{const st={bets:{},chip:1000,busy:false,shoe:newShoe(6
   async function afterPlayer(){if(!document.body.contains(spot))return;st.phase='dealer';$('#playUI').style.display='none';renderHands();await cpuPlay(1);
     if(!document.body.contains(spot))return;flipCard(dEls[1]);$('#dT').textContent=hv(D);await sleep(600);
     const anyLive=H.some(x=>bjTotal(x.cards).t<=21&&!(isBJ(x.cards)&&H.length===1))||cH.some(x=>x&&bjTotal(x.cards).t<=21&&!isBJ(x.cards));
-    if(anyLive)while(bjTotal(D).t<17){const c=draw();D.push(c);dEls.push(await dealCard($('#dC'),c));$('#dT').textContent=hv(D);await sleep(350)}
+    if(anyLive)while(bjTotal(D).t<17){if(!$('#dC'))return;const c=draw();D.push(c);dEls.push(await dealCard($('#dC'),c));if(!$('#dT'))return;$('#dT').textContent=hv(D);await sleep(350)}
     finish()}
   async function finish(){if(!document.body.contains(spot))return;st.phase='settle';$('#playUI').style.display='none';const dt=bjTotal(D).t;const dBJ=isBJ(D);if(dt>21){$('#dT').textContent='BUST';$$('#dC .card').forEach(e=>e.animate([{transform:'none'},{transform:`translate(${rnd(-20,20)}px,-20px) rotate(${rnd(-25,25)}deg)`},{transform:'none'}],{duration:500}));await stamp('DEALER BUST',{col:'#3dffa8',size:.7,shake:1.5})}if(!document.body.contains(spot))return;
     let ret=0,bet=0;H.forEach(hd=>{bet+=hd.bet;const t=bjTotal(hd.cards).t;const pBJ=isBJ(hd.cards)&&H.length===1;let r=0;
@@ -3648,6 +3667,15 @@ THEMES.war={bpm:118,ch:[[45,48,52],[41,45,48],[43,47,50],[40,44,47]],arp:[0,0,1,
 const _tfW=themeFor;themeFor=function(v){return v==='war'&&!DK()?'war':_tfW(v)};
 const _dlW=decorateLobby;decorateLobby=function(){_dlW();if($('#wrBanner'))return;const a=$('#dkDoor')||$('#dvBanner')||$('.hero');if(!a)return;const w=WR(),f=happyFace(w.happy);const inv=w.invId&&w.warned&&w.on;
   a.insertAdjacentHTML('afterend',`<button class="wr-banner ${inv?'alert':''}" id="wrBanner" onclick="go('war')"><span class="wr-bi">${inv?'⚔':'🏙️'}</span><span style="flex:1;text-align:left"><b>${w.on?'国家：オーシャン・シティ':'国家モード（NEW）'}</b><small>${w.on?`領土 ${1+w.conq.length}/${NATIONS.length+1}　${f[0]}満足度 ${Math.round(w.happy)}　${inv?`<span style="color:#ff5a4d">侵攻まで ${Math.max(0,w.next)}ゲーム！</span>`:`国庫 ${jpn(w.vault)}`}`:'兵を雇い、城壁を築き、世界を獲れ'}</small></span><span class="dk-go">▶</span></button>`)};
+/* ================= v19: DEALER STAGE — illustrated dealers take the table ================= */
+const DS_FOCUS={luna:'55% 14%',ocho:'58% 18%',pixel:'58% 30%',honglong:'50% 16%',zero:'50% 16%',aria:'50% 16%'};
+function dealerArt(id){for(let l=bondLv(id);l>=1;l--){const k=`${id}_${l}`;if(IMGS[k])return{src:IMGS[k],lv:l}}return null}
+const _dhS=dealerHTML;dealerHTML=function(id){const d=DEALERS[id],a=dealerArt(id);if(!a)return _dhS(id);const lv=bondLv(id);
+  return `<div class="dstage" id="dStage" style="--accent:${d.col}"><img class="ds-img" src="${a.src}" alt="" style="object-position:${DS_FOCUS[id]||'50% 18%'}"><div class="ds-glow"></div>
+   <div class="ds-anchor" id="dAv"></div><div class="ds-lv">絆Lv${lv}</div>
+   <div class="bubble ds-bub"><span class="nm">${d.name} · ${d.jp}</span><span class="tx" id="dTx"></span></div></div>`};
+const _dsS=dealerSay;dealerSay=function(id,type,custom){_dsS(id,type,custom);const st=$('#dStage');if(!st)return;
+  const cls=type==='big'?'ds-big':type==='win'?'ds-win':type==='lose'?'ds-lose':'ds-talk';st.classList.remove('ds-big','ds-win','ds-lose','ds-talk');void st.offsetWidth;st.classList.add(cls)};
 /* ================= GACHA ================= */
 function itemPreview(it){if(it.cat==='cardback')return `<div style="width:34px;height:48px;border-radius:5px;background:${it.css};border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 6px #000"></div>`;
   if(it.cat==='chip'){const p=it.pal;const cs=p.chips||DEF_CHIP_COLORS;const c=p.coin;return `<div style="display:flex;align-items:center;gap:3px"><div style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 50%,${c[2]});border:2px solid ${c[3]}"></div><div style="width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,${shade(cs[2],-.5)} 0 50%,transparent 52%),repeating-conic-gradient(${cs[2]} 0 15deg,#fff 15deg 22deg,${cs[2]} 22deg 45deg)"></div></div>`}
