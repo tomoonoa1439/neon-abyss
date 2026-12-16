@@ -4473,14 +4473,14 @@ function renderStats(v){const rows=Object.keys(GAMES).map(k=>{const s=S.stats[k]
 load();BOOT_FRESH=isFresh(S);FX.init();applyCosmetics();WAL.snap();go('lobby');renderRankBadge();setTimeout(()=>{checkRank();checkMisc()},2500);CLOUD.init();setTimeout(hideBoot,6000);
 
 /* ---------- one-time HOT POT correction: players who profited from poker lose 80% ---------- */
-function hotPotFix(){try{if(!S.jpFix){S.jpFix=1;if((S.jp||0)>JP_MAX){S.jp=JP_SEED;save();typeof jpRender==='function'&&jpRender()}}if(S.hpFix5)return;const cur=S.hpFix4?.001:S.hpFix3?.05:S.hpFix?.2:1,was=S.hpFix;S.hpFix=S.hpFix2=S.hpFix3=S.hpFix4=S.hpFix5=S.hpFix6=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
-  const k=.0001/cur;const c0=S.cr,b0=S.bank||0;S.cr=Math.floor(S.cr*k);if(b0>0)S.bank=Math.floor(b0*k);hpCutStocks(k);const cut=(c0-S.cr)+(b0-(S.bank||0));
+function hotPotFix(){try{if(!S.jpFix){S.jpFix=1;if((S.jp||0)>JP_MAX){S.jp=JP_SEED;save();typeof jpRender==='function'&&jpRender()}}if(S.hpFix5)return;const cur=S.hpFix4?.001:S.hpFix3?.05:S.hpFix?.2:1,was=S.hpFix;S.hpFix=S.hpFix2=S.hpFix3=S.hpFix4=S.hpFix5=S.hpFix6=S.hpFix7=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
+  const k=.0001/cur;const c0=S.cr,b0=S.bank||0;S.cr=Math.floor(S.cr*k);if(b0>0)S.bank=Math.floor(b0*.1);hpCutStocks(.1);const cut=(c0-S.cr)+(b0-(S.bank||0));
   S.peak=S.cr;save();WAL.set(S.cr,{dur:900});
   setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">⚖️</div><h2>HOT POT 是正措置</h2><p style="font-size:13px;line-height:1.8">ホールデムの「HOT POT（ポット倍増）」は強すぎたため廃止されました。<br>ポーカーで利益を得ていたプレイヤーは、<b class="neon-r">手持ちと銀行預金が1万分の1（0.01%）</b>まで回収されます${was?'（前回の回収に追加）':''}。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>残り <b class="neon-g">${fmt(S.cr)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1500)}catch(e){}}
-const _asHP=applyState;applyState=function(j,r){_asHP(j,r);if(!(j&&j.hpFix5))setTimeout(hotPotFix,800);else if(!j.hpFix6)setTimeout(hpBankFix,800)};
+const _asHP=applyState;applyState=function(j,r){_asHP(j,r);if(!(j&&j.hpFix5))setTimeout(hotPotFix,800);else if(!j.hpFix7)setTimeout(hpBankFix,800)};
 function hpCutStocks(k){try{const m=MK();for(const id in m.hold){const h=m.hold[id];if(h&&h.n){h.n=Math.floor(h.n*k);h.cost=Math.floor(h.cost*k)}}}catch(e){}}
-function hpBankFix(){try{if(!S.hpFix5||S.hpFix6)return;S.hpFix6=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
-  const b0=S.bank||0,v0=typeof pVal==='function'?pVal():0;S.bank=Math.floor(b0*.0001);hpCutStocks(.0001);const cut=(b0-S.bank)+(v0-(typeof pVal==='function'?pVal():0));save();
-  if(cut>0)setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">🏦</div><h2>HOT POT 是正（銀行・株）</h2><p style="font-size:13px;line-height:1.8">回収の取りこぼしがありました。<br>銀行預金と保有株も<b class="neon-r">1万分の1</b>に回収されます。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>預金残高 <b class="neon-g">${fmt(S.bank)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1800)}catch(e){}}
+function hpBankFix(){try{if(!S.hpFix5)return;if(S.hpFix6){if(!S.hpFix7){S.hpFix7=1;const q=S.stats&&S.stats.poker;if(q&&q.net>0){S.bank=Math.floor((S.bank||0)*1000);hpCutStocks(1000);save();toast(`🏦 回収をゆるめました：預金 ${fmt(S.bank)} NOA`)}else save()}return}S.hpFix6=S.hpFix7=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
+  const b0=S.bank||0,v0=typeof pVal==='function'?pVal():0;S.bank=Math.floor(b0*.1);hpCutStocks(.1);const cut=(b0-S.bank)+(v0-(typeof pVal==='function'?pVal():0));save();
+  if(cut>0)setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">🏦</div><h2>HOT POT 是正（銀行・株）</h2><p style="font-size:13px;line-height:1.8">回収の取りこぼしがありました。<br>銀行預金と保有株も<b class="neon-r">10分の1</b>に回収されます。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>預金残高 <b class="neon-g">${fmt(S.bank)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1800)}catch(e){}}
 setTimeout(hotPotFix,2500);setTimeout(hpBankFix,2700);
 </script></body></html>
