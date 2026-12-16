@@ -785,6 +785,19 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 .tx-b{padding:6px 0;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(0,0,0,.3);color:#e9f4ff;font:inherit;cursor:pointer}
 .tx-b b{display:block;font-family:var(--font-d);font-size:13px;color:var(--c)}.tx-b small{display:block;font-size:9.5px;opacity:.8}
 .tx-b.on{background:color-mix(in srgb,var(--c) 25%,transparent);border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
+
+/* v21 wealth */
+#wallet{position:relative}#wtier{position:absolute;right:-6px;top:-8px;font-size:14px;filter:drop-shadow(0 0 4px var(--wt))}
+#wallet.wt1,#wallet.wt2,#wallet.wt3{border-color:var(--wt);box-shadow:0 0 14px color-mix(in srgb,var(--wt) 45%,transparent)}
+#wallet.wt4,#wallet.wt5,#wallet.wt6{border-color:var(--wt);animation:wtglow 2.4s infinite}
+@keyframes wtglow{50%{box-shadow:0 0 22px var(--wt),0 0 6px var(--wt) inset}}
+.wfloat{position:fixed;z-index:60;font-family:var(--font-d);font-weight:900;font-size:14px;pointer-events:none;text-shadow:0 0 8px currentColor;animation:wfl 1.8s ease-out forwards}.wfloat small{display:block;font-size:9px;font-family:inherit;opacity:.8}
+@keyframes wfl{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.wl-card{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#0a0d1f),#06071a);color:#e9f4ff;font:inherit;cursor:pointer}
+.wl-card b{display:block;font-size:14px;color:var(--c)}.wl-card small{display:block;font-size:10.5px;opacity:.85;margin-top:2px;line-height:1.5}.wl-e{font-size:26px}
+.wl-list{display:grid;gap:6px;margin:10px 0}.wl-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:rgba(0,0,0,.3);opacity:.7}
+.wl-i b{display:block;color:var(--c);font-size:13px}.wl-i small{display:block;font-size:10.5px;color:var(--dim)}.wl-i .wl-p{color:#e9f4ff}
+.wl-i.done{opacity:.85}.wl-i.on{opacity:1;border-color:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}.wl-now{font-size:10px;font-weight:800;color:#04050f;background:var(--c);border-radius:8px;padding:2px 7px}
 </style>
 </head>
 <body>
@@ -2979,12 +2992,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=18;
+const NEWS_VER=19;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">💰 資産ランク</b><p>所持金と預金の合計が多いほど、勝ち分ボーナス（最大+15%）、スリよけのボディガード、20ゲームごとの配当金、保険・祭りの割引がつく。持っている間だけの特典なので、減ると下がる。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🛡 国家保険と🏦 国立銀行</b><p>国家画面から。保険に入るとスリの銀次に遭う確率が下がり、上位の保険なら盗まれても補償される。銀行に預けたNOAは、スリ・略奪・内乱・破産に取られず、時間とともに利息がつく。</p></div>
      <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">⚔ 国家モード（新）</b><p>下のタブ「国家」から。カジノで稼いだNOAで兵を雇い、8つの国を征服しよう。征服した国からは遊ぶたびに貢ぎ物。30〜50ゲームごとに敵が攻めてくるので、城壁で守ろう。</p></div>
      <div class="rsec" style="border-color:#ff7a2e"><b style="color:#ff7a2e">🏛 借金は「国債」に</b><p>破産したら国債を発行。国債がある間は民の満足度が下がり、0になると内乱が起きる。国は破産しても残るが、「最初からやり直す」と国も滅びる。</p></div>
@@ -3674,7 +3688,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
   $('#wrBond').onclick=()=>{showModal(loanHTML()+'<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal()">やめる</button>');bindLoan(re)};
   $$('.wrGo',v).forEach(b=>b.onclick=()=>warAttack(b.dataset.id));
   if(!S.warSeen){S.warSeen=1;save();setTimeout(warHelp,500)}};
-const festCost=()=>Math.max(2000,Math.round(S.peak*.03/1000)*1000);
+const festCost=()=>Math.max(1000,Math.round(S.peak*.03*wealthDisc()/1000)*1000);
 const TAXES=[{r:0,n:'無税',h:.4,c:'#3dffa8'},{r:5,n:'減税',h:.2,c:'#3dffa8'},{r:10,n:'標準',h:0,c:'#29f3ff'},{r:20,n:'増税',h:-.3,c:'#ffd36b'},{r:35,n:'重税',h:-.7,c:'#ff7a2e'},{r:50,n:'苛政',h:-1.2,c:'#ff3d6e'}];
 const taxLv=()=>{const t=WR().tax;return t==null?2:t};
 const taxIncome=()=>Math.floor(Math.max(1000,S.peak*.02)*(1+.25*WR().conq.length)*TAXES[taxLv()].r/100);
@@ -3697,7 +3711,7 @@ const INS_PLANS=[
   {id:'full',n:'完全補償保険',e:'💎',rate:.04,games:50,odds:.1,comp:1,pill:.5,d:'スリはほぼ来ない（1/10）。盗まれても全額補償。侵攻で略奪される額も半分に。'},
 ];
 const insPlan=()=>{const i=S.ins;return i&&i.n>0?INS_PLANS.find(p=>p.id===i.plan):null};
-const insCost=p=>Math.max(1000,Math.round(S.peak*p.rate/100)*100);
+const insCost=p=>Math.max(1000,Math.round(S.peak*p.rate*wealthDisc()/100)*100);
 /* fewer pickpockets */
 {const base=EVENTS.ginji.w;Object.defineProperty(EVENTS.ginji,'w',{get:()=>{const p=insPlan();return base*(p?p.odds:1)},configurable:true})}
 /* payout when it happens anyway */
@@ -3735,6 +3749,47 @@ ACH.push({id:'insured',name:'備えあれば',desc:'保険金を受け取る',rw
 {const _run=EVENTS.ginji.run;EVENTS.ginji.run=function(){const p=insPlan();_run.call(this);if(p&&p.comp)achv('insured')}}
 /* lobby banner: show the bank */
 const _dlB=decorateLobby;decorateLobby=function(){_dlB();bankAccrue();const b=$('#wrBanner small');if(b&&(S.bank||0)>0)b.insertAdjacentHTML('beforeend',`　🏦 ${jpn(S.bank)}`);if(b&&insPlan())b.insertAdjacentHTML('beforeend','　🛡')};
+/* ================= v21: WEALTH RANK — the more NOA you HOLD, the better life gets ================= */
+const WEALTH=[
+  {n:'一般客',e:'🙂',need:0,col:'#9aa6c8',bonus:0,guard:1,div:0,disc:0},
+  {n:'小金持ち',e:'💵',need:1e5,col:'#3dffa8',bonus:.02,guard:1,div:0,disc:0},
+  {n:'富裕層',e:'💰',need:1e6,col:'#29f3ff',bonus:.04,guard:.5,div:0,disc:0},
+  {n:'資産家',e:'🏦',need:1e7,col:'#ffd36b',bonus:.06,guard:.5,div:.005,disc:0},
+  {n:'大富豪',e:'👑',need:1e8,col:'#ff9d2e',bonus:.08,guard:.3,div:.005,disc:.5},
+  {n:'億万長者',e:'💎',need:1e9,col:'#ff2bd6',bonus:.1,guard:.2,div:.01,disc:.5},
+  {n:'世界の富豪',e:'🌐',need:1e10,col:'#ffffff',bonus:.15,guard:.1,div:.01,disc:.75},
+];
+const wAssets=()=>Math.floor((S.cr||0)+(S.bank||0));
+const wealthLv=()=>{const a=wAssets();let l=0;WEALTH.forEach((t,i)=>{if(a>=t.need)l=i});return l};
+const WT=()=>WEALTH[wealthLv()];
+function wealthDisc(){return 1-WT().disc}
+const wPerks=t=>[t.bonus?`勝ち分 +${Math.round(t.bonus*100)}%`:'',t.guard<1?`スリに遭う確率 ×${t.guard}`:'',t.div?`20ゲームごとに配当金（資産の${t.div*100}%）`:'',t.disc?`保険料・祭りの費用 ${Math.round(t.disc*100)}%引き`:''].filter(Boolean);
+
+/* 1) bigger wins */
+const _stW=settle;settle=async function(game,bet,ret,fromEl,dealer){const t=WT();if(t.bonus&&bet>0&&ret>bet){const add=Math.floor((ret-bet)*t.bonus);if(add>0){ret+=add;wFloat(`${t.e} +${fmt(add)}`,t.col)}}return _stW(game,bet,ret,fromEl,dealer)};
+function wFloat(txt,col){const w=$('#wallet');if(!w)return;const r=w.getBoundingClientRect();const e=h(`<div class="wfloat" style="color:${col};left:${r.left+8}px;top:${r.bottom+4}px">${txt}<small>資産ボーナス</small></div>`);document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+/* 2) bodyguards: fewer pickpockets */
+{const d=Object.getOwnPropertyDescriptor(EVENTS.ginji,'w'),g0=d&&d.get?d.get:(()=>d.value);Object.defineProperty(EVENTS.ginji,'w',{get:()=>g0()*WT().guard,configurable:true})}
+/* 3) dividends every 20 games */
+const _recW2=record;record=function(game,bet,ret){_recW2(game,bet,ret);if(bet<=0)return;S.wdiv=(S.wdiv||0)+1;if(S.wdiv>=20){S.wdiv=0;const t=WT();if(t.div){const g=Math.floor(wAssets()*t.div);if(g>0)setTimeout(()=>{if(!document.querySelector('#stampLayer .stamp'))stamp('配当金',{col:t.col,sub:`${t.e} ${t.n}の資産運用 +${jpn(g)} NOA`,size:.75,shake:.6,dur:900});award(g,$('#wallet'),{big:g>=1e6})},1600)}}};
+/* 4) the wallet itself shows your standing; tier changes are celebrated */
+function wealthCheck(){const l=wealthLv(),t=WEALTH[l],w=$('#wallet');if(w){w.style.setProperty('--wt',t.col);w.className=w.className.replace(/\bwt\d\b/g,'').trim()+' wt'+l;let b=$('#wtier');if(!b){b=h('<span id="wtier"></span>');w.appendChild(b)}b.textContent=l?t.e:'';b.title=t.n}
+  const prev=S.wlv==null?l:S.wlv;if(l===prev)return;S.wlv=l;
+  if(l>prev){S.wlvMax=Math.max(S.wlvMax||0,l);setTimeout(()=>{AU.big();stamp(`${t.e} ${t.n}`,{col:t.col,sub:'資産ランクUP！　'+wPerks(t).join('／'),size:.95,shake:2})},1300)}
+  else setTimeout(()=>toast(`${t.e} 資産ランクが「${t.n}」に下がった…（特典も下がります）`),900)}
+const _svW=save;save=function(){_svW();wealthCheck()};
+/* 5) dealers notice */
+const W_GREET=['…{n}様でいらっしゃいますね。特等席をご用意しております。','あら、{n}のお客さま！今日はどこまで積み上げるの？','{n}様、お待ちしておりました。お好きなだけどうぞ。'];
+const _dsW=dealerSay;dealerSay=function(id,type,custom){const l=wealthLv();if(type==='greet'&&!custom&&l>=3&&Math.random()<.5)return _dsW(id,type,pick(W_GREET).replace('{n}',WEALTH[l].n));return _dsW(id,type,custom)};
+/* 6) lobby card */
+function wealthModal(){const l=wealthLv(),a=wAssets();showModal(`<h2>💰 資産ランク</h2><p class="dim" style="font-size:12px;line-height:1.7">所持金と銀行の預金の合計で決まります。たくさん<b>持っている間だけ</b>特典がつき、減ると特典も下がります。</p>
+  <div class="wl-list">${WEALTH.map((t,i)=>`<div class="wl-i ${i===l?'on':i<l?'done':''}" style="--c:${t.col}"><span class="wl-e">${t.e}</span><span style="flex:1"><b>${t.n}</b><small>${i?jpn(t.need)+' NOA〜':'はじめから'}</small><small class="wl-p">${wPerks(t).join('　')||'特典なし'}</small></span>${i===l?'<span class="wl-now">いま</span>':''}</div>`).join('')}</div>
+  <p class="dim center" style="font-size:11px">いまの資産 ${fmt(a)} NOA</p><button class="btn gold" style="width:100%" onclick="closeModal()">閉じる</button>`)}
+const _dlW2=decorateLobby;decorateLobby=function(){_dlW2();if($('#wlCard'))return;const a=$('#wrBanner')||$('#dkDoor')||$('#dvBanner')||$('.hero');if(!a)return;const l=wealthLv(),t=WEALTH[l],nx=WEALTH[l+1],as=wAssets();
+  const p=nx?clamp((as-t.need)/(nx.need-t.need),0,1):1;
+  a.insertAdjacentHTML('afterend',`<button class="wl-card" id="wlCard" style="--c:${t.col}" onclick="wealthModal()"><span class="wl-e">${t.e}</span><span style="flex:1;text-align:left;min-width:0"><b>資産ランク：${t.n}</b><small>${wPerks(t).join('　')||'10万NOA持つと「小金持ち」に。持っているほど特典が増える'}</small>${nx?`<span class="dk-bar"><i style="width:${p*100}%;background:${nx.col}"></i></span><small>次の「${nx.e}${nx.n}」まで あと ${jpn(nx.need-as)} NOA</small>`:''}</span><span class="dk-go" style="color:var(--c)">▶</span></button>`)};
+ACH.push({id:'w4',name:'大富豪',desc:'資産ランク「大富豪」になる（資産1億）',rw:{t:5}},{id:'w6',name:'世界の富豪',desc:'資産ランク「世界の富豪」になる（資産100億）',rw:{t:20}});
+{const _wc=wealthCheck;wealthCheck=function(){_wc();const l=wealthLv();if(l>=4)achv('w4');if(l>=6)achv('w6')}}
 /* ================= v19: DEALER STAGE — illustrated dealers take the table ================= */
 const DS_FOCUS={luna:'55% 14%',ocho:'58% 18%',pixel:'58% 30%',honglong:'50% 16%',zero:'50% 16%',aria:'50% 16%'};
 function dealerArt(id){for(let l=bondLv(id);l>=1;l--){const k=`${id}_${l}`;if(IMGS[k])return{src:IMGS[k],lv:l}}return null}
