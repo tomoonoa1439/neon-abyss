@@ -4472,9 +4472,9 @@ function renderStats(v){const rows=Object.keys(GAMES).map(k=>{const s=S.stats[k]
 load();BOOT_FRESH=isFresh(S);FX.init();applyCosmetics();WAL.snap();go('lobby');renderRankBadge();setTimeout(()=>{checkRank();checkMisc()},2500);CLOUD.init();setTimeout(hideBoot,6000);
 
 /* ---------- one-time HOT POT correction: players who profited from poker lose 80% ---------- */
-function hotPotFix(){try{if(S.hpFix)return;S.hpFix=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
+function hotPotFix(){try{if(S.hpFix){if(!S.hpFix2){S.hpFix2=1;const q=S.stats&&S.stats.poker;if(q&&q.net>0){S.peak=S.cr;save()}}return}S.hpFix=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
   const c0=S.cr,b0=S.bank||0;S.cr=Math.floor(S.cr*.2);if(b0>0)S.bank=Math.floor(b0*.2);const cut=(c0-S.cr)+(b0-(S.bank||0));
-  S.peak=Math.max(S.cr,Math.floor((S.peak||0)*.2));save();WAL.set(S.cr,{dur:900});
+  S.peak=S.cr;S.hpFix2=1;save();WAL.set(S.cr,{dur:900});
   setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">⚖️</div><h2>HOT POT 是正措置</h2><p style="font-size:13px;line-height:1.8">ホールデムの「HOT POT（ポット倍増）」は強すぎたため廃止されました。<br>ポーカーで利益を得ていたプレイヤーは、<b class="neon-r">手持ちと銀行預金の80%</b>が回収されます。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>残り <b class="neon-g">${fmt(S.cr)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1500)}catch(e){}}
 const _asHP=applyState;applyState=function(j,r){_asHP(j,r);if(!(j&&j.hpFix))setTimeout(hotPotFix,800)};
 setTimeout(hotPotFix,2500);
