@@ -829,6 +829,18 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 .fe-row{display:flex;flex-wrap:wrap;gap:6px}.fe-sw{width:30px;height:30px;border-radius:8px;border:2px solid rgba(255,255,255,.2);cursor:pointer}.fe-tx{min-width:38px;height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff;font:inherit;font-size:15px;cursor:pointer}
 .fe-sw.on,.fe-tx.on{border-color:#29f3ff;box-shadow:0 0 8px #29f3ff}#feP{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0}.fe-nm{font-weight:900;font-size:16px}
 .wr-bi .nflag{width:36px;height:auto}
+
+/* v23 city builder */
+.ct-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.ct-rank{font-size:20px;color:#3dffa8;text-shadow:0 0 10px rgba(61,255,168,.5)}.ct-top small{display:block;font-size:11px;color:var(--dim)}.ct-top small b{color:#e9f4ff;font-family:var(--font-d)}
+.rci{display:flex;gap:4px;align-items:flex-end;position:relative;padding-bottom:14px}.rci-b{position:relative;width:12px;height:42px;border-radius:3px;background:rgba(255,255,255,.08)}.rci-b i{position:absolute;left:0;right:0;border-radius:2px}.rci-b::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:1px;background:rgba(255,255,255,.4)}
+.rci-l{position:absolute;bottom:0;left:0;right:0;display:flex;gap:4px;font-size:9px}.rci-l b{width:12px;text-align:center}
+.ct-stats{display:flex;flex-wrap:wrap;gap:4px;font-size:11px;margin-bottom:6px}.ct-stats span{padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.07)}.ct-stats .bad{background:rgba(255,61,110,.25);color:#ff8aa5}
+.ct-bud{font-size:11.5px;margin-bottom:6px}.ct-bud b{font-family:var(--font-d)}
+.ct-ov{display:flex;gap:4px;margin-bottom:6px;overflow-x:auto}.ct-o{flex:0 0 auto;padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#e9f4ff;font:inherit;font-size:11px}.ct-o.on{border-color:#29f3ff;background:rgba(41,243,255,.18)}
+.cmap-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#06071a}.cmap{display:block;width:100%;touch-action:manipulation}
+.ct-tools{display:flex;gap:5px;overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch}.ct-t{flex:0 0 auto;width:64px;padding:6px 2px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#e9f4ff;font:inherit;text-align:center}
+.ct-t span{display:block;font-size:20px}.ct-t b{display:block;font-size:10px}.ct-t small{display:block;font-size:9px;color:var(--gold);font-family:var(--font-d)}.ct-t.on{border-color:#3dffa8;background:rgba(61,255,168,.15);box-shadow:0 0 8px rgba(61,255,168,.4)}.ct-t.lock{opacity:.4}
+.ct-hint{font-size:11px;color:var(--dim);padding:2px 2px 4px}
 </style>
 </head>
 <body>
@@ -3023,12 +3035,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=20;
+const NEWS_VER=21;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🏗 まちづくり</b><p>国家の「都市」タブが地図になった。道路を引き、住宅・商業・工業の土地を指定し、発電所・浄水場・警察・消防・学校・駅などを建てて街を育てよう。カジノで1ゲーム遊ぶたびに街が1日すすむ。</p></div>
      <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">🏙 国家が「国を築くゲーム」に</b><p>国家画面が5つのタブに。都市（7種の建物で街を育てる）、軍事、外交（贈り物・条約・貿易・同盟・降伏勧告）、統治（征服した国の忠誠度とライバル総督）、内政。国名と国旗も決められ、豊作・疫病・地震・選挙などの世界の出来事も起きる。</p></div>
      <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">💰 資産ランク</b><p>所持金と預金の合計が多いほど、勝ち分ボーナス（最大+15%）、スリよけのボディガード、20ゲームごとの配当金、保険・祭りの割引がつく。持っている間だけの特典なので、減ると下がる。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">🛡 国家保険と🏦 国立銀行</b><p>国家画面から。保険に入るとスリの銀次に遭う確率が下がり、上位の保険なら盗まれても補償される。銀行に預けたNOAは、スリ・略奪・内乱・破産に取られず、時間とともに利息がつく。</p></div>
@@ -3858,7 +3871,7 @@ const BLD_MAX=10,bldCost=(b,l)=>Math.round(b.base*Math.pow(2.5,l)/1000)*1000;
 function bLv(id){return ((WR().bld||{})[id])||0}
 const cityTotal=()=>BLDS.reduce((a,b)=>a+bLv(b.id),0);
 const CITY_RANK=[[0,'集落'],[3,'町'],[8,'市'],[16,'都市'],[28,'大都市'],[42,'首都'],[56,'メガロポリス']];
-const cityRank=()=>{const t=cityTotal();let r=CITY_RANK[0][1];CITY_RANK.forEach(([n,x])=>{if(t>=n)r=x});return r};
+const cityRank=()=>cityMile().n;
 function citySVG(){const t=cityTotal(),W=360,H=170;let s=`<svg viewBox="0 0 ${W} ${H}" class="city"><defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050820"/><stop offset="1" stop-color="#14104a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#csky)"/>`;
   let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<30;i++)s+=`<circle cx="${r()*W}" cy="${r()*70}" r="${r()*1.2+.3}" fill="#fff" opacity="${.3+r()*.6}"/>`;
   const n=4+Math.min(26,t),maxH=30+Math.min(110,t*2.2);for(let i=0;i<n;i++){const bw=10+r()*16,x=(i/(n))*W+r()*6-3,bh=18+r()*maxH*(.4+.6*Math.sin((i/n)*Math.PI)),y=H-28-bh;
@@ -3970,15 +3983,15 @@ const _recN=record;record=function(game,bet,ret){_recN(game,bet,ret);if(bet<=0)r
   w.wevNext=(w.wevNext==null?30:w.wevNext)-1;if(w.wevNext<=0&&!w.wevQ){w.wevQ=1;w.wevNext=99;warQueue(()=>{w.wevQ=0;runWorldEvent()})}save()};
 /* casino tower: bigger wins */
 const _stN=settle;settle=async function(game,bet,ret,fromEl,dealer){const l=bLv('casino');if(l&&bet>0&&ret>bet){const add=Math.floor((ret-bet)*l*.01);if(add>0){ret+=add;setTimeout(()=>wFloat(`🎰 +${fmt(add)}`,'#ff2bd6','カジノタワー'),400)}}return _stN(game,bet,ret,fromEl,dealer)};
-ACH.push({id:'peace',name:'無血開城',desc:'降伏勧告で国を手に入れる',rw:{t:5}},{id:'ally',name:'盟友',desc:'他国と同盟を結ぶ',rw:{t:3}},{id:'mega',name:'メガロポリス',desc:'都市の建物レベル合計56以上',rw:{t:15}});
+ACH.push({id:'peace',name:'無血開城',desc:'降伏勧告で国を手に入れる',rw:{t:5}},{id:'ally',name:'盟友',desc:'他国と同盟を結ぶ',rw:{t:3}},{id:'mega',name:'大都市',desc:'街の人口10,000人',rw:{t:15}});
 
 /* ---------- the new nation screen ---------- */
 VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);save()}w.bld=w.bld||{};const tab=S.warTab||'city';const f=happyFace(w.happy);
   const re=()=>VIEWS.war(v);const inv=w.invId&&w.warned?NAT(w.invId):null;const e=w.wev&&w.wev.n>0?WEVS.find(x=>x.id===w.wev.id):null;
   const income=tributeRate()+tradeIncome()+Math.floor(taxIncome()*(1+bLv('house')*.2+wevMult('tax')-1));
   let body='';
-  if(tab==='city'){body=`<div class="city-wrap">${citySVG()}<div class="city-t">${cityRank()}<small>建物レベル合計 ${cityTotal()}</small></div></div>
-    <div class="bl-list">${BLDS.map(b=>{const l=bLv(b.id),c=l<BLD_MAX?bldCost(b,l):0;return `<div class="bl-i"><span class="bl-e">${b.e}</span><span style="flex:1;min-width:0"><b>${b.n} <span class="bl-lv">Lv${l}</span></b><small>${l?b.d(l):'未建設'}${l<BLD_MAX?`　→ Lv${l+1}：${b.d(l+1)}`:''}</small></span>${l<BLD_MAX?`<button class="btn sm ${l?'ghost':'gold'} blUp" data-id="${b.id}" ${S.cr<c?'disabled':''}>${l?'増築':'建設'}<br><small>${jpn(c)}</small></button>`:'<span class="bl-max">MAX</span>'}</div>`}).join('')}</div>`}
+  if(tab==='city'){body=`${cityTabHTML()}
+    <div class="wr-sec">🏛 国家施設 <small>（国全体に効く特別な施設）</small></div><div class="bl-list">${BLDS.map(b=>{const l=bLv(b.id),c=l<BLD_MAX?bldCost(b,l):0;return `<div class="bl-i"><span class="bl-e">${b.e}</span><span style="flex:1;min-width:0"><b>${b.n} <span class="bl-lv">Lv${l}</span></b><small>${l?b.d(l):'未建設'}${l<BLD_MAX?`　→ Lv${l+1}：${b.d(l+1)}`:''}</small></span>${l<BLD_MAX?`<button class="btn sm ${l?'ghost':'gold'} blUp" data-id="${b.id}" ${S.cr<c?'disabled':''}>${l?'増築':'建設'}<br><small>${jpn(c)}</small></button>`:'<span class="bl-max">MAX</span>'}</div>`}).join('')}</div>`}
   if(tab==='army'){const nextW=w.wall<WALL_MAX?wallCost(w.wall+1):0;body=`${inv?`<div class="wr-alert">⚔ ${inv.e} <b>${inv.n}</b>${w.invRebel?'の残党':''}が侵攻準備中　あと <b>${Math.max(0,w.next)}</b> ゲーム<br><small>敵兵力 ${jpn(w.invP)} ／ こちらの守り ${jpn(defPower())}（防衛勝率 ${pct(winChance(defPower(),w.invP))}）</small></div>`:`<div class="wr-calm">次の侵攻まで 約${Math.max(0,w.next)}ゲーム（8ゲーム前に予告。不可侵条約を結んだ国は攻めてこない）</div>`}
     <div class="wr-stats"><div><small>⚔ 兵力</small><b>${jpn(w.army)}</b></div><div><small>🧱 城壁 Lv${w.wall}</small><b>${jpn(wallDef(w.wall))}</b><small>${WALL_NAME[w.wall]}</small></div><div><small>🛡 守り合計</small><b>${jpn(defPower())}</b>${allyDef()?`<small>同盟 +${jpn(allyDef())}</small>`:''}</div></div>
     <div class="wr-sec">⚔ 兵を雇う <small>（1 NOA ＝ 兵力1）</small></div><div class="wr-btns">${[1e4,1e5,1e6,1e7,1e8,1e9].map(n=>`<button class="btn ghost sm wrA" data-n="${n}" ${S.cr<n?'disabled':''}>+${jpn(n)}</button>`).join('')}</div>
@@ -3996,7 +4009,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
     <div class="tx-box"><div class="tx-h">💰 税率 <b style="color:${TAXES[taxLv()].c}">${TAXES[taxLv()].r}%「${TAXES[taxLv()].n}」</b><small>税収 ${jpn(taxIncome()*(1+bLv('house')*.2+wevMult('tax')-1))}／ゲーム・満足度 ${TAXES[taxLv()].h>0?'+':''}${TAXES[taxLv()].h}／ゲーム</small></div><div class="tx-row">${TAXES.map((t,i)=>`<button class="tx-b ${i===taxLv()?'on':''}" data-i="${i}" style="--c:${t.c}"><b>${t.r}%</b><small>${t.n}</small></button>`).join('')}</div></div>
     ${bankInsHTML()}`}
   v.innerHTML=`<div class="wrap"><div class="gtop" style="padding:0 0 8px">${backBtn()}<div><div class="title neon-c">NATION</div><div class="sub">国を築き、世界を動かせ</div></div><button class="btn ghost sm" id="wrHelp" style="margin-left:auto">？遊び方</button></div>
-   <button class="nt-head" id="ntEdit"><span class="nt-flag">${natFlag(58)}</span><span style="flex:1;min-width:0;text-align:left"><b>${natName()} <small class="dim">✏</small></b><small>${cityRank()}　｜　領土 ${1+w.conq.length}／${NATIONS.length+1}　｜　${f[0]} 満足度 ${Math.round(w.happy)}</small></span></button>
+   <button class="nt-head" id="ntEdit"><span class="nt-flag">${natFlag(58)}</span><span style="flex:1;min-width:0;text-align:left"><b>${natName()} <small class="dim">✏</small></b><small>${cityRank()}（人口${fmt(cityMile().p)}）　｜　領土 ${1+w.conq.length}／${NATIONS.length+1}　｜　${f[0]} 満足度 ${Math.round(w.happy)}</small></span></button>
    ${e?`<div class="wev-now">${e.e} <b>${e.n}</b>　あと ${w.wev.n} ゲーム<br><small>${e.d}</small></div>`:''}
    <div class="wr-vault"><div><small>国庫（税収・貢ぎ物・交易）　+${jpn(income)}／ゲーム</small><b>${fmt(Math.floor(w.vault))} NOA</b></div><button class="btn gold" id="wrCol" ${w.vault<1?'disabled':''}>回収</button></div>
    <div class="nt-tabs">${[['city','🏙','都市'],['army','⚔','軍事'],['dip','🌐','外交'],['prov','👤','統治'],['gov','🏛','内政']].map(([k,i,n])=>`<button class="nt-t ${tab===k?'on':''}" data-t="${k}">${i}<small>${n}</small></button>`).join('')}</div>
@@ -4005,7 +4018,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
   $('#wrHelp').onclick=warHelp;$('#ntEdit').onclick=()=>flagEditor(re);
   $$('.nt-t',v).forEach(b=>b.onclick=()=>{S.warTab=b.dataset.t;AU.chip();re()});
   $('#wrCol').onclick=e=>{const n=Math.floor(w.vault);if(n<1)return;w.vault-=n;save();award(n,e.target,{big:n>=1e5});stamp('国庫',{col:'#ffd36b',sub:`+${jpn(n)} NOA`,size:.8});setTimeout(re,900)};
-  $$('.blUp',v).forEach(b=>b.onclick=async()=>{const B=BLDS.find(x=>x.id===b.dataset.id),l=bLv(B.id),c=bldCost(B,l);if(!spend(c))return;w.bld[B.id]=l+1;save();AU.big();const r=b.getBoundingClientRect();FX.firework(r.left+r.width/2,r.top,{col:'#ffd36b'});if(cityTotal()>=56)achv('mega');
+  $$('.blUp',v).forEach(b=>b.onclick=async()=>{const B=BLDS.find(x=>x.id===b.dataset.id),l=bLv(B.id),c=bldCost(B,l);if(!spend(c))return;w.bld[B.id]=l+1;save();AU.big();const r=b.getBoundingClientRect();FX.firework(r.left+r.width/2,r.top,{col:'#ffd36b'});
     const before=cityRank();await stamp(`${B.e} ${B.n} Lv${l+1}`,{col:'#ffd36b',sub:B.d(l+1),size:.8,shake:1.2});re()});
   $$('.wrA',v).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!spend(n))return;w.army+=n;save();AU.whoosh();toast(`⚔ 兵力 +${jpn(n)}`);re()});
   const wb=$('#wrWall');if(wb)wb.onclick=async()=>{const c=wallCost(w.wall+1);if(!spend(c))return;w.wall++;save();AU.big();if(w.wall>=WALL_MAX)achv('wallmax');await stamp(`城壁 Lv${w.wall}`,{col:'#29f3ff',sub:WALL_NAME[w.wall],size:.85,shake:1.5});re()};
@@ -4017,7 +4030,114 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
   const bo=$('#wrBond');if(bo)bo.onclick=()=>{showModal(loanHTML()+'<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal()">やめる</button>');bindLoan(re)};
   $$('.tx-b',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===taxLv())return;const up=i>taxLv();w.tax=i;save();AU.chip();toast(up?`💰 税率を${TAXES[i].r}%に上げた（${TAXES[i].n}）`:`💰 税率を${TAXES[i].r}%に下げた（${TAXES[i].n}）`);re()});
   if(tab==='gov')bindBankIns(v,re);
-  if(!S.warSeen2){S.warSeen2=1;save();setTimeout(()=>showModal(`<h2>🏙 国家が生まれ変わった</h2><div class="rsec"><b>🏙 都市</b><p>建物を建てて街を育てよう。税収・満足度・守り・カジノの勝ち分などが上がる。</p></div><div class="rsec"><b>🌐 外交</b><p>贈り物で仲良くなり、不可侵条約・貿易・同盟。兵力が2倍あれば降伏勧告で無血開城も。</p></div><div class="rsec"><b>👤 統治</b><p>征服した国は忠誠度が下がっていく。ライバルを総督に任命して治めよう。</p></div><div class="rsec"><b>🌐 世界の出来事</b><p>豊作・好景気・疫病・地震・選挙など、ときどき世界が動く。</p></div><p class="dim" style="font-size:11px">上の旗をタップすると、国名と国旗を決められます。</p><button class="btn gold" style="width:100%" onclick="closeModal()">わかった</button>`),400)}};
+  if(tab==='city')bindCity(v,re);
+  if(!S.warSeen2){S.warSeen2=1;save();setTimeout(()=>showModal(`<h2>🏙 国家が生まれ変わった</h2><div class="rsec"><b>🏙 都市</b><p>地図に道路を引き、住宅・商業・工業の土地を指定しよう。電気と水、警察や学校をそろえると街が育ち、人口が増える。</p></div><div class="rsec"><b>🌐 外交</b><p>贈り物で仲良くなり、不可侵条約・貿易・同盟。兵力が2倍あれば降伏勧告で無血開城も。</p></div><div class="rsec"><b>👤 統治</b><p>征服した国は忠誠度が下がっていく。ライバルを総督に任命して治めよう。</p></div><div class="rsec"><b>🌐 世界の出来事</b><p>豊作・好景気・疫病・地震・選挙など、ときどき世界が動く。</p></div><p class="dim" style="font-size:11px">上の旗をタップすると、国名と国旗を決められます。</p><button class="btn gold" style="width:100%" onclick="closeModal()">わかった</button>`),400)}};
+/* ================= v23: CITY BUILDER — zone it, power it, watch it grow ================= */
+const GW=8,GH=11,LAND_H=9,CT=44;
+const DISTS={A:{n:'港区',x0:0,x1:3,y0:5,y1:8,cost:0,pop:0},B:{n:'東区',x0:4,x1:7,y0:5,y1:8,cost:5e4,pop:300},C:{n:'北区',x0:0,x1:3,y0:0,y1:4,cost:3e5,pop:1500},D:{n:'丘陵区',x0:4,x1:7,y0:0,y1:4,cost:1.5e6,pop:4000}};
+const CTOOLS=[
+  {k:'road',n:'道路',e:'🛣️',cost:200,up:0},
+  {k:'R',n:'住宅地',e:'🏠',cost:300,up:0,zone:1,col:'#3dffa8'},
+  {k:'C',n:'商業地',e:'🏪',cost:300,up:0,zone:1,col:'#29f3ff'},
+  {k:'I',n:'工業地',e:'🏭',cost:300,up:0,zone:1,col:'#ffd36b'},
+  {k:'power',n:'発電所',e:'⚡',cost:8000,up:120,cap:60,pol:.55,d:'電気を60まで供給。周りを汚す'},
+  {k:'water',n:'浄水場',e:'💧',cost:6000,up:90,cap:60,d:'水を60まで供給'},
+  {k:'park',n:'公園',e:'🌳',cost:3000,up:20,r:1,d:'まわりの地価アップ・汚染を和らげる'},
+  {k:'police',n:'警察署',e:'👮',cost:1e4,up:100,r:2,d:'範囲内の犯罪を防ぐ'},
+  {k:'fire',n:'消防署',e:'🚒',cost:1e4,up:100,r:2,d:'範囲内の火事を防ぐ'},
+  {k:'clinic',n:'診療所',e:'🏥',cost:2e4,up:150,r:3,need:500,d:'範囲内の健康を守る・地価アップ'},
+  {k:'school',n:'学校',e:'🏫',cost:2e4,up:150,r:3,need:500,d:'範囲内の住宅が高層化できる'},
+  {k:'station',n:'駅',e:'🚉',cost:4e4,up:250,r:3,need:2000,d:'渋滞を減らす・商業と工業が大きくなる'},
+  {k:'stadium',n:'スタジアム',e:'🏟️',cost:5e5,up:800,r:3,need:5000,uniq:1,d:'市民の満足度と地価が大きく上がる'},
+  {k:'monument',n:'記念塔',e:'🗽',cost:2e6,up:0,r:4,need:10000,uniq:1,d:'街のシンボル。広い範囲の地価が上がる'},
+  {k:'bull',n:'撤去',e:'🚜',cost:0},{k:'info',n:'調べる',e:'🔍',cost:0},
+];
+const CTOOL=Object.fromEntries(CTOOLS.map(t=>[t.k,t]));
+const CMILES=[[0,'集落'],[100,'村'],[500,'町'],[2000,'市'],[5000,'都市'],[10000,'大都市'],[25000,'メガロポリス']];
+function CITY(){if(!S.city){const g=Array(GW*GH).fill(null);for(let x=0;x<4;x++)g[7*GW+x]={k:'road',l:0};S.city={g,dist:['A'],mile:0,tick:0}}return S.city}
+const cIdx=(x,y)=>y*GW+x,cXY=i=>[i%GW,Math.floor(i/GW)];
+function cDist(x,y){if(y>=LAND_H)return null;for(const[k,d]of Object.entries(DISTS))if(x>=d.x0&&x<=d.x1&&y>=d.y0&&y<=d.y1)return k;return null}
+const cOpen=(x,y)=>{const d=cDist(x,y);return d&&CITY().dist.includes(d)};
+/* ---------- simulation ---------- */
+let CC=null;
+function cityCalc(){const c=CITY(),g=c.g,N=GW*GH;const cov={};['police','fire','clinic','school','station','park','stadium','monument'].forEach(k=>cov[k]=new Float32Array(N));const pol=new Float32Array(N);
+  g.forEach((t,i)=>{if(!t)return;const T=CTOOL[t.k];const[x,y]=cXY(i);
+    if(T.r){const r=T.r;for(let yy=Math.max(0,y-r);yy<=Math.min(GH-1,y+r);yy++)for(let xx=Math.max(0,x-r);xx<=Math.min(GW-1,x+r);xx++){const d2=(xx-x)**2+(yy-y)**2;if(d2<=r*r+r)cov[t.k][cIdx(xx,yy)]=1}}
+    const p=t.k==='I'?.12*t.l:t.k==='power'?T.pol:0;if(p)for(let yy=Math.max(0,y-1);yy<=Math.min(GH-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(GW-1,x+1);xx++)pol[cIdx(xx,yy)]+=p*((xx===x&&yy===y)?1:.6)});
+  for(let i=0;i<N;i++)pol[i]=Math.max(0,pol[i]-cov.park[i]*.35);
+  const lv=new Float32Array(N);for(let i=0;i<N;i++)lv[i]=clamp(.3+.25*cov.park[i]+.12*cov.police[i]+.1*cov.clinic[i]+.1*cov.school[i]+.1*cov.station[i]+.35*cov.stadium[i]+.45*cov.monument[i]-.6*pol[i],0,1.6);
+  let pop=0,cj=0,ij=0,zl=0,svc=0,roads=0,pw=0,wt=0,up=0,st=0,parks=0;const road=new Uint8Array(N);
+  g.forEach((t,i)=>{if(!t)return;const T=CTOOL[t.k];if(t.k==='road'){roads++;return}if(T.zone){zl+=t.l;if(t.k==='R')pop+=t.l*t.l*12;if(t.k==='C')cj+=t.l*t.l*8;if(t.k==='I')ij+=t.l*t.l*10}else{svc++;up+=T.up;if(t.k==='power')pw+=T.cap;if(t.k==='water')wt+=T.cap;if(t.k==='station')st++;if(t.k==='park')parks++}});
+  g.forEach((t,i)=>{const[x,y]=cXY(i);road[i]=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=GW||yy>=GH)return false;const n=g[cIdx(xx,yy)];return n&&(n.k==='road'||n.k==='station')})?1:0});
+  const used=zl+svc,jobs=cj+ij;const traffic=zl/Math.max(1,roads*5+st*25),cong=Math.max(0,traffic-1);
+  const dR=Math.tanh((jobs-pop+60)/150),dC=Math.tanh((pop*.3-cj+20)/120),dI=Math.tanh((pop*.35-ij+30)/120);
+  const unemp=pop?Math.max(0,pop-jobs*1.1)/pop:0;
+  let rc=0,rcov=0,rpol=0;g.forEach((t,i)=>{if(t&&t.k==='R'&&t.l){rc++;rcov+=(cov.police[i]+cov.fire[i]+cov.clinic[i]+cov.school[i])/4;rpol+=Math.min(1,pol[i])}});
+  const happy=clamp(Math.round(55+(rc?20*rcov/rc-25*rpol/rc:0)-35*unemp-15*Math.min(1,cong)+8*Math.min(1,parks/4)+(g.some(t=>t&&t.k==='stadium')?8:0)+(g.some(t=>t&&t.k==='monument')?8:0)),0,100);
+  const tr=TAXES[taxLv()].r;const inc=Math.floor((pop*2+cj*1.5+ij*1.2)*tr/10*(1+.25*WR().conq.length));
+  CC={cov,pol,lv,road,pop,cj,ij,jobs,zl,used,pw,wt,pwOK:pw>0&&used<=pw,wtOK:wt>0&&used<=wt,roads,traffic,cong,dR,dC,dI,unemp,happy,inc,up,st};return CC}
+function cMaxL(t,i,C){const lv=C.lv[i];if(t.k==='R')return Math.min(5,1+(lv>.45)+(lv>.75)+(C.cov.school[i]?1:0)+(lv>1));if(t.k==='C')return Math.min(5,1+(lv>.4)+(lv>.7)+(C.cov.station[i]?1:0)+(C.pop>2000?1:0));return Math.min(5,2+(C.cov.station[i]?1:0)+(C.cov.school[i]?1:0)+(C.pop>3000?1:0))}
+function cWhy(t,i,C){if(!C.road[i])return'道路につながっていない';if(!C.pwOK)return'電力が足りない';if(!C.wtOK)return'水が足りない';return''}
+function cityTick(){const c=CITY(),g=c.g,C=cityCalc();const dem={R:C.dR,C:C.dC,I:C.dI};let changed=0;
+  g.forEach((t,i)=>{if(!t||!CTOOL[t.k].zone)return;const why=cWhy(t,i,C),mx=cMaxL(t,i,C);
+    if(why){if(t.l>0&&Math.random()<.03){t.l--;changed=1}return}
+    if(t.l>mx){if(Math.random()<.05){t.l--;changed=1}return}
+    if(t.l<mx&&Math.random()<(.08+.16*Math.max(0,dem[t.k]))*(1-Math.min(.6,C.cong*.5))){t.l++;changed=1}
+    if(t.k==='R'&&C.pol[i]>.6&&!C.cov.clinic[i]&&t.l>0&&Math.random()<.03){t.l--;changed=1}});
+  if(Math.random()<.04){const dev=g.map((t,i)=>[t,i]).filter(([t])=>t&&CTOOL[t.k].zone&&t.l>=2);if(dev.length){const[t,i]=pick(dev);
+    if(!C.cov.fire[i]){t.l=0;changed=1;toast(`🔥 ${CTOOL[t.k].n}で火事！建物が焼けてしまった（消防署の範囲外）`)}
+    else if(!C.cov.police[i]){happyAdj(-1);toast(`🚨 ${CTOOL[t.k].n}で事件が発生（警察署の範囲外）`)}}}
+  const w=WR();w.vault+=C.inc;const net=C.inc-C.up;if(C.up){if(w.vault>=C.up)w.vault-=C.up;else{w.vault=0;happyAdj(-.3);if(!c.broke){c.broke=1;toast('🏛 国庫が空で、公共サービスの維持費が払えない！')}}}if(w.vault>0)c.broke=0;
+  happyAdj((C.happy-50)/250);
+  const C2=changed?cityCalc():C;const m=CMILES.reduce((a,[p],k)=>C2.pop>=p?k:a,0);if(m>(c.mile||0)){c.mile=m;const reward=CMILES[m][0]*50;setTimeout(()=>{AU.big();FX.confetti(90);stamp(`${CMILES[m][1]}に昇格！`,{col:'#3dffa8',sub:`人口 ${fmt(C2.pop)}人　お祝い金 +${jpn(reward)} NOA${CTOOLS.filter(t=>t.need===CMILES[m][0]).map(t=>`　${t.e}${t.n}が建てられる`).join('')}`,size:1,shake:2});award(reward,null,{big:true});happyAdj(5)},1500);if(m>=5)achv('mega')}}
+const _recC=record;record=function(game,bet,ret){_recC(game,bet,ret);if(bet<=0||!WR().on)return;cityTick();save()};
+function cityMile(){const p=(CC||cityCalc()).pop;let r=CMILES[0];CMILES.forEach(m=>{if(p>=m[0])r=m});return{n:r[1],p}}
+
+/* ---------- drawing ---------- */
+function cHash(i,k){return ((i*73856093)^(k*19349663))>>>0}
+function cityMapSVG(){const c=CITY(),g=c.g,C=cityCalc(),ov=S.cityOv||'';const W=GW*CT,H=GH*CT;let s=`<svg id="cmap" viewBox="0 -24 ${W} ${H+24}" class="cmap">`;
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=cIdx(x,y),X=x*CT,Y=y*CT;
+    if(y>=LAND_H){s+=`<rect x="${X}" y="${Y}" width="${CT}" height="${CT}" fill="${(x+y)%2?'#06284a':'#072f55'}"/><path d="M${X+6} ${Y+20} q6 -4 12 0 t12 0" stroke="#2a6a9a" fill="none" stroke-width="1.5"/>`;continue}
+    s+=`<rect x="${X}" y="${Y}" width="${CT}" height="${CT}" fill="${(x+y)%2?'#0f1d33':'#11213a'}" stroke="rgba(41,243,255,.07)"/>`}
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=cIdx(x,y),X=x*CT,Y=y*CT,t=g[i];if(!t)continue;const T=CTOOL[t.k];
+    if(t.k==='road'){s+=`<rect x="${X}" y="${Y}" width="${CT}" height="${CT}" fill="#2b3352"/><rect x="${X+5}" y="${Y+5}" width="${CT-10}" height="${CT-10}" fill="#343d60" rx="2"/>`;const cx=X+CT/2,cy=Y+CT/2;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const n=g[cIdx(x+dx,y+dy)];if(x+dx>=0&&x+dx<GW&&y+dy>=0&&y+dy<GH&&n&&(n.k==='road'||n.k==='station'))s+=`<line x1="${cx}" y1="${cy}" x2="${cx+dx*CT/2}" y2="${cy+dy*CT/2}" stroke="#ffd36b" stroke-width="2" stroke-dasharray="5 4" opacity=".9"/>`});continue}
+    if(T.zone&&!t.l){s+=`<rect x="${X+4}" y="${Y+4}" width="${CT-8}" height="${CT-8}" fill="${T.col}" opacity=".12" stroke="${T.col}" stroke-dasharray="3 3" rx="3"/>`;continue}
+    if(T.zone){const h=t.k==='R'?6+t.l*(t.l>=3?10:6):t.k==='C'?8+t.l*8:8+t.l*5;const bw=t.k==='I'?34:t.l>=3?24:30,bx=X+(CT-bw)/2-2,by=Y+CT-6-h;const base={R:['#1f6a4e','#2c8a66','#15503a'],C:['#1b4f7a','#2a6c9e','#123a5a'],I:['#6a5418','#8a6e22','#4a3a10']}[t.k];
+      s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${h}" fill="${base[0]}"/><path d="M${bx} ${by} l5 -4 h${bw} l-5 4z" fill="${base[1]}"/><path d="M${bx+bw} ${by} l5 -4 v${h} l-5 4z" fill="${base[2]}"/>`;
+      for(let wy=by+4;wy<by+h-3;wy+=6)for(let wx=bx+3;wx<bx+bw-3;wx+=6)if(cHash(i,wx*7+wy)%5<2)s+=`<rect x="${wx}" y="${wy}" width="2.5" height="3" fill="${t.k==='I'?'#ffb35a':'#ffe9a8'}" opacity=".9"/>`;
+      if(t.k==='I')s+=`<rect x="${bx+bw-8}" y="${by-10}" width="4" height="10" fill="#4a3a10"/><circle cx="${bx+bw-6}" cy="${by-14}" r="3" fill="#888" opacity=".5"/>`;
+      if(t.k==='C'&&t.l>=2)s+=`<rect x="${bx+2}" y="${by+h-9}" width="${bw-4}" height="3" fill="#ff2bd6" opacity=".8"/>`;
+      const why=cWhy(t,i,C);if(why)s+=`<text x="${X+CT-9}" y="${Y+12}" font-size="11" text-anchor="middle">${!C.road[i]?'🚧':!C.pwOK?'⚡':'💧'}</text>`;continue}
+    s+=`<rect x="${X+3}" y="${Y+3}" width="${CT-6}" height="${CT-6}" rx="8" fill="rgba(0,0,0,.45)" stroke="${t.k==='power'?'#ffd36b':t.k==='water'?'#29f3ff':t.k==='park'?'#3dffa8':'#e9f4ff'}" stroke-opacity=".6"/>${t.k==='park'?`<circle cx="${X+14}" cy="${Y+28}" r="7" fill="#1f8a4e"/><circle cx="${X+30}" cy="${Y+30}" r="6" fill="#26a85e"/>`:''}<text x="${X+CT/2}" y="${Y+CT/2+1}" font-size="${T.uniq?24:20}" text-anchor="middle" dominant-baseline="central">${T.e}</text>`}
+  if(ov){for(let i=0;i<GW*GH;i++){const[x,y]=cXY(i);if(y>=LAND_H)continue;let v=0,col='#3dffa8';if(ov==='lv'){v=C.lv[i]/1.2;col='#3dffa8'}if(ov==='pol'){v=Math.min(1,C.pol[i]);col='#ff7a2e'}if(ov==='safe'){v=(C.cov.police[i]+C.cov.fire[i])/2;col='#29f3ff'}if(ov==='svc'){v=(C.cov.clinic[i]+C.cov.school[i])/2;col='#ff2bd6'}
+    s+=`<rect x="${x*CT}" y="${y*CT}" width="${CT}" height="${CT}" fill="${col}" opacity="${(.08+v*.5).toFixed(2)}" pointer-events="none"/>`}}
+  Object.entries(DISTS).forEach(([k,d])=>{if(c.dist.includes(k))return;const X=d.x0*CT,Y=d.y0*CT,w=(d.x1-d.x0+1)*CT,h=(d.y1-d.y0+1)*CT;s+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="rgba(2,3,10,.72)"/><rect x="${X+2}" y="${Y+2}" width="${w-4}" height="${h-4}" fill="none" stroke="#ffd36b" stroke-dasharray="6 4" opacity=".5"/><text x="${X+w/2}" y="${Y+h/2-8}" fill="#ffd36b" font-size="13" font-weight="900" text-anchor="middle">🔒 ${d.n}</text><text x="${X+w/2}" y="${Y+h/2+10}" fill="#e9f4ff" font-size="10" text-anchor="middle" opacity=".8">人口${fmt(d.pop)}人・${jpn(d.cost)} NOA</text>`});
+  return s+'</svg>'}
+function cityTabHTML(){const C=cityCalc(),m=cityMile(),nx=CMILES.find(([p])=>p>C.pop),tool=S.cityTool||'road';const bar=(v,col)=>`<span class="rci-b"><i style="height:${Math.abs(v)*50}%;${v>=0?'bottom:50%':'top:50%'};background:${v>=0?col:'#ff3d6e'}"></i></span>`;
+  return `<div class="ct-top"><div><b class="ct-rank">${m.n}</b><small>人口 <b>${fmt(C.pop)}</b>人　雇用 ${fmt(C.jobs)}${nx?`　→「${nx[1]}」まで あと${fmt(nx[0]-C.pop)}人`:''}</small></div>
+   <div class="rci">${bar(C.dR,'#3dffa8')}${bar(C.dC,'#29f3ff')}${bar(C.dI,'#ffd36b')}<span class="rci-l"><b style="color:#3dffa8">住</b><b style="color:#29f3ff">商</b><b style="color:#ffd36b">工</b></span></div></div>
+   <div class="ct-stats"><span class="${C.pwOK?'':'bad'}">⚡ ${C.used}/${C.pw}</span><span class="${C.wtOK?'':'bad'}">💧 ${C.used}/${C.wt}</span><span class="${C.cong>.3?'bad':''}">🚗 ${C.cong>.3?'渋滞':C.cong>0?'混雑':'快適'}</span><span class="${C.unemp>.15?'bad':''}">👷 失業 ${Math.round(C.unemp*100)}%</span><span>😊 市民 ${C.happy}</span></div>
+   <div class="ct-bud">💴 市の税収 <b class="neon-g">+${fmt(C.inc)}</b>　維持費 <b style="color:#ff7a2e">−${fmt(C.up)}</b>　／ゲーム</div>
+   <div class="ct-ov">${[['','通常'],['lv','地価'],['pol','汚染'],['safe','治安・防災'],['svc','医療・教育']].map(([k,n])=>`<button class="ct-o ${(S.cityOv||'')===k?'on':''}" data-o="${k}">${n}</button>`).join('')}</div>
+   <div class="ct-tools">${CTOOLS.map(t=>{const lock=t.need&&C.pop<t.need&&!(CITY().g.some(x=>x&&x.k===t.k));return `<button class="ct-t ${tool===t.k?'on':''} ${lock?'lock':''}" data-k="${t.k}" ${lock?'disabled':''}><span>${lock?'🔒':t.e}</span><b>${t.n}</b><small>${lock?`人口${fmt(t.need)}`:t.cost?jpn(t.cost):''}</small></button>`}).join('')}</div>
+   <div class="ct-hint">${CTOOL[tool].d||{road:'道路を引こう。建物は道路に面していないと育たない',R:'住宅地を指定。道路・電気・水があれば家が建ち、人が住む',C:'商業地を指定。住民が増えると店が育ち、雇用が生まれる',I:'工業地を指定。雇用が多いが、まわりを汚す',bull:'タップしたマスの建物を取り壊す',info:'タップしたマスの状態を調べる'}[tool]}</div>
+   <div class="cmap-wrap">${cityMapSVG()}</div>`}
+function bindCity(v,re){const C=CITY();
+  $$('.ct-o',v).forEach(b=>b.onclick=()=>{S.cityOv=b.dataset.o;re()});$$('.ct-t',v).forEach(b=>b.onclick=()=>{S.cityTool=b.dataset.k;AU.chip();re()});
+  const svg=$('#cmap',v);if(!svg)return;const keep=()=>{const w=$('.cmap-wrap',v);return w?w.scrollTop:0};
+  svg.onclick=async e=>{const r=svg.getBoundingClientRect(),sc=r.width/(GW*CT);const x=Math.floor((e.clientX-r.left)/sc/CT),y=Math.floor(((e.clientY-r.top)/sc-24)/CT);if(x<0||y<0||x>=GW||y>=GH)return;const i=cIdx(x,y),t=C.g[i],tool=S.cityTool||'road';
+    if(y>=LAND_H){toast('🌊 海には建てられない');return}
+    if(!cOpen(x,y)){const k=cDist(x,y),d=DISTS[k],p=(CC||cityCalc()).pop;if(!await confirmBox(`${d.n}を開発する`,`新しい土地（${(d.x1-d.x0+1)*(d.y1-d.y0+1)}マス）を買い取って、開発できるようにします。<br>条件：人口 ${fmt(d.pop)}人（いま ${fmt(p)}人）<br>費用：<b>${fmt(d.cost)} NOA</b>`,'買い取る','btn gold'))return;if(p<d.pop){toast(`人口が${fmt(d.pop)}人に届いていません`);return}if(!spend(d.cost))return;C.dist.push(k);save();AU.big();stamp(`${d.n} 開発開始`,{col:'#ffd36b',sub:'新しい土地を手に入れた',size:.9,shake:1.5});re();return}
+    if(tool==='info'){const CL=cityCalc();if(!t){toast(`空き地　地価 ${Math.round(CL.lv[i]*100)}　汚染 ${Math.round(CL.pol[i]*100)}`);return}const T=CTOOL[t.k];
+      showModal(`<h2>${T.e} ${T.n}${T.zone?` Lv${t.l}`:''}</h2><div class="kv" style="grid-template-columns:1fr 1fr;margin:8px 0"><div><small>地価</small><b>${Math.round(CL.lv[i]*100)}</b></div><div><small>汚染</small><b>${Math.round(CL.pol[i]*100)}</b></div></div>
+       <p style="font-size:12.5px;line-height:1.8">${T.zone?`${cWhy(t,i,CL)?`<b style="color:#ff3d6e">育たない理由：${cWhy(t,i,CL)}</b>`:`この土地で育つ上限：<b>Lv${cMaxL(t,i,CL)}</b>`}<br>`:''}警察 ${CL.cov.police[i]?'✅':'❌'}　消防 ${CL.cov.fire[i]?'✅':'❌'}　医療 ${CL.cov.clinic[i]?'✅':'❌'}　教育 ${CL.cov.school[i]?'✅':'❌'}　駅 ${CL.cov.station[i]?'✅':'❌'}</p>
+       <p class="dim" style="font-size:11px">${T.zone?'地価が上がる（公園・サービス・スタジアムなど）、学校や駅の範囲に入ると、より高い建物に育つ。':T.d||''}</p><button class="btn gold" style="width:100%" onclick="closeModal()">閉じる</button>`);return}
+    if(tool==='bull'){if(!t)return;C.g[i]=null;save();AU.boom();re();return}
+    if(t){toast('すでに建物がある（撤去してから）');return}
+    const T=CTOOL[tool];if(T.need&&(CC||cityCalc()).pop<T.need){toast(`${T.n}は人口${fmt(T.need)}人から建てられる`);return}if(T.uniq&&C.g.some(x=>x&&x.k===tool)){toast(`${T.n}はひとつしか建てられない`);return}if(!spend(T.cost))return;C.g[i]={k:tool,l:0};save();T.zone||tool==='road'?AU.chip():AU.win();
+    if(!S.cityHelp&&T.zone){S.cityHelp=1;setTimeout(()=>toast('💡 カジノで1ゲーム遊ぶたびに、街が1日すすむ'),400)}re()}}
+ACH.push({id:'city1k',name:'にぎやかな町',desc:'人口1,000人',rw:{t:3}});
+{const _ct=cityTick;cityTick=function(){_ct();if((CC||{}).pop>=1000)achv('city1k')}}
 /* ================= v19: DEALER STAGE — illustrated dealers take the table ================= */
 const DS_FOCUS={luna:'55% 14%',ocho:'58% 18%',pixel:'58% 30%',honglong:'50% 16%',zero:'50% 16%',aria:'50% 16%'};
 function dealerArt(id){for(let l=bondLv(id);l>=1;l--){const k=`${id}_${l}`;if(IMGS[k])return{src:IMGS[k],lv:l}}return null}
