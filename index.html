@@ -3434,7 +3434,7 @@ const _thD=thHud;thHud=function(){_thD();const el=$('#thx');if(el&&DK())el.inner
 for(const k in EVENTS){const o=EVENTS[k].ok;EVENTS[k].ok=()=>!DK()&&o()}
 ACH.push({id:'raid',name:'逃げ足だけは一流',desc:'ガサ入れから逃げ切る',rw:{t:3}},{id:'poison',name:'毒を喰らわば',desc:'毒杯を5杯すべて飲み干す',rw:{t:10}},{id:'gou',name:'用心棒を黙らせた',desc:'用心棒ゴウに腕相撲で勝つ',rw:{t:3}});
 const dkBusy=()=>$('#modal').classList.contains('on')||$('#banner').classList.contains('on')||document.querySelector('#stampLayer .stamp')||$('.dubtn')||scenePlaying||jpPending||bankruptOpen||lcOpen;
-function dkCollect(){const d=S.dkDebt;if(!d||d.n>0)return;if(dkBusy()){setTimeout(dkCollect,2500);return}S.dkDebt=null;const n=evLose(d.amt);AU.slam(.8);vignette('rgba(255,30,80,.9)');shakeApp(2);
+function dkCollect(){const d=S.dkDebt;if(!d||d.n>0)return;if(dkBusy()){setTimeout(dkCollect,2500);return}S.dkDebt=null;const n=evLose(d.amt);if(n>=d.amt)S.toichiPaid=1;AU.slam(.8);vignette('rgba(255,30,80,.9)');shakeApp(2);
   evModal(`${evAv('toichi','#ff5a4d')}<div class="ev-t" style="color:#ff5a4d">取り立てだ</div><p>「約束の日だ。耳を揃えて返してもらおうか」<br>闇金のトイチが、いつの間にか背後に立っていた。</p><div class="ev-n" style="color:#ff3d6e">−${fmt(n)} NOA</div>${n<d.amt?'<p class="dim" style="font-size:12px">「足りねぇ分は…まあいい、身ぐるみで勘弁してやる」</p>':''}<button class="btn ghost" id="evOk" style="width:100%">…払う</button>`);$('#evOk').onclick=()=>evClose()}
 const _recD=record;record=function(game,bet,ret){_recD(game,bet,ret);const d=S.dkDebt;if(d&&bet>0&&d.n>0){d.n--;if(d.n===3)toast('💀 闇金の返済まで あと3ゲーム');if(d.n<=0)setTimeout(dkCollect,4500)}};
 Object.assign(EVENTS,{
@@ -3450,7 +3450,7 @@ Object.assign(EVENTS,{
       if(Math.random()<.75){S.luck={x:5,n:5};save();luckHud();stamp('仕込み完了',{col:'#3dffa8',sub:'これから5ゲーム、勝ち分が5倍！',size:1,shake:2})}else{const n=evLose(S.cr*.3);vignette('rgba(255,30,80,.9)');stamp('バレた！',{col:'#ff3d6e',sub:`用心棒に締め上げられた −${fmt(n)} NOA`,size:.95,shake:2.5,ring:false})}}}},
   toichi:{w:16,ok:()=>DK()&&!S.dkDebt&&S.cr>=DARK_MIN,run(){const amt=S.cr,back=Math.floor(amt*1.5);
     evModal(`${evAv('toichi','#ff5a4d')}<div class="ev-t" style="color:#ff5a4d">闇金のトイチ</div><p>「いい張りっぷりだ。だが、タネ銭が足りねぇだろ？<br>今の所持金と同じだけ、貸してやるよ」</p><div class="kv" style="margin:8px 0"><div><small>いま借りる</small><b>+${fmt(amt)}</b></div><div><small>10ゲーム後に返す</small><b style="color:#ff5a4d">−${fmt(back)}</b></div></div><p class="dim" style="font-size:12px">返済は自動。足りなければ、あるだけ全部持っていかれる。</p><div class="actions"><button class="btn ghost" id="evNo">借りない</button><button class="btn red" id="evYes" style="flex:2">借りる</button></div>`);
-    $('#evNo').onclick=()=>{evClose();toast('「気が変わったら、いつでも言いな」')};$('#evYes').onclick=()=>{S.dkDebt={amt:back,n:10};evClose();award(amt,null,{big:true});stamp('借りた',{col:'#ff5a4d',sub:`+${fmt(amt)} NOA　10ゲームで増やせ`,size:.9,shake:1.5})}}},
+    $('#evNo').onclick=()=>{evClose();toast('「気が変わったら、いつでも言いな」')};$('#evYes').onclick=()=>{S.dkDebt={amt:back,n:10};S.toichiLoan=1;evClose();award(amt,null,{big:true});stamp('借りた',{col:'#ff5a4d',sub:`+${fmt(amt)} NOA　10ゲームで増やせ`,size:.9,shake:1.5})}}},
   poison:{w:16,ok:()=>DK()&&S.cr>=DARK_MIN,run(){const stake=Math.floor(S.cr*.2);const X=[1.3,1.8,2.6,4,8];let k=0,dead=ri(0,5),done=false;
     evModal(`${evAv('noir','#b48cff')}<div class="ev-t" style="color:#b48cff">支配人ノワールの毒杯</div><p>「余興をひとつ。6つの杯のうち、ひとつだけ毒入りです。<br>無事な杯を飲むたび、賭け金が増えていく。いつ降りても結構」</p><div class="kv" style="margin:8px 0"><div><small>賭け金（所持金の2割）</small><b>${fmt(stake)}</b></div><div><small>いまの受け取り額</small><b id="psNow" style="color:var(--gold)">-</b></div></div><div class="ps-cups">${[0,1,2,3,4,5].map(i=>`<button class="ps-c" data-i="${i}">🍷</button>`).join('')}</div><div class="dim" style="font-size:11px;margin:6px 0">1杯 ×1.3 → 2杯 ×1.8 → 3杯 ×2.6 → 4杯 ×4 → 5杯 ×8</div><button class="btn ghost" id="evNo" style="width:100%">参加しない</button>`);
     const fin=()=>{done=true;$$('.ps-c').forEach(c=>c.disabled=true)};
@@ -3475,13 +3475,19 @@ Object.assign(EVENTS,{
 /* ---------- v18: Noir illustrations ---------- */
 Object.assign(IMGS,{noir_1:'img/noir_1.webp',noir_2:'img/noir_2.webp',noir_3:'img/noir_3.webp',noir_4:'img/noir_4.webp'});
 Object.assign(IMG_THUMB,{noir_1:'img/noir_1_s.webp',noir_2:'img/noir_2_s.webp',noir_3:'img/noir_3_s.webp',noir_4:'img/noir_4_s.webp'});
-const AV_IMG={noir:'img/noir_av.webp'};
+const AV_IMG={noir:'img/noir_av.webp',toichi:'img/toichi_av.webp'};
 const _avD=avatarSVG;avatarSVG=function(seed,col,kind){return AV_IMG[seed]?`<img src="${AV_IMG[seed]}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%">`:_avD(seed,col,kind)};
 {const has=id=>!!(S.ach||{})[id];ALBUM.push({sec:'ノワール（闇カジノ）',dealer:'noir',items:[
   {id:'noir_1',name:'ノワール「ようこそ、奈落へ」',open:()=>!!S.darkMem,cond:()=>'闇カジノに入会する'},
   {id:'noir_2',name:'ノワール「面白い張り方だ」',open:()=>has('dark50'),cond:()=>'闇倍率×50以上で勝つ'},
   {id:'noir_3',name:'ノワール「毒杯の余興」',open:()=>has('poison'),cond:()=>'毒杯を5杯すべて飲み干す'},
   {id:'noir_4',name:'ノワール「玉座の夜」',open:()=>has('dark1b'),cond:()=>'所持金10億NOAに到達'}]})}
+
+Object.assign(IMGS,{toichi_1:'img/toichi_1.webp',toichi_2:'img/toichi_2.webp'});
+Object.assign(IMG_THUMB,{toichi_1:'img/toichi_1_s.webp',toichi_2:'img/toichi_2_s.webp'});
+ALBUM.push({sec:'闇カジノの面々',dealer:'darkfolk',items:[
+  {id:'toichi_1',name:'闇金のトイチ「タネ銭、貸してやるよ」',open:()=>!!S.toichiLoan,cond:()=>'闇金のトイチから金を借りる'},
+  {id:'toichi_2',name:'闇金のトイチ「耳を揃えて、確かに」',open:()=>!!S.toichiPaid,cond:()=>'トイチの取り立てを全額払いきる'}]});
 /* ================= v17: NATIONS AT WAR — army, walls, bonds, civil war ================= */
 const NATIONS=[
   {id:'tide',n:'海賊連合ブラックタイド',e:'☠️',col:'#9aa6c8',p:3e4,d:'海を荒らす無法者の寄せ集め。まずはここから。'},
