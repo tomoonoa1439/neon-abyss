@@ -861,6 +861,13 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 .lt-tbl{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px}.lt-tbl span{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.06)}
 .lt-mine{display:flex;flex-wrap:wrap;gap:4px}.lt-mine span{font-family:var(--font-d);font-size:11px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07)}.lt-mine .k1{background:rgba(41,243,255,.25)}.lt-mine .k2{background:rgba(61,255,168,.3)}.lt-mine .k3{background:rgba(255,211,107,.45);color:#000}.lt-mine .k4{background:#ffd36b;color:#000;box-shadow:0 0 10px #ffd36b}
 .lt-reel{display:flex;justify-content:center;gap:8px;margin:14px 0}.lt-reel span{width:52px;height:68px;border-radius:12px;background:#06071a;border:2px solid rgba(255,211,107,.4);font-family:var(--font-d);font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center;color:#e9f4ff}.lt-reel span.on{border-color:#ffd36b;color:#ffd36b;box-shadow:0 0 16px rgba(255,211,107,.6)}
+
+/* v27 world */
+.wd-card{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;margin-bottom:8px;border-radius:12px;border:1px solid rgba(255,211,107,.5);background:linear-gradient(135deg,#2a2000,#0a0d1f);color:#e9f4ff;font:inherit;font-size:15px;cursor:pointer}.wd-card span{flex:1;text-align:right;font-size:12px}.wd-card span.dk-go{flex:0}
+.wd-list{display:grid;gap:4px;max-height:46vh;overflow:auto}.wd-i{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:rgba(0,0,0,.3);font-size:12px}
+.wd-i.me{border-color:#29f3ff;background:rgba(41,243,255,.12);box-shadow:0 0 10px rgba(41,243,255,.3)}.wd-n{font-family:var(--font-d);font-size:16px;width:20px;text-align:center;color:#ffd36b}.wd-e{font-size:20px;width:30px;text-align:center}.wd-e .nflag{width:30px;height:auto}
+.wd-i b{display:block;font-size:12.5px}.wd-i small{display:block;font-size:10px;color:var(--dim)}
+.wd-news{font-size:11.5px;line-height:1.7;max-height:20vh;overflow:auto;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -3055,12 +3062,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=23;
+const NEWS_VER=24;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">🔊 音を作り直し ＆ 🏆 世界が動き出した</b><p>効果音とBGMを本物の音源に差し替えた。さらに、ほかの国も毎ゲーム成長し、国同士で戦争・併合するように。外交タブの世界ランキングで国力を競おう。</p></div>
      <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">📈 株式市場・🎫 国営宝くじ・🕵 諜報・🎰 カジノ税</b><p>8社の株を売買（戦争やニュースで株価が動く）。国営宝くじの胴元になって国民に売る（1等が出たら国が払う）。外交画面から他国に破壊工作・技術窃取・世論工作。財政にカジノ税が加わった。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">💴 財政</b><p>国家に「財政」タブ。住民税・法人税・消費税・関税の税率と、防衛・福祉・教育・治安・インフラ・外交の予算を決めて、国の収支を回そう。経済規模（GDP）が育ち、30ゲームごとに年度決算。赤字が続くと国債が増え、格付けが下がる。</p></div>
      <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">🏙 国家が「国を築くゲーム」に</b><p>国家画面が5つのタブに。都市（7種の建物で街を育てる）、軍事、外交（贈り物・条約・貿易・同盟・降伏勧告）、統治（征服した国の忠誠度とライバル総督）、内政。国名と国旗も決められ、豊作・疫病・地震・選挙などの世界の出来事も起きる。</p></div>
@@ -3667,7 +3675,7 @@ async function warAttack(id){const w=WR(),N=NAT(id);if(w.army<=0){toast('兵が�
 /* ---------- scheduled crises (invasion / civil war) ---------- */
 const warBusy=()=>$('#modal').classList.contains('on')||$('#banner').classList.contains('on')||document.querySelector('#stampLayer .stamp')||$('.dubtn')||scenePlaying||jpPending||bankruptOpen||lcOpen||['duel','dive','cup'].includes(CUR)||(CUR==='poker'&&(PK.active||PK.inHand));
 function warQueue(fn){if(window.__noJP)return;const t=()=>{if(warBusy()){setTimeout(t,2500);return}fn()};setTimeout(t,3500)}
-function pickInvader(){const w=WR();const free=NATIONS.filter(n=>!w.conq.includes(n.id)&&!dipPact(n.id));if(free.length){const n=free[0];return{id:n.id,p:Math.round(n.p*rnd(.4,.8)),rebel:0}}if(!w.conq.length)return null;const n=NAT(pick(w.conq));return{id:n.id,p:Math.round(n.p*rnd(.3,.5)),rebel:1}}
+function pickInvader(){const w=WR();const free=NATIONS.filter(n=>!w.conq.includes(n.id)&&!dipPact(n.id)&&!aiOwner(n.id));if(free.length){const n=free[0];return{id:n.id,p:Math.round(aiPow(n.id)*rnd(.4,.8)),rebel:0}}if(!w.conq.length)return null;const n=NAT(pick(w.conq));return{id:n.id,p:Math.round(n.p*rnd(.3,.5)),rebel:1}}
 async function runInvasion(){const w=WR();if(!w.invId){const v=pickInvader();if(!v){w.next=ri(35,50);w.warned=0;save();return}w.invId=v.id;w.invP=v.p;w.invRebel=v.rebel}const N=NAT(w.invId),P=w.invP,tribute=Math.floor(P*.5);
   const done=()=>{if(!w.invRebel)dipHit(w.invId,-25);w.invId=null;w.next=ri(35,50);w.warned=0;w.inv++;save();if(CUR==='war')VIEWS.war($('#view'))};
   AU.slam(1.2);vignette('rgba(255,60,40,.9)');shakeApp(2);$('#modal').dataset.lock='1';
@@ -3919,7 +3927,7 @@ async function dipBreakCheck(id){const x=dip(id);if(!x.pact&&!x.ally)return true
   if(!await confirmBox('条約違反',`${NAT(id).n}とは${x.ally?'同盟':'不可侵条約'}を結んでいます。<br>攻め込むと条約を破ることになり、<b>すべての国との関係が悪化</b>し、民の満足度も下がります。`,'それでも攻める','btn red'))return false;
   x.pact=0;x.ally=0;x.trade=0;x.rel=-80;NATIONS.forEach(N=>{if(N.id!==id)dipHit(N.id,-20)});happyAdj(-10);save();return true}
 function dipModal(id,re){const N=NAT(id),x=dip(id),p=PERS[NAT_PERS[id]],emb=bLv('embassy')*.06;
-  const giftC=Math.round(N.p*.05/1000)*1000,ratio=WR().army/N.p,yieldP=clamp(.15+(ratio-2)*.15+x.rel/250+emb+p.yield,.03,.9);
+  const giftC=Math.round(N.p*.05/1000)*1000,ratio=WR().army/natPow(id),yieldP=clamp(.15+(ratio-2)*.15+x.rel/250+emb+p.yield,.03,.9);
   const chance=need=>clamp(.45+(x.rel-need)/100+emb,.1,.95);
   showModal(`<div class="center"><div style="font-size:44px">${N.e}</div><h2 style="color:${N.col};margin:4px 0">${N.n}</h2><div class="dim" style="font-size:12px">${p.n}：${p.d}</div></div>
    <div class="dp-rel"><span>関係</span><div class="dp-bar"><i style="left:${(x.rel+100)/2}%"></i></div><b style="color:${x.rel>=50?'#3dffa8':x.rel>=0?'#ffd36b':'#ff3d6e'}">${x.rel>0?'+':''}${Math.round(x.rel)}</b></div>
@@ -3929,7 +3937,7 @@ function dipModal(id,re){const N=NAT(id),x=dip(id),p=PERS[NAT_PERS[id]],emb=bLv(
     <button class="dp-a" id="dpPact" ${x.pact||x.rel<30?'disabled':''}><b>📜 不可侵条約</b><small>${x.pact?'締結済み：この国は攻めてこない':x.rel<30?'関係+30から':`成功率 ${pct(chance(30))}　結ぶとこの国は攻めてこない`}</small></button>
     <button class="dp-a" id="dpTrade" ${x.trade||x.rel<50||!bLv('port')?'disabled':''}><b>🚢 貿易協定</b><small>${x.trade?`締結済み：毎ゲーム 国庫に +${jpn(N.p*.0004*(1+bLv('port')*.15))}`:!bLv('port')?'港（Lv1以上）が必要':x.rel<50?'関係+50から':`成功率 ${pct(chance(50))}　毎ゲーム 国庫に +${jpn(N.p*.0004*(1+bLv('port')*.15))}`}</small></button>
     <button class="dp-a" id="dpAlly" ${x.ally||x.rel<80?'disabled':''}><b>🤝 同盟</b><small>${x.ally?'締結済み':x.rel<80?'関係+80から':`成功率 ${pct(chance(80))}`}　守り +${jpn(N.p*.3)}／侵攻に同行 +${jpn(N.p*.2)}</small></button>
-    <button class="dp-a red" id="dpYield" ${ratio<2?'disabled':''}><b>🏳 降伏勧告（無血開城）</b><small>${ratio<2?`兵力が相手の2倍（${jpn(N.p*2)}）以上で使える`:`成功率 ${pct(yieldP)}　成功すれば戦わずに支配。失敗すると関係 −40`}</small></button>
+    <button class="dp-a red" id="dpYield" ${ratio<2?'disabled':''}><b>🏳 降伏勧告（無血開城）</b><small>${ratio<2?`兵力が相手の2倍（${jpn(natPow(id)*2)}）以上で使える`:`成功率 ${pct(yieldP)}　成功すれば戦わずに支配。失敗すると関係 −40`}</small></button>
    </div>${spyHTML(id)}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeModal()">閉じる</button>`);
   const act=async(ok,good,bad)=>{closeModal();for(let i=0;i<3;i++){AU.heart();await sleep(260)}if(Math.random()<ok){good();AU.win()}else{bad();AU.lose()}save();re()};
   $('#dpGift').onclick=()=>{if(!spend(giftC))return;dipHit(id,15*p.gift);closeModal();AU.coin();toast(`🎁 ${N.n}は贈り物を受け取った（関係 +${Math.round(15*p.gift)}）`);re()};
@@ -4018,9 +4026,9 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
     <div class="wr-sec">⚔ 兵を雇う <small>（1 NOA ＝ 兵力1）</small></div><div class="wr-btns">${[1e4,1e5,1e6,1e7,1e8,1e9].map(n=>`<button class="btn ghost sm wrA" data-n="${n}" ${S.cr<n?'disabled':''}>+${jpn(n)}</button>`).join('')}</div>
     <div class="wr-sec">🧱 城壁を強化</div>${w.wall<WALL_MAX?`<button class="btn wr-wall" id="wrWall" ${S.cr<nextW?'disabled':''}><span>Lv${w.wall+1}「${WALL_NAME[w.wall+1]}」　守り ${jpn(wallDef(w.wall+1))}</span><b>${jpn(nextW)} NOA</b></button>`:'<div class="wr-calm">城壁は最大強化済み</div>'}
     <div class="wr-sec">🗡 侵攻先 <small>（外交タブで条約を結んだり、降伏を勧めたりもできる）</small></div>
-    <div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)).map(N=>`<div class="wr-n can" style="--c:${N.col}"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>敵兵力 ${jpn(natPow(N.id))}${natPow(N.id)<N.p?'（工作中）':''}${dip(N.id).pact?'　📜条約あり':''}</small></div><button class="btn red sm wrGo" data-id="${N.id}">侵攻<br><small>勝率${pct(winChance(atkPower(),natPow(N.id)))}</small></button></div>`).join('')||'<div class="wr-calm">世界はすべてあなたのものだ</div>'}</div>`}
-  if(tab==='dip'){body=`<p class="dim" style="font-size:11.5px;margin:0 0 8px">贈り物で関係を深め、条約を結ぼう。関係が+30で不可侵条約、+50で貿易協定、+80で同盟。兵力が相手の2倍あれば降伏勧告もできる。</p>
-    <div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)).map(N=>{const x=dip(N.id);return `<button class="wr-n can dpOpen" data-id="${N.id}" style="--c:${N.col};width:100%;font:inherit;color:inherit;text-align:left"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>${PERS[NAT_PERS[N.id]].n}　関係 <span style="color:${x.rel>=50?'#3dffa8':x.rel>=0?'#ffd36b':'#ff3d6e'}">${x.rel>0?'+':''}${Math.round(x.rel)}</span>　${x.ally?'🤝':''}${x.trade?'🚢':''}${x.pact?'📜':''}</small><span class="dp-mini"><i style="left:${(x.rel+100)/2}%"></i></span></div><span class="dk-go">▶</span></button>`}).join('')||'<div class="wr-calm">外交する相手が残っていない</div>'}</div>`}
+    <div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)&&!aiOwner(N.id)).map(N=>`<div class="wr-n can" style="--c:${N.col}"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>敵兵力 ${jpn(natPow(N.id))}${natPow(N.id)<N.p?'（工作中）':''}${dip(N.id).pact?'　📜条約あり':''}</small></div><button class="btn red sm wrGo" data-id="${N.id}">侵攻<br><small>勝率${pct(winChance(atkPower(),natPow(N.id)))}</small></button></div>`).join('')||'<div class="wr-calm">世界はすべてあなたのものだ</div>'}</div>`}
+  if(tab==='dip'){body=`<button class="wd-card" id="wdOpen">🏆 <b>世界ランキング</b><span>あなたは <b>${myRank()}位</b>／${worldScores().length}か国</span><span class="dk-go">▶</span></button><p class="dim" style="font-size:11.5px;margin:0 0 8px">贈り物で関係を深め、条約を結ぼう。関係が+30で不可侵条約、+50で貿易協定、+80で同盟。兵力が相手の2倍あれば降伏勧告もできる。</p>
+    ${annexedHTML()}<div class="wr-map">${NATIONS.filter(N=>!w.conq.includes(N.id)&&!aiOwner(N.id)).map(N=>{const x=dip(N.id);return `<button class="wr-n can dpOpen" data-id="${N.id}" style="--c:${N.col};width:100%;font:inherit;color:inherit;text-align:left"><div class="wr-ne">${N.e}</div><div style="flex:1;min-width:0"><b>${N.n}</b><small>${PERS[NAT_PERS[N.id]].n}　関係 <span style="color:${x.rel>=50?'#3dffa8':x.rel>=0?'#ffd36b':'#ff3d6e'}">${x.rel>0?'+':''}${Math.round(x.rel)}</span>　${x.ally?'🤝':''}${x.trade?'🚢':''}${x.pact?'📜':''}</small><span class="dp-mini"><i style="left:${(x.rel+100)/2}%"></i></span></div><span class="dk-go">▶</span></button>`}).join('')||'<div class="wr-calm">外交する相手が残っていない</div>'}</div>`}
   if(tab==='prov'){body=w.conq.length?`<p class="dim" style="font-size:11.5px;margin:0 0 8px">征服した国は、放っておくと忠誠度が下がっていく。20を切ると独立反乱の危険。ライバルを総督に任命しよう。</p>
     <div class="wr-map">${w.conq.map(id=>{const N=NAT(id),p=prov(id),g=p.gov?CPU[p.gov]:null,sup=Math.round(N.p*.02/1000)*1000;return `<div class="pv-i" style="--c:${N.col}"><div class="pv-h"><span class="wr-ne">${N.e}</span><span style="flex:1;min-width:0"><b>${N.n}</b><small>貢ぎ物 ${jpn(N.p*.001*provMult(id)*happyMult()*tribMult())}／ゲーム${p.loy<30?'（忠誠低下で半減）':''}</small></span></div>
       <div class="pv-loy"><span>忠誠度</span><div class="wr-hp" style="flex:1;margin:0"><i style="width:${p.loy}%;background:${p.loy>=50?'#3dffa8':p.loy>=20?'#ffd36b':'#ff3d6e'}"></i></div><b>${Math.round(p.loy)}</b></div>
@@ -4031,7 +4039,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
 
     ${bankInsHTML()}`}
   v.innerHTML=`<div class="wrap"><div class="gtop" style="padding:0 0 8px">${backBtn()}<div><div class="title neon-c">NATION</div><div class="sub">国を築き、世界を動かせ</div></div><button class="btn ghost sm" id="wrHelp" style="margin-left:auto">？遊び方</button></div>
-   <button class="nt-head" id="ntEdit"><span class="nt-flag">${natFlag(58)}</span><span style="flex:1;min-width:0;text-align:left"><b>${natName()} <small class="dim">✏</small></b><small>${cityRank()}　｜　領土 ${1+w.conq.length}／${NATIONS.length+1}　｜　${f[0]} 満足度 ${Math.round(w.happy)}</small></span></button>
+   <button class="nt-head" id="ntEdit"><span class="nt-flag">${natFlag(58)}</span><span style="flex:1;min-width:0;text-align:left"><b>${natName()} <small class="dim">✏</small></b><small>世界${myRank()}位　｜　${cityRank()}　｜　領土 ${1+w.conq.length}／${NATIONS.length+1}　｜　${f[0]} 満足度 ${Math.round(w.happy)}</small></span></button>
    ${e?`<div class="wev-now">${e.e} <b>${e.n}</b>　あと ${w.wev.n} ゲーム<br><small>${e.d}</small></div>`:''}
    <div class="wr-vault"><div><small>国庫（財政収支・貢ぎ物・交易）　${income>=0?'+':'−'}${jpn(Math.abs(income))}／ゲーム</small><b>${fmt(Math.floor(w.vault))} NOA</b></div><button class="btn gold" id="wrCol" ${w.vault<1?'disabled':''}>回収</button></div>
    <div class="nt-tabs">${[['city','🏙','都市'],['fin','💴','財政'],['army','⚔','軍事'],['dip','🌐','外交'],['prov','👤','統治'],['gov','🏛','内政']].map(([k,i,n])=>`<button class="nt-t ${tab===k?'on':''}" data-t="${k}">${i}<small>${n}</small></button>`).join('')}</div>
@@ -4045,7 +4053,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
   $$('.wrA',v).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!spend(n))return;w.army+=n;save();AU.whoosh();toast(`⚔ 兵力 +${jpn(n)}`);re()});
   const wb=$('#wrWall');if(wb)wb.onclick=async()=>{const c=wallCost(w.wall+1);if(!spend(c))return;w.wall++;save();AU.big();if(w.wall>=WALL_MAX)achv('wallmax');await stamp(`城壁 Lv${w.wall}`,{col:'#29f3ff',sub:WALL_NAME[w.wall],size:.85,shake:1.5});re()};
   $$('.wrGo',v).forEach(b=>b.onclick=()=>warAttack(b.dataset.id));
-  $$('.dpOpen',v).forEach(b=>b.onclick=()=>dipModal(b.dataset.id,re));
+  $$('.dpOpen',v).forEach(b=>b.onclick=()=>dipModal(b.dataset.id,re));const wo=$('#wdOpen');if(wo)wo.onclick=worldModal;
   $$('.pvGov',v).forEach(b=>b.onclick=()=>govModal(b.dataset.id,re));
   $$('.pvAid',v).forEach(b=>b.onclick=()=>{const id=b.dataset.id,c=Math.round(NAT(id).p*.02/1000)*1000;if(!spend(c))return;const p=prov(id);p.loy=Math.min(100,p.loy+20);save();AU.coin();toast(`💝 ${NAT(id).n}の忠誠度 +20`);re()});
   const fe=$('#wrFest');if(fe)fe.onclick=()=>{const c=festCost();if(!spend(c))return;happyAdj(15);FX.confetti(70);AU.win();stamp('祭りだ！',{col:'#ffd36b',sub:'民の満足度 +15',size:.9,shake:1});setTimeout(re,600)};
@@ -4214,7 +4222,7 @@ VIEWS.lotto=function(v){const L=LT(),re=()=>VIEWS.lotto(v);let body='';
   const now=$('#ltNow');if(now)now.onclick=()=>{L.st='draw';save();lottoDraw()};const go2=$('#ltGo');if(go2)go2.onclick=()=>lottoDraw()};
 
 /* ---------- espionage ---------- */
-function natPow(id){const x=dip(id);if(x.sab&&x.sab.n>0)return Math.floor(NAT(id).p*(1-x.sab.v));return NAT(id).p}
+function natPow(id){const x=dip(id);if(x.sab&&x.sab.n>0)return Math.floor(aiPow(id)*(1-x.sab.v));return aiPow(id)}
 {const _t=finTick;finTick=function(){_t();NATIONS.forEach(N=>{const x=dip(N.id);if(x.sab&&x.sab.n>0){x.sab.n--;if(x.sab.n<=0)delete x.sab}})}}
 const SPY=[{k:'sab',n:'💣 破壊工作',c:.05,d:'30ゲームのあいだ、相手の兵力 −25%'},{k:'tech',n:'🧪 技術を盗む',c:.04,d:'自国のGDPが上がる'},{k:'pr',n:'🗞 世論工作',c:.03,d:'相手国との関係 +25'}];
 const spyChance=()=>clamp(.45+DL('spy')*.3+bLv('embassy')*.04,.1,.92);
@@ -4230,6 +4238,38 @@ ACH.push({id:'trader',name:'相場師',desc:'株の売買で合計100万NOAの�
 /* ---------- entry points ---------- */
 const _finH=finHTML;finHTML=function(){return `<div class="mk-entry"><button class="mk-b" onclick="go('stock')">📈<b>株式市場</b><small>評価額 ${jpn(pVal())}</small></button><button class="mk-b" onclick="go('lotto')">🎫<b>国営宝くじ</b><small>${LT().st==='sell'?`発売中 あと${LT().n}ゲーム`:'発行できる'}</small></button></div>`+_finH()};
 const _dlM=decorateLobby;decorateLobby=function(){_dlM();if($('#mkLobby'))return;const a=$('#wlCard');if(!a)return;a.insertAdjacentHTML('afterend',`<div class="mk-entry" id="mkLobby" style="margin-top:10px"><button class="mk-b" onclick="go('stock')">📈<b>株式市場</b><small>評価額 ${jpn(pVal())}</small></button><button class="mk-b" onclick="go('lotto')">🎫<b>国営宝くじ</b><small>${LT().st==='sell'?`発売中 あと${LT().n}ゲーム`:'胴元になって儲けよう'}</small></button></div>`)};
+/* ================= v27: A LIVING WORLD — rival nations grow, fight, swallow each other; world ranking ================= */
+const AI_GROW={war:.003,cold:.0025,proud:.002,gold:.0015,timid:.001};
+function AIW(){const w=WR();if(!w.ai){w.ai={};NATIONS.forEach(N=>w.ai[N.id]={pow:N.p,owner:null});w.news=[];w.rankSnap=null;w.rankT=30}return w.ai}
+function aiPow(id){return Math.floor((AIW()[id]||{pow:NAT(id).p}).pow)}
+const aiOwner=id=>(AIW()[id]||{}).owner||null;
+const aiFree=()=>NATIONS.filter(N=>!WR().conq.includes(N.id)&&!aiOwner(N.id));
+function worldNews(t){const w=WR();w.news=w.news||[];w.news.unshift({t,d:(w.fin?w.fin.fy:1)});if(w.news.length>12)w.news.pop()}
+function worldScores(){const w=WR(),ai=AIW();const rows=NATIONS.filter(N=>!w.conq.includes(N.id)&&!aiOwner(N.id)).map(N=>{const vs=NATIONS.filter(x=>ai[x.id].owner===N.id);return{id:N.id,n:N.n,e:N.e,col:N.col,score:Math.floor(ai[N.id].pow+N.p*2+vs.reduce((a,x)=>a+x.p,0)),vs:vs.length}});
+  rows.push({id:'me',n:natName(),e:'',col:'#29f3ff',me:1,score:Math.floor(defPower()+FIN().gdp*100+w.conq.reduce((a,id)=>a+NAT(id).p,0)),vs:w.conq.length});
+  return rows.sort((a,b)=>b.score-a.score)}
+const myRank=()=>worldScores().findIndex(r=>r.me)+1;
+/* rival nations: growth, wars, annexations, revolts — one step per casino game */
+function worldTick(){const w=WR(),ai=AIW();
+  NATIONS.forEach(N=>{const a=ai[N.id];if(w.conq.includes(N.id))return;if(a.owner){if(Math.random()<.004){const ow=NAT(a.owner);a.owner=null;a.pow=N.p*.5;worldNews(`🔥 ${N.n}が${ow.n}から独立した`);toast(`🌐 ${N.e} ${N.n}が独立を取り戻した`)}return}
+    a.pow=Math.min(N.p*5,a.pow*(1+AI_GROW[NAT_PERS[N.id]]))});
+  const free=aiFree();if(free.length>=2&&Math.random()<.02){const A=pick(free.filter(N=>NAT_PERS[N.id]!=='timid'))||pick(free);const B=pick(free.filter(N=>N.id!==A.id));if(A&&B){const pa=ai[A.id].pow,pb=ai[B.id].pow,win=Math.random()<pa*pa/(pa*pa+pb*pb);const W_=win?A:B,L_=win?B:A;
+    ai[W_.id].pow*=1.08;ai[L_.id].pow*=.75;let msg=`⚔ ${A.n}が${B.n}に侵攻 → ${W_.n}の勝利`;
+    if(ai[L_.id].pow<ai[W_.id].pow*.35&&Math.random()<.3){ai[L_.id].owner=W_.id;ai[W_.id].pow+=ai[L_.id].pow*.5;const x=dip(L_.id);x.pact=x.trade=x.ally=0;msg=`💥 ${W_.n}が${L_.n}を併合した！`;toast(`🌐 ${W_.e} ${W_.n}が${L_.e} ${L_.n}を飲み込んだ`)}else if(Math.random()<.35)toast(`🌐 ${msg}`);
+    worldNews(msg);stockShock('war')}}
+  w.rankT=(w.rankT||30)-1;if(w.rankT<=0){w.rankT=30;w.rankSnap=worldScores().map(r=>r.id)}
+  if(myRank()===1)achv('world1')}
+const _recWd=record;record=function(game,bet,ret){_recWd(game,bet,ret);if(bet<=0||!WR().on)return;worldTick();save()};
+/* conquering an empire also takes the lands it had swallowed */
+{const _pg=provGain;provGain=function(id,loy){_pg(id,loy);const w=WR(),ai=AIW();NATIONS.forEach(N=>{if(ai[N.id].owner===id){ai[N.id].owner=null;if(!w.conq.includes(N.id)){w.conq.push(N.id);_pg(N.id,40);toast(`🏳 ${N.n}も手に入れた（${NAT(id).n}の旧領）`)}}})}}
+ACH.push({id:'world1',name:'世界一の国',desc:'世界ランキングで1位になる',rw:{t:15}});
+function worldModal(){const rows=worldScores(),snap=WR().rankSnap,news=WR().news||[];
+  showModal(`<h2>🏆 世界ランキング</h2><p class="dim" style="font-size:11px;margin:0 0 8px">国力＝兵力・城壁・経済・領土の合計。ほかの国も毎ゲーム成長し、互いに戦争している。</p>
+   <div class="wd-list">${rows.map((r,i)=>{const pi=snap?snap.indexOf(r.id):-1,mv=pi<0?'':pi>i?`<span style="color:#3dffa8">▲${pi-i}</span>`:pi<i?`<span style="color:#ff3d6e">▼${i-pi}</span>`:'<span class="dim">―</span>';
+     return `<div class="wd-i ${r.me?'me':''}" style="--c:${r.col}"><b class="wd-n">${i+1}</b><span class="wd-e">${r.me?natFlag(30):r.e}</span><span style="flex:1;min-width:0"><b>${r.me?`${r.n}（あなた）`:r.n}</b><small>国力 ${jpn(r.score)}${r.vs?`　支配 ${r.vs}か国`:''}</small></span>${mv}</div>`}).join('')}</div>
+   <div class="fe-l">🗞 世界のニュース</div><div class="wd-news">${news.length?news.map(x=>`<div>${x.t}</div>`).join(''):'<div class="dim">まだ大きな動きはない</div>'}</div>
+   <button class="btn gold" style="width:100%;margin-top:10px" onclick="closeModal()">閉じる</button>`)}
+function annexedHTML(){const ai=AIW(),list=NATIONS.filter(N=>!WR().conq.includes(N.id)&&ai[N.id].owner);if(!list.length)return '';return `<div class="wr-calm" style="text-align:left">💥 併合された国：${list.map(N=>`${N.e}${N.n}（${NAT(ai[N.id].owner).n}領）`).join('、')}<br><small>宗主国を倒せば、まとめて手に入る</small></div>`}
 /* ================= v26: SAMPLED SOUND — real recorded-style SFX replace the oscillator beeps ================= */
 const SND={coin:4,chip:3,card:2,dice:2,tick:1,click:1,whoosh:1,win:1,big:1,lose:1,slam:1,heart:1,boom:1,rise:1,zap:1,gacha0:1,gacha1:1,gacha2:1,gacha3:1,reel:1};
 const SND_VOL={coin:.32,chip:.55,card:.45,dice:.6,tick:.28,click:.32,whoosh:.45,win:.7,big:.85,lose:.55,slam:.85,heart:.75,boom:.85,rise:.55,zap:.55,gacha0:.7,gacha1:.75,gacha2:.8,gacha3:.85,reel:.6};
