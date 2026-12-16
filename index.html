@@ -778,6 +778,13 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 .ins-p.on{border-color:#29f3ff;box-shadow:0 0 10px rgba(41,243,255,.4)}.ins-p:disabled{opacity:.45}
 .ins-now{padding:8px 10px;border-radius:10px;background:rgba(41,243,255,.1);border:1px solid rgba(41,243,255,.4);font-size:12.5px;margin-bottom:6px}.ins-now small{color:var(--dim);font-size:10.5px}
 .ins-pay{margin:-4px 0 12px;padding:8px;border-radius:10px;background:rgba(41,243,255,.12);border:1px solid #29f3ff;font-size:12px}.ins-pay b{font-family:var(--font-d);color:#3dffa8;font-size:16px}
+
+.tx-box{margin-top:8px;padding:10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.tx-h{font-size:13px;font-weight:800}.tx-h small{display:block;font-weight:400;font-size:10.5px;color:var(--dim);margin-top:2px}
+.tx-row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.tx-b{padding:6px 0;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(0,0,0,.3);color:#e9f4ff;font:inherit;cursor:pointer}
+.tx-b b{display:block;font-family:var(--font-d);font-size:13px;color:var(--c)}.tx-b small{display:block;font-size:9.5px;opacity:.8}
+.tx-b.on{background:color-mix(in srgb,var(--c) 25%,transparent);border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
 </style>
 </head>
 <body>
@@ -3609,7 +3616,7 @@ async function runRebellion(){const w=WR();w.rebelOn=0;const R=Math.round(Math.m
 
 /* ---------- per-game tick ---------- */
 const _recW=record;record=function(game,bet,ret){_recW(game,bet,ret);if(bet<=0)return;const w=WR();
-  const t=tributeRate();if(t>0)w.vault+=t;
+  const t=tributeRate();if(t>0)w.vault+=t;const tx=taxIncome();if(tx>0)w.vault+=tx;const th=TAXES[taxLv()].h;if(th)happyAdj(th);
   if(S.debt>0)happyAdj(-Math.min(1.5,.2+Math.min(1,S.debt/Math.max(1e4,S.peak*.2))));else if(w.happy<75)w.happy=Math.min(75,w.happy+.2);
   if(w.on){w.next--;if(w.next===8&&!w.warned){w.warned=1;const v=pickInvader();w.invId=v.id;w.invP=v.p;w.invRebel=v.rebel;const N=NAT(v.id);setTimeout(()=>toast(`⚔ ${N.e} ${N.n}${v.rebel?'の残党':''}が侵攻の準備中！ あと8ゲーム`),1200)}
     if(w.next<=0&&!w.invQ){w.invQ=1;warQueue(()=>{w.invQ=0;runInvasion()})}}
@@ -3650,7 +3657,10 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
    <div class="wr-sec">🧱 城壁を強化 <small>（守り専用。兵より安いが、侵攻に負けると1段崩れる）</small></div>
    ${w.wall<WALL_MAX?`<button class="btn wr-wall" id="wrWall" ${S.cr<nextW?'disabled':''}><span>Lv${w.wall+1}「${WALL_NAME[w.wall+1]}」　守り ${jpn(wallDef(w.wall+1))}</span><b>${jpn(nextW)} NOA</b></button>`:'<div class="wr-calm">城壁は最大強化済み</div>'}
    <div class="wr-sec">🏛 内政</div>
-   <div class="wr-btns"><button class="btn ghost sm" id="wrFest" ${S.cr<festCost()?'disabled':''}>🎆 祭りを開く<br><small>${jpn(festCost())}／満足度+15</small></button><button class="btn ghost sm" id="wrTax">💸 増税する<br><small>+${jpn(taxGain())}／満足度−15</small></button><button class="btn ghost sm" id="wrBond">🏛 国債を発行<br><small>${jpn(bondBase())}〜</small></button></div>
+   <div class="wr-btns"><button class="btn ghost sm" id="wrFest" ${S.cr<festCost()?'disabled':''}>🎆 祭りを開く<br><small>${jpn(festCost())}／満足度+15</small></button><button class="btn ghost sm" id="wrBond">🏛 国債を発行<br><small>${jpn(bondBase())}〜</small></button></div>
+   <div class="tx-box"><div class="tx-h">💰 税率 <b style="color:${TAXES[taxLv()].c}">${TAXES[taxLv()].r}%「${TAXES[taxLv()].n}」</b><small>税収 ${jpn(taxIncome())}／ゲーム（国庫へ）・満足度 ${TAXES[taxLv()].h>0?'+':''}${TAXES[taxLv()].h}／ゲーム</small></div>
+    <div class="tx-row">${TAXES.map((t,i)=>`<button class="tx-b ${i===taxLv()?'on':''}" data-i="${i}" style="--c:${t.c}"><b>${t.r}%</b><small>${t.n}</small></button>`).join('')}</div>
+    <div class="dim" style="font-size:10px;margin-top:4px">税率を上げるほど毎ゲームの税収が増えるが、民の満足度は下がり続ける。征服した国が多いほど税収も増える。</div></div>
    <div class="wr-sec">🌐 世界地図 <small>（ひとつ征服すると、次の国に攻め込める）</small></div>
    <div class="wr-map">${NATIONS.map((N,i)=>{const own=w.conq.includes(N.id),can=!own&&i<=reach;return `<div class="wr-n ${own?'own':can?'can':'lock'}" style="--c:${N.col}"><div class="wr-ne">${can||own?N.e:'❔'}</div><div style="flex:1;min-width:0"><b>${can||own?N.n:'？？？'}</b><small>${own?`支配中　貢ぎ物 ${jpn(N.p*.001)}／ゲーム`:can?`敵兵力 ${jpn(N.p)}　｜　${N.d}`:'前の国を征服すると見える'}</small></div>${can?`<button class="btn red sm wrGo" data-id="${N.id}">侵攻<br><small>勝率${pct(winChance(w.army,N.p))}</small></button>`:own?'<span class="wr-own">🏳</span>':''}</div>`}).join('')}</div>
    <p class="dim center" style="font-size:10px;margin-top:12px;line-height:1.6">国（領土・城壁・兵・国債）は破産しても残ります。「最初からやり直す」と国は滅びます。</p></div>`;
@@ -3660,17 +3670,19 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
   $$('.wrA',v).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!spend(n))return;w.army+=n;save();AU.whoosh();AU.chip();toast(`⚔ 兵力 +${jpn(n)}`);re()});
   const wb=$('#wrWall');if(wb)wb.onclick=async()=>{const c=wallCost(w.wall+1);if(!spend(c))return;w.wall++;save();AU.big();const r=wb.getBoundingClientRect();FX.firework(r.left+r.width/2,r.top,{col:'#29f3ff'});if(w.wall>=WALL_MAX)achv('wallmax');await stamp(`城壁 Lv${w.wall}`,{col:'#29f3ff',sub:WALL_NAME[w.wall],size:.85,shake:1.5});re()};
   $('#wrFest').onclick=()=>{const c=festCost();if(!spend(c))return;happyAdj(15);FX.confetti(70);AU.win();stamp('祭りだ！',{col:'#ffd36b',sub:'民の満足度 +15',size:.9,shake:1});setTimeout(re,600)};
-  $('#wrTax').onclick=async()=>{if(!await confirmBox('増税','民から税を取り立てます。満足度が15下がります。<br>20を切ると内乱の危険があります。','取り立てる','btn red'))return;const g=taxGain();happyAdj(-15);award(g,null);stamp('増税',{col:'#ff7a2e',sub:`+${jpn(g)} NOA`,size:.8});re()};
+  $$('.tx-b',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===taxLv())return;const up=i>taxLv();WR().tax=i;save();AU.chip();toast(up?`💰 税率を${TAXES[i].r}%に上げた（${TAXES[i].n}）`:`💰 税率を${TAXES[i].r}%に下げた（${TAXES[i].n}）`);re()});
   $('#wrBond').onclick=()=>{showModal(loanHTML()+'<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal()">やめる</button>');bindLoan(re)};
   $$('.wrGo',v).forEach(b=>b.onclick=()=>warAttack(b.dataset.id));
   if(!S.warSeen){S.warSeen=1;save();setTimeout(warHelp,500)}};
 const festCost=()=>Math.max(2000,Math.round(S.peak*.03/1000)*1000);
-const taxGain=()=>Math.max(2000,Math.round((S.peak*.03+tributeRate()*20)/1000)*1000);
+const TAXES=[{r:0,n:'無税',h:.4,c:'#3dffa8'},{r:5,n:'減税',h:.2,c:'#3dffa8'},{r:10,n:'標準',h:0,c:'#29f3ff'},{r:20,n:'増税',h:-.3,c:'#ffd36b'},{r:35,n:'重税',h:-.7,c:'#ff7a2e'},{r:50,n:'苛政',h:-1.2,c:'#ff3d6e'}];
+const taxLv=()=>{const t=WR().tax;return t==null?2:t};
+const taxIncome=()=>Math.floor(Math.max(1000,S.peak*.02)*(1+.25*WR().conq.length)*TAXES[taxLv()].r/100);
 function warHelp(){showModal(`<h2>⚔ 国家モードの遊び方</h2>
   <div class="rsec"><b>① 兵を雇って、他国を征服</b><p>NOAで兵を雇い（1NOA＝兵力1）、世界地図の国に侵攻。2回押し勝てば征服。征服した国からは、カジノで1ゲーム遊ぶたびに「貢ぎ物」が国庫に入る。</p></div>
   <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">② 城壁で自国を守る</b><p>30〜50ゲームごとに、他国が攻めてくる（8ゲーム前に予告）。守り＝城壁＋兵。負けると城壁が崩れ、所持金を略奪され、領土を奪われる。</p></div>
   <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">③ お金がなくなったら国債</b><p>破産したら、国債を発行してNOAを用意できる。返済は勝ち分から自動。ただし国債がある間、民の満足度は下がり続ける。</p></div>
-  <div class="rsec" style="border-color:#ff7a2e"><b style="color:#ff7a2e">④ 民が苦しむと内乱</b><p>満足度が20を切ると内乱の危険、0で確実に起きる。鎮圧に負けると政権転覆で領土の半分を失う。祭りで満足度を上げ、国債は早めに返そう。</p></div>
+  <div class="rsec" style="border-color:#ff7a2e"><b style="color:#ff7a2e">④ 民が苦しむと内乱</b><p>満足度が20を切ると内乱の危険、0で確実に起きる。鎮圧に負けると政権転覆で領土の半分を失う。税率を上げるほど税収は増えるが、満足度は毎ゲーム下がる。祭りで満足度を上げ、国債は早めに返そう。</p></div>
   <p class="dim" style="font-size:11px">国は破産しても残ります。「最初からやり直す」と国は滅びます。</p><button class="btn gold" style="width:100%;margin-top:8px" onclick="closeModal()">わかった</button>`)}
 
 /* ---------- lobby, tab, theme, news ---------- */

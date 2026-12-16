@@ -1,5 +1,5 @@
 /* NEON ABYSS service worker: plays offline after the first visit */
-const CACHE='neon-abyss-v26';
+const CACHE='neon-abyss-v27';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
   'img/key_visual.webp','img/key_visual_s.webp','img/luna_1.webp','img/luna_1_s.webp','img/luna_av.webp','img/ocho_1.webp','img/ocho_1_s.webp','img/ocho_av.webp','img/pixel_1.webp','img/pixel_1_s.webp','img/pixel_av.webp','img/noir_1.webp','img/noir_1_s.webp','img/noir_2.webp','img/noir_2_s.webp','img/noir_3.webp','img/noir_3_s.webp','img/noir_4.webp','img/noir_4_s.webp','img/noir_av.webp','img/toichi_1.webp','img/toichi_1_s.webp','img/toichi_2.webp','img/toichi_2_s.webp','img/toichi_av.webp','img/kiri_1.webp','img/kiri_1_s.webp','img/kiri_av.webp','img/gou_1.webp','img/gou_1_s.webp','img/gou_av.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
