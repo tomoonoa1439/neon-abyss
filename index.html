@@ -4230,6 +4230,37 @@ ACH.push({id:'trader',name:'相場師',desc:'株の売買で合計100万NOAの�
 /* ---------- entry points ---------- */
 const _finH=finHTML;finHTML=function(){return `<div class="mk-entry"><button class="mk-b" onclick="go('stock')">📈<b>株式市場</b><small>評価額 ${jpn(pVal())}</small></button><button class="mk-b" onclick="go('lotto')">🎫<b>国営宝くじ</b><small>${LT().st==='sell'?`発売中 あと${LT().n}ゲーム`:'発行できる'}</small></button></div>`+_finH()};
 const _dlM=decorateLobby;decorateLobby=function(){_dlM();if($('#mkLobby'))return;const a=$('#wlCard');if(!a)return;a.insertAdjacentHTML('afterend',`<div class="mk-entry" id="mkLobby" style="margin-top:10px"><button class="mk-b" onclick="go('stock')">📈<b>株式市場</b><small>評価額 ${jpn(pVal())}</small></button><button class="mk-b" onclick="go('lotto')">🎫<b>国営宝くじ</b><small>${LT().st==='sell'?`発売中 あと${LT().n}ゲーム`:'胴元になって儲けよう'}</small></button></div>`)};
+/* ================= v26: SAMPLED SOUND — real recorded-style SFX replace the oscillator beeps ================= */
+const SND={coin:4,chip:3,card:2,dice:2,tick:1,click:1,whoosh:1,win:1,big:1,lose:1,slam:1,heart:1,boom:1,rise:1,zap:1,gacha0:1,gacha1:1,gacha2:1,gacha3:1,reel:1};
+const SND_VOL={coin:.32,chip:.55,card:.45,dice:.6,tick:.28,click:.32,whoosh:.45,win:.7,big:.85,lose:.55,slam:.85,heart:.75,boom:.85,rise:.55,zap:.55,gacha0:.7,gacha1:.75,gacha2:.8,gacha3:.85,reel:.6};
+const SND_MAX={coin:6,chip:4,tick:3,card:3};
+AU.buf={};AU.live={};AU.last={};
+AU.loadSnd=function(){if(this._ld||!this.ctx)return;this._ld=1;const ctx=this.ctx;
+  Object.entries(SND).forEach(([k,n])=>{for(let i=0;i<n;i++){const file=`snd/${k.replace(/\d$/,'')}${/\d$/.test(k)?k.slice(-1):i}.mp3`;
+    fetch(file).then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const done=b=>{(AU.buf[k]=AU.buf[k]||[]).push(b)};const p=ctx.decodeAudioData(ab,done,()=>{});if(p&&p.catch)p.catch(()=>{})}).catch(()=>{})}})};
+AU.play=function(k,{vol=1,rate=1,at=0}={}){if(!this.ctx||!S.sfx)return true;const list=this.buf[k];if(!list||!list.length)return false;const now=this.ctx.currentTime;
+  if((this.live[k]||0)>=(SND_MAX[k]||8))return true;if(this.last[k]&&now-this.last[k]<.018&&!at)return true;this.last[k]=now;
+  const src=this.ctx.createBufferSource(),g=this.ctx.createGain();src.buffer=list[Math.floor(Math.random()*list.length)];src.playbackRate.value=rate*(1+(Math.random()-.5)*.06);g.gain.value=(SND_VOL[k]||.6)*vol;
+  src.connect(g);g.connect(this.master);this.live[k]=(this.live[k]||0)+1;src.onended=()=>{this.live[k]--;try{g.disconnect()}catch(e){}};src.start(now+at);return true};
+{const _i=AU.init.bind(AU);AU.init=function(){_i();this.loadSnd()}}
+{const wrap=(name,key,opt)=>{const o=AU[name];if(!o)return;AU[name]=function(...a){if(this.play(key||name,opt?opt(...a):{}))return;return o.apply(this,a)}};
+  wrap('coin',null,(p=1)=>({rate:Math.max(.6,Math.min(1.8,p))}));wrap('chip');wrap('card');wrap('tick');wrap('click');wrap('dice');wrap('whoosh');wrap('win');wrap('big');wrap('lose');
+  wrap('slam',null,(p=1)=>({vol:Math.min(1.3,.6+p*.4),rate:Math.max(.75,Math.min(1.2,1/Math.sqrt(p||1)))}));wrap('heart');wrap('boom');wrap('rise');wrap('zap');wrap('reelStop','reel');
+  const og=AU.gacha;AU.gacha=function(r){if(this.play('gacha'+Math.max(0,Math.min(3,r|0))))return;return og.call(this,r)}}
+
+/* ---------- sampled BGM loops (crossfaded per floor) ---------- */
+AU.bgmBuf={};AU.bgmLd={};AU.bgmOn=false;AU.bgmCur=null;AU.bgmSrc=null;AU.bgmSrcG=null;
+AU.loadBgm=function(t){if(!this.ctx)return Promise.resolve(null);if(this.bgmBuf[t])return Promise.resolve(this.bgmBuf[t]);if(this.bgmLd[t])return this.bgmLd[t];
+  return this.bgmLd[t]=fetch(`snd/bgm_${t}.mp3`).then(r=>r.ok?r.arrayBuffer():null).then(ab=>ab?new Promise(res=>{const p=this.ctx.decodeAudioData(ab,b=>{this.bgmBuf[t]=b;res(b)},()=>res(null));if(p&&p.catch)p.catch(()=>res(null))}):null).catch(()=>null)};
+AU.bgmSwitch=async function(t){if(!this.ctx||!this.bgmOn)return;this.bgmWant=t;if(this.bgmCur===t&&this.bgmSrc)return;const b=await this.loadBgm(t);if(this.bgmWant!==t||!this.bgmOn)return;
+  if(!b){if(!this.bgmTimer&&!this.bgmSrc)this._synthBgm&&this._synthBgm();return}
+  if(this.bgmTimer){clearInterval(this.bgmTimer);this.bgmTimer=null}
+  const now=this.ctx.currentTime;if(this.bgmSrc){const o=this.bgmSrc,og=this.bgmSrcG;og.gain.cancelScheduledValues(now);og.gain.setValueAtTime(og.gain.value,now);og.gain.linearRampToValueAtTime(0,now+1.2);setTimeout(()=>{try{o.stop()}catch(e){}try{og.disconnect()}catch(e){}},1400)}
+  const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;s.loop=true;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(1,now+1.2);s.connect(g);g.connect(this.bgmGain);s.start(now+.02);this.bgmSrc=s;this.bgmSrcG=g;this.bgmCur=t};
+{const _sb=AU.startBgm,_st=AU.stopBgm;AU._synthBgm=function(){_sb.call(AU)};
+  AU.startBgm=function(){if(!this.ctx)return;this.bgmOn=true;this.bgmGain.gain.cancelScheduledValues(this.ctx.currentTime);this.bgmGain.gain.linearRampToValueAtTime(.42,this.ctx.currentTime+1.2);this.bgmSwitch(typeof BGM_T!=='undefined'?BGM_T:'lobby')};
+  AU.stopBgm=function(){if(!this.ctx)return;this.bgmOn=false;_st.call(this);const s=this.bgmSrc;this.bgmSrc=null;this.bgmCur=null;if(s)setTimeout(()=>{try{s.stop()}catch(e){}},900)}}
+{const _goS=go;go=function(v,a){_goS(v,a);if(AU.bgmOn){const t=themeFor(v);BGM_T=t;AU.bgmSwitch(t)}}}
 /* ================= v19: DEALER STAGE — illustrated dealers take the table ================= */
 const DS_FOCUS={luna:'55% 14%',ocho:'58% 18%',pixel:'58% 30%',honglong:'50% 16%',zero:'50% 16%',aria:'50% 16%'};
 function dealerArt(id){for(let l=bondLv(id);l>=1;l--){const k=`${id}_${l}`;if(IMGS[k])return{src:IMGS[k],lv:l}}return null}
