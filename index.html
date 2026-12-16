@@ -3447,7 +3447,7 @@ Object.assign(EVENTS,{
   kiri:{w:18,ok:()=>DK()&&S.cr>=DARK_MIN,run(){const fee=Math.floor(S.cr*.05);
     evModal(`${evAv('kiri','#3dffa8')}<div class="ev-t" style="color:#3dffa8">サマ師のキリ</div><p>「旦那、いい話がある。<br>これから5ゲーム、俺が卓に細工してやる。<b>勝ち分は5倍</b>だ。<br>ただし…バレたら用心棒が黙っちゃいない」</p><div style="display:grid;gap:8px"><button class="btn" id="evYes" style="background:linear-gradient(180deg,#8dffcf,#0f9a63);color:#04140d">乗る（手数料 ${fmt(fee)} NOA）<br><small style="font-weight:400">4回に1回はバレて、所持金の3割を取られる</small></button><button class="btn ghost" id="evNo">イカサマはしない</button></div>`);
     $('#evNo').onclick=()=>evClose();$('#evYes').onclick=async()=>{$$('#evYes,#evNo').forEach(x=>x.disabled=true);evLose(fee);for(let k=0;k<4;k++){AU.heart();await sleep(300)}evClose();
-      if(Math.random()<.75){S.luck={x:5,n:5};save();luckHud();stamp('仕込み完了',{col:'#3dffa8',sub:'これから5ゲーム、勝ち分が5倍！',size:1,shake:2})}else{const n=evLose(S.cr*.3);vignette('rgba(255,30,80,.9)');stamp('バレた！',{col:'#ff3d6e',sub:`用心棒に締め上げられた −${fmt(n)} NOA`,size:.95,shake:2.5,ring:false})}}}},
+      if(Math.random()<.75){S.luck={x:5,n:5};S.kiriOK=1;save();luckHud();stamp('仕込み完了',{col:'#3dffa8',sub:'これから5ゲーム、勝ち分が5倍！',size:1,shake:2})}else{const n=evLose(S.cr*.3);vignette('rgba(255,30,80,.9)');stamp('バレた！',{col:'#ff3d6e',sub:`用心棒に締め上げられた −${fmt(n)} NOA`,size:.95,shake:2.5,ring:false})}}}},
   toichi:{w:16,ok:()=>DK()&&!S.dkDebt&&S.cr>=DARK_MIN,run(){const amt=S.cr,back=Math.floor(amt*1.5);
     evModal(`${evAv('toichi','#ff5a4d')}<div class="ev-t" style="color:#ff5a4d">闇金のトイチ</div><p>「いい張りっぷりだ。だが、タネ銭が足りねぇだろ？<br>今の所持金と同じだけ、貸してやるよ」</p><div class="kv" style="margin:8px 0"><div><small>いま借りる</small><b>+${fmt(amt)}</b></div><div><small>10ゲーム後に返す</small><b style="color:#ff5a4d">−${fmt(back)}</b></div></div><p class="dim" style="font-size:12px">返済は自動。足りなければ、あるだけ全部持っていかれる。</p><div class="actions"><button class="btn ghost" id="evNo">借りない</button><button class="btn red" id="evYes" style="flex:2">借りる</button></div>`);
     $('#evNo').onclick=()=>{evClose();toast('「気が変わったら、いつでも言いな」')};$('#evYes').onclick=()=>{S.dkDebt={amt:back,n:10};S.toichiLoan=1;evClose();award(amt,null,{big:true});stamp('借りた',{col:'#ff5a4d',sub:`+${fmt(amt)} NOA　10ゲームで増やせ`,size:.9,shake:1.5})}}},
@@ -3475,7 +3475,7 @@ Object.assign(EVENTS,{
 /* ---------- v18: Noir illustrations ---------- */
 Object.assign(IMGS,{noir_1:'img/noir_1.webp',noir_2:'img/noir_2.webp',noir_3:'img/noir_3.webp',noir_4:'img/noir_4.webp'});
 Object.assign(IMG_THUMB,{noir_1:'img/noir_1_s.webp',noir_2:'img/noir_2_s.webp',noir_3:'img/noir_3_s.webp',noir_4:'img/noir_4_s.webp'});
-const AV_IMG={noir:'img/noir_av.webp',toichi:'img/toichi_av.webp'};
+const AV_IMG={noir:'img/noir_av.webp',toichi:'img/toichi_av.webp',kiri:'img/kiri_av.webp'};
 const _avD=avatarSVG;avatarSVG=function(seed,col,kind){return AV_IMG[seed]?`<img src="${AV_IMG[seed]}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%">`:_avD(seed,col,kind)};
 {const has=id=>!!(S.ach||{})[id];ALBUM.push({sec:'ノワール（闇カジノ）',dealer:'noir',items:[
   {id:'noir_1',name:'ノワール「ようこそ、奈落へ」',open:()=>!!S.darkMem,cond:()=>'闇カジノに入会する'},
@@ -3487,7 +3487,9 @@ Object.assign(IMGS,{toichi_1:'img/toichi_1.webp',toichi_2:'img/toichi_2.webp'});
 Object.assign(IMG_THUMB,{toichi_1:'img/toichi_1_s.webp',toichi_2:'img/toichi_2_s.webp'});
 ALBUM.push({sec:'闇カジノの面々',dealer:'darkfolk',items:[
   {id:'toichi_1',name:'闇金のトイチ「タネ銭、貸してやるよ」',open:()=>!!S.toichiLoan,cond:()=>'闇金のトイチから金を借りる'},
+  {id:'kiri_1',name:'サマ師のキリ「細工は流々」',open:()=>!!S.kiriOK,cond:()=>'サマ師キリのイカサマに乗って、バレずに成功する'},
   {id:'toichi_2',name:'闇金のトイチ「耳を揃えて、確かに」',open:()=>!!S.toichiPaid,cond:()=>'トイチの取り立てを全額払いきる'}]});
+Object.assign(IMGS,{kiri_1:'img/kiri_1.webp'});Object.assign(IMG_THUMB,{kiri_1:'img/kiri_1_s.webp'});
 /* ================= v17: NATIONS AT WAR — army, walls, bonds, civil war ================= */
 const NATIONS=[
   {id:'tide',n:'海賊連合ブラックタイド',e:'☠️',col:'#9aa6c8',p:3e4,d:'海を荒らす無法者の寄せ集め。まずはここから。'},
