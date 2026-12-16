@@ -1,7 +1,7 @@
 /* NEON ABYSS service worker: plays offline after the first visit */
-const CACHE='neon-abyss-v19';
+const CACHE='neon-abyss-v20';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
-  'img/key_visual.webp','img/key_visual_s.webp','img/luna_1.webp','img/luna_1_s.webp','img/luna_av.webp','img/ocho_1.webp','img/ocho_1_s.webp','img/ocho_av.webp'];
+  'img/key_visual.webp','img/key_visual_s.webp','img/luna_1.webp','img/luna_1_s.webp','img/luna_av.webp','img/ocho_1.webp','img/ocho_1_s.webp','img/ocho_av.webp','img/pixel_1.webp','img/pixel_1_s.webp','img/pixel_av.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;
