@@ -4472,10 +4472,10 @@ function renderStats(v){const rows=Object.keys(GAMES).map(k=>{const s=S.stats[k]
 load();BOOT_FRESH=isFresh(S);FX.init();applyCosmetics();WAL.snap();go('lobby');renderRankBadge();setTimeout(()=>{checkRank();checkMisc()},2500);CLOUD.init();setTimeout(hideBoot,6000);
 
 /* ---------- one-time HOT POT correction: players who profited from poker lose 80% ---------- */
-function hotPotFix(){try{if(S.hpFix3)return;const was=S.hpFix;S.hpFix=S.hpFix2=S.hpFix3=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
-  const k=was?.25:.05;const c0=S.cr,b0=S.bank||0;S.cr=Math.floor(S.cr*k);if(b0>0)S.bank=Math.floor(b0*k);const cut=(c0-S.cr)+(b0-(S.bank||0));
+function hotPotFix(){try{if(S.hpFix4)return;const cur=S.hpFix3?.05:S.hpFix?.2:1,was=S.hpFix;S.hpFix=S.hpFix2=S.hpFix3=S.hpFix4=1;const p=S.stats&&S.stats.poker;if(!p||!(p.net>0)){save();return}
+  const k=.001/cur;const c0=S.cr,b0=S.bank||0;S.cr=Math.floor(S.cr*k);if(b0>0)S.bank=Math.floor(b0*k);const cut=(c0-S.cr)+(b0-(S.bank||0));
   S.peak=S.cr;save();WAL.set(S.cr,{dur:900});
-  setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">⚖️</div><h2>HOT POT 是正措置</h2><p style="font-size:13px;line-height:1.8">ホールデムの「HOT POT（ポット倍増）」は強すぎたため廃止されました。<br>ポーカーで利益を得ていたプレイヤーは、<b class="neon-r">手持ちと銀行預金が5%</b>まで回収されます${was?'（前回の80%回収に追加）':''}。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>残り <b class="neon-g">${fmt(S.cr)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1500)}catch(e){}}
-const _asHP=applyState;applyState=function(j,r){_asHP(j,r);if(!(j&&j.hpFix3))setTimeout(hotPotFix,800)};
+  setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">⚖️</div><h2>HOT POT 是正措置</h2><p style="font-size:13px;line-height:1.8">ホールデムの「HOT POT（ポット倍増）」は強すぎたため廃止されました。<br>ポーカーで利益を得ていたプレイヤーは、<b class="neon-r">手持ちと銀行預金が1000分の1（0.1%）</b>まで回収されます${was?'（前回の回収に追加）':''}。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>残り <b class="neon-g">${fmt(S.cr)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1500)}catch(e){}}
+const _asHP=applyState;applyState=function(j,r){_asHP(j,r);if(!(j&&j.hpFix4))setTimeout(hotPotFix,800)};
 setTimeout(hotPotFix,2500);
 </script></body></html>
