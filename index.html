@@ -868,6 +868,23 @@ body.dark .wr-banner{border-color:rgba(255,90,80,.4);background:linear-gradient(
 .wd-i.me{border-color:#29f3ff;background:rgba(41,243,255,.12);box-shadow:0 0 10px rgba(41,243,255,.3)}.wd-n{font-family:var(--font-d);font-size:16px;width:20px;text-align:center;color:#ffd36b}.wd-e{font-size:20px;width:30px;text-align:center}.wd-e .nflag{width:30px;height:auto}
 .wd-i b{display:block;font-size:12.5px}.wd-i small{display:block;font-size:10px;color:var(--dim)}
 .wd-news{font-size:11.5px;line-height:1.7;max-height:20vh;overflow:auto;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.3)}
+
+/* v28 team */
+.tm-c{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:rgba(0,0,0,.35);margin-bottom:6px}.tm-c.on{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,#0a0d1f),#06071a);border-color:var(--c)}
+.tm-c b{display:block;font-size:13px;color:var(--c)}.tm-c small{display:block;font-size:10.5px;color:var(--dim);line-height:1.5}.tm-lv{font-family:var(--font-d);font-size:10px;color:#ffd36b;margin-left:4px}
+.tm-av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:2px solid var(--c);background:#060a1c}.tm-av svg,.tm-av img{width:100%;height:100%;display:block}
+.tm-st{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0}.tm-st span{font-size:9.5px;padding:1px 5px;border-radius:6px;background:rgba(255,255,255,.08)}
+.tm-c .btn small{display:block;font-size:9.5px;font-weight:400}
+.tm-v{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:rgba(0,0,0,.35);margin-bottom:6px}.tm-v b{display:block;font-size:13px;color:var(--c)}.tm-v small{display:block;font-size:10px;color:var(--dim)}
+.tm-vs{display:flex;gap:3px;margin-top:3px}.tm-mini{width:22px;height:22px;border-radius:50%;overflow:hidden;display:inline-block}.tm-mini svg{width:100%;height:100%}
+.tm-sel{background:#06071a;color:#e9f4ff;border:1px solid var(--line);border-radius:8px;padding:5px;font:inherit;font-size:11px}
+.tb-score{font-family:var(--font-d);font-size:34px;font-weight:900;margin:6px 0}.tb-score b{color:#ffd36b}
+.tb-r{display:grid;grid-template-columns:34px 1fr auto 1fr 34px;align-items:center;gap:6px;padding:8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);margin-bottom:6px;font-size:12px}
+.tb-r b:nth-of-type(2){text-align:right}.tb-g{font-size:10px;color:var(--dim)}.tb-av{width:34px;height:34px;border-radius:50%;overflow:hidden}.tb-av svg,.tb-av img{width:100%;height:100%;display:block}
+.tb-v{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--font-d);font-size:20px;font-weight:900;padding:0 40px}.tb-r.w{border-color:#3dffa8;box-shadow:0 0 10px rgba(61,255,168,.35)}.tb-r.l{opacity:.6}
+#tmTicker{position:fixed;left:8px;right:8px;top:96px;z-index:58;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.tmn{padding:6px 10px;border-radius:10px;font-size:11.5px;background:rgba(6,8,24,.92);border:1px solid var(--line);animation:tmIn .35s ease-out;transition:opacity .5s,transform .5s}.tmn.up{border-color:#3dffa8;color:#c9ffe6}.tmn.dn{border-color:#ff3d6e;color:#ffd0da}.tmn.out{opacity:0;transform:translateY(-6px)}
+@keyframes tmIn{from{opacity:0;transform:translateY(-8px)}}
 </style>
 </head>
 <body>
@@ -3062,12 +3079,13 @@ function runJackpot(){const SL=['MINI','MAJOR','MINI','MINI','MAJOR','MINI','GRA
   $('#jpStop').onclick=stop;setTimeout(()=>{if(!stopping)stop()},6000)}
 
 /* ---------- what's new ---------- */
-const NEWS_VER=24;
+const NEWS_VER=25;
 const _dl11=decorateLobby;decorateLobby=function(){_dl11();jpRender();updFever();
   if(S.ch==null||window.__noJP){S.seenVer=NEWS_VER;return}
   if((S.seenVer||0)<NEWS_VER)setTimeout(()=>{if(CUR!=='lobby'||$('#modal').classList.contains('on')||scenePlaying)return;S.seenVer=NEWS_VER;save();AU.big();FX.confetti(80);
     showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">MAJOR UPDATE</div><h2 style="font-size:24px;margin:6px 0;background:linear-gradient(90deg,#6fb6ff,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent">THE ABYSS UPDATE</h2></div>
      <div class="rsec" style="border-color:#ff5a4d"><b style="color:#ff5a4d">💀 闇カジノ「奈落」</b><p>BLACK会員（最高到達100万NOA）になると黒い封筒が届き、上限のない闇カジノに入会できます。チップは10万〜10億、決着の瞬間に決まる「闇倍率」（最大×100）で勝ちも負けも跳ね上がる。</p></div>
+     <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">👥 チーム</b><p>ライバルたちや闇カジノの面々をスカウトして、最大4人のチームを組もう。仲間は国庫の軍資金でカジノを打ち（結果はニュースで流れる）、ライバル国家のチームと3本勝負の対抗戦、戦争では将軍として軍を強くする。</p></div>
      <div class="rsec" style="border-color:#29f3ff"><b style="color:#29f3ff">🔊 音を作り直し ＆ 🏆 世界が動き出した</b><p>効果音とBGMを本物の音源に差し替えた。さらに、ほかの国も毎ゲーム成長し、国同士で戦争・併合するように。外交タブの世界ランキングで国力を競おう。</p></div>
      <div class="rsec" style="border-color:#ffd36b"><b style="color:#ffd36b">📈 株式市場・🎫 国営宝くじ・🕵 諜報・🎰 カジノ税</b><p>8社の株を売買（戦争やニュースで株価が動く）。国営宝くじの胴元になって国民に売る（1等が出たら国が払う）。外交画面から他国に破壊工作・技術窃取・世論工作。財政にカジノ税が加わった。</p></div>
      <div class="rsec" style="border-color:#3dffa8"><b style="color:#3dffa8">💴 財政</b><p>国家に「財政」タブ。住民税・法人税・消費税・関税の税率と、防衛・福祉・教育・治安・インフラ・外交の予算を決めて、国の収支を回そう。経済規模（GDP）が育ち、30ゲームごとに年度決算。赤字が続くと国債が増え、格付けが下がる。</p></div>
@@ -3635,7 +3653,7 @@ const jpn=n=>{n=Math.floor(n);if(n>=1e8){const v=n/1e8;return (v>=100?Math.floor
 function WR(){if(!S.war)S.war={on:0,army:0,wall:0,happy:70,conq:[],vault:0,next:40,warned:0,inv:0,invId:null,invP:0,defW:0,atkW:0,rebels:0};return S.war}
 const happyMult=()=>{const h=WR().happy;return h>=40?1:h>=20?.5:.2};
 const tributeRate=()=>Math.floor(WR().conq.reduce((t,id)=>t+NAT(id).p*.001*provMult(id),0)*happyMult()*tribMult());
-const defPower=()=>Math.floor((wallDef(WR().wall)+WR().army)*(1+bLv('tower')*.06)+allyDef());
+const defPower=()=>Math.floor((wallDef(WR().wall)+WR().army*tmWarMult(true))*(1+bLv('tower')*.06)+allyDef());
 const happyFace=h=>h>=70?['😊','満足','#3dffa8']:h>=40?['🙂','ふつう','#29f3ff']:h>=20?['😠','不満','#ffb35a']:['🔥','暴動寸前','#ff3d6e'];
 function happyAdj(d){const w=WR();const b=w.happy;w.happy=clamp(Math.round((w.happy+d)*10)/10,0,100);
   if(b>=40&&w.happy<40)toast('😠 民の不満が高まっている…（貢ぎ物の収入が半分に）');if(b>=20&&w.happy<20)toast('🔥 暴動寸前！ 内乱が起きるかもしれない');save()}
@@ -3921,7 +3939,7 @@ function dipHit(id,d){if(!id||WR().conq.includes(id))return;const x=dip(id);x.re
 const allyDef=()=>NATIONS.reduce((a,N)=>a+(dipAlly(N.id)?N.p*.3:0),0);
 const allyAtk=()=>NATIONS.reduce((a,N)=>a+(dipAlly(N.id)?N.p*.2:0),0);
 const dipAlly=id=>!WR().conq.includes(id)&&!!dip(id).ally;
-const atkPower=()=>Math.floor(WR().army+allyAtk());
+const atkPower=()=>Math.floor(WR().army*tmWarMult()+allyAtk());
 const tradeIncome=()=>Math.floor(NATIONS.reduce((a,N)=>a+(!WR().conq.includes(N.id)&&dip(N.id).trade?N.p*.0004:0),0)*(1+bLv('port')*.15)*wevMult('trib'));
 async function dipBreakCheck(id){const x=dip(id);if(!x.pact&&!x.ally)return true;
   if(!await confirmBox('条約違反',`${NAT(id).n}とは${x.ally?'同盟':'不可侵条約'}を結んでいます。<br>攻め込むと条約を破ることになり、<b>すべての国との関係が悪化</b>し、民の満足度も下がります。`,'それでも攻める','btn red'))return false;
@@ -4021,7 +4039,7 @@ VIEWS.war=function(v){const w=WR();if(!w.on){w.on=1;w.next=Math.max(w.next,40);s
   let body='';
   if(tab==='city'){body=`<div class="city-wrap">${citySVG()}<div class="city-t">${cityRank()}<small>建物レベル合計 ${cityTotal()}</small></div></div>
     <div class="bl-list">${BLDS.map(b=>{const l=bLv(b.id),c=l<BLD_MAX?bldCost(b,l):0;return `<div class="bl-i"><span class="bl-e">${b.e}</span><span style="flex:1;min-width:0"><b>${b.n} <span class="bl-lv">Lv${l}</span></b><small>${l?b.d(l):'未建設'}${l<BLD_MAX?`　→ Lv${l+1}：${b.d(l+1)}`:''}</small></span>${l<BLD_MAX?`<button class="btn sm ${l?'ghost':'gold'} blUp" data-id="${b.id}" ${S.cr<c?'disabled':''}>${l?'増築':'建設'}<br><small>${jpn(c)}</small></button>`:'<span class="bl-max">MAX</span>'}</div>`}).join('')}</div>`}
-  if(tab==='army'){const nextW=w.wall<WALL_MAX?wallCost(w.wall+1):0;body=`${inv?`<div class="wr-alert">⚔ ${inv.e} <b>${inv.n}</b>${w.invRebel?'の残党':''}が侵攻準備中　あと <b>${Math.max(0,w.next)}</b> ゲーム<br><small>敵兵力 ${jpn(w.invP)} ／ こちらの守り ${jpn(defPower())}（防衛勝率 ${pct(winChance(defPower(),w.invP))}）</small></div>`:`<div class="wr-calm">次の侵攻まで 約${Math.max(0,w.next)}ゲーム（8ゲーム前に予告。不可侵条約を結んだ国は攻めてこない）</div>`}
+  if(tab==='army'){const nextW=w.wall<WALL_MAX?wallCost(w.wall+1):0;body=`<button class="wd-card" onclick="go('team')">👥 <b>チーム（将軍）</b><span>${TM().deck.length?`統率で軍の強さ ×${tmWarMult().toFixed(2)}`:'仲間を迎えると軍が強くなる'}</span><span class="dk-go">▶</span></button>${inv?`<div class="wr-alert">⚔ ${inv.e} <b>${inv.n}</b>${w.invRebel?'の残党':''}が侵攻準備中　あと <b>${Math.max(0,w.next)}</b> ゲーム<br><small>敵兵力 ${jpn(w.invP)} ／ こちらの守り ${jpn(defPower())}（防衛勝率 ${pct(winChance(defPower(),w.invP))}）</small></div>`:`<div class="wr-calm">次の侵攻まで 約${Math.max(0,w.next)}ゲーム（8ゲーム前に予告。不可侵条約を結んだ国は攻めてこない）</div>`}
     <div class="wr-stats"><div><small>⚔ 兵力</small><b>${jpn(w.army)}</b></div><div><small>🧱 城壁 Lv${w.wall}</small><b>${jpn(wallDef(w.wall))}</b><small>${WALL_NAME[w.wall]}</small></div><div><small>🛡 守り合計</small><b>${jpn(defPower())}</b>${allyDef()?`<small>同盟 +${jpn(allyDef())}</small>`:''}</div></div>
     <div class="wr-sec">⚔ 兵を雇う <small>（1 NOA ＝ 兵力1）</small></div><div class="wr-btns">${[1e4,1e5,1e6,1e7,1e8,1e9].map(n=>`<button class="btn ghost sm wrA" data-n="${n}" ${S.cr<n?'disabled':''}>+${jpn(n)}</button>`).join('')}</div>
     <div class="wr-sec">🧱 城壁を強化</div>${w.wall<WALL_MAX?`<button class="btn wr-wall" id="wrWall" ${S.cr<nextW?'disabled':''}><span>Lv${w.wall+1}「${WALL_NAME[w.wall+1]}」　守り ${jpn(wallDef(w.wall+1))}</span><b>${jpn(nextW)} NOA</b></button>`:'<div class="wr-calm">城壁は最大強化済み</div>'}
@@ -4270,6 +4288,87 @@ function worldModal(){const rows=worldScores(),snap=WR().rankSnap,news=WR().news
    <div class="fe-l">🗞 世界のニュース</div><div class="wd-news">${news.length?news.map(x=>`<div>${x.t}</div>`).join(''):'<div class="dim">まだ大きな動きはない</div>'}</div>
    <button class="btn gold" style="width:100%;margin-top:10px" onclick="closeModal()">閉じる</button>`)}
 function annexedHTML(){const ai=AIW(),list=NATIONS.filter(N=>!WR().conq.includes(N.id)&&ai[N.id].owner);if(!list.length)return '';return `<div class="wr-calm" style="text-align:left">💥 併合された国：${list.map(N=>`${N.e}${N.n}（${NAT(ai[N.id].owner).n}領）`).join('、')}<br><small>宗主国を倒せば、まとめて手に入る</small></div>`}
+/* ================= v28: TEAM — scout rivals, build a 4-member deck, casino team battles & generals ================= */
+const TM_POOL=[
+  {id:'vargas',luck:60,nerve:95,read:40,cmd:80,spec:'dice',cost:5e4,t:'大勝負',td:'勝ち分×1.5、負け分も×1.3'},
+  {id:'mina',luck:55,nerve:50,read:95,cmd:60,spec:'cards',cost:5e4,t:'計算',td:'勝率が少し高い'},
+  {id:'doc',luck:50,nerve:30,read:80,cmd:55,spec:'cards',cost:3e4,t:'慎重',td:'負けた額が半分ですむ'},
+  {id:'raven',luck:70,nerve:80,read:70,cmd:50,spec:'cards',cost:8e4,t:'はったり',td:'対抗戦で相手の調子を崩す'},
+  {id:'pico',luck:85,nerve:40,read:30,cmd:30,spec:'arcade',cost:1e4,t:'ビギナーズラック',td:'たまに大当たり（×5）'},
+  {id:'celes',luck:65,nerve:90,read:60,cmd:65,spec:'roulette',cost:2e5,t:'ハイローラー',td:'借りる軍資金が2倍'},
+  {id:'kaito',luck:65,nerve:70,read:70,cmd:90,spec:'dice',cost:1.5e5,t:'賞金稼ぎ',td:'戦争で統率+30%'},
+  {id:'omega',luck:45,nerve:60,read:60,cmd:95,spec:'roulette',cost:1e5,t:'鉄壁',td:'防衛戦で統率×2'},
+  {id:'toichi',n:'闇金のトイチ',col:'#ff5a4d',luck:60,nerve:75,read:80,cmd:40,spec:'cards',cost:1e6,dark:1,t:'取り立て',td:'勝つと利子が上乗せ（+20%）'},
+  {id:'gou',n:'用心棒ゴウ',col:'#ff7a2e',luck:40,nerve:90,read:30,cmd:85,spec:'dice',cost:8e5,dark:1,t:'用心棒',td:'戦争で統率+50%'},
+  {id:'kiri',n:'サマ師のキリ',col:'#3dffa8',luck:95,nerve:70,read:85,cmd:30,spec:'cards',cost:2e6,dark:1,t:'イカサマ',td:'よく勝つが、10%でバレて没収'},
+  {id:'noir',n:'支配人ノワール',col:'#b48cff',luck:90,nerve:85,read:95,cmd:70,spec:'roulette',cost:5e6,dark:1,t:'支配人',td:'すべての能力が高い'},
+];
+const TMP=Object.fromEntries(TM_POOL.map(m=>[m.id,m]));
+const TM_SPEC={dice:'🎲 サイコロ',cards:'🃏 カード',roulette:'🎡 ルーレット',arcade:'🕹 アーケード'};
+const tmName=id=>TMP[id].n||CPU[id].name,tmCol=id=>TMP[id].col||CPU[id].col,tmAv=id=>avatarSVG(id,tmCol(id),(CPU[id]||{}).kind||'human');
+function TM(){if(!S.team)S.team={own:{},deck:[],log:[],wins:{}};return S.team}
+const tmLv=id=>(TM().own[id]||{lv:1}).lv;
+const tmStat=(id,k)=>TMP[id][k]+(tmLv(id)-1)*3;
+const tmCasino=id=>tmStat(id,'luck')*.4+tmStat(id,'nerve')*.3+tmStat(id,'read')*.3;
+function tmExp(id,x){const o=TM().own[id];if(!o)return;o.exp=(o.exp||0)+x;while(o.lv<20&&o.exp>=o.lv*100){o.exp-=o.lv*100;o.lv++;toast(`⭐ ${tmName(id)}がLv${o.lv}に上がった！`)}}
+/* generals: the deck leads the army */
+function tmCmd(def){return TM().deck.reduce((a,id)=>{let c=tmStat(id,'cmd');if(id==='kaito')c*=1.3;if(id==='gou')c*=1.5;if(def&&id==='omega')c*=2;return a+c},0)}
+const tmWarMult=def=>1+tmCmd(def)/1000;
+{const _wb=warBattle;warBattle=async function(o){const r=await _wb(o);TM().deck.forEach(id=>tmExp(id,r?20:8));return r}}
+/* ---------- teammates gamble with the national budget, every casino game ---------- */
+function tmStake(id){const f=FIN();let s=Math.max(1000,f.gdp*.05*tmStat(id,'nerve')/50);if(id==='celes')s*=2;return Math.floor(s)}
+function tmGamble(){const w=WR(),T=TM();if(!T.deck.length)return;
+  T.deck.forEach(id=>{const st=tmStake(id);if(w.vault<st)return;const p=clamp(.44+tmCasino(id)/1000+(id==='mina'?.04:0)+(id==='kiri'?.08:0),.3,.7);let net,big='';
+    if(Math.random()<p){let m=rnd(.6,1.8)*(.6+tmStat(id,'nerve')/120);if(id==='vargas')m*=1.5;if(id==='pico'&&Math.random()<.06){m=5;big='大当たり！'}if(id==='toichi')m*=1.2;net=Math.floor(st*m);if(m>=2.2&&!big)big='大勝ち！'}
+    else{let m=1;if(id==='vargas')m=1.3;if(id==='doc')m=.5;net=-Math.floor(st*m);if(id==='kiri'&&Math.random()<.1){net=-st*3;big='イカサマがバレた！'}}
+    w.vault=Math.max(0,w.vault+net);if(net>0)FIN().fyAcc.rev+=net;else FIN().fyAcc.exp+=-net;
+    const o=T.own[id];o.net=(o.net||0)+net;tmExp(id,net>0?4:2);
+    const spec=TM_SPEC[TMP[id].spec].split(' ')[1];const line=`${net>0?'💰':'💸'} ${tmName(id)}が${spec}で ${net>0?'+':'−'}${jpn(Math.abs(net))}${big?'　'+big:''}`;
+    T.log.unshift({t:line,net});if(T.log.length>20)T.log.pop();
+    if(big||Math.abs(net)>=st*2.2)tmNews(line,net>0)})}
+function tmNews(t,good){let box=$('#tmTicker');if(!box){box=h('<div id="tmTicker"></div>');document.body.appendChild(box)}const e=h(`<div class="tmn ${good?'up':'dn'}">📰 ${t}</div>`);box.appendChild(e);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),500)},4200)}
+const _recT=record;record=function(game,bet,ret){_recT(game,bet,ret);if(bet<=0||!WR().on)return;tmGamble();save()};
+
+/* ---------- team battles (casino) against rival nations' teams ---------- */
+function rivalTeam(id){const N=NAT(id),k=NATIONS.indexOf(N);const ids=CPUS.map(c=>c.id);const lv=Math.min(20,1+k*2.5);let seed=k*7+3;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+  return [0,1,2].map(i=>{const c=ids[Math.floor(r()*ids.length)];return{id:c,pow:Math.round((50+lv*3+r()*20)*(.9+k*.05)),name:CPU[c].name}})}
+const tmPow=id=>tmCasino(id)+(id==='noir'?10:0);
+async function tmBattle(nid,stake){const T=TM();if(T.deck.length<3){toast('対抗戦には3人以上のチームが必要');return}if(!spend(stake))return;const N=NAT(nid),foe=rivalTeam(nid);const mine=T.deck.slice(0,3);const games=['dice','cards','roulette'].sort(()=>Math.random()-.5);
+  $('#modal').dataset.lock='1';showModal(`<div class="center"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px">TEAM BATTLE</div><h2 style="margin:4px 0">${natName()} vs ${N.e} ${N.n}</h2><div class="tb-score"><b id="tbA">0</b> - <b id="tbB">0</b></div><div id="tbRounds"></div><div id="tbEnd"></div></div>`);
+  let a=0,b=0;const raven=mine.includes('raven');AU.slam(1);await sleep(700);
+  for(let i=0;i<3;i++){const me=mine[i],fo=foe[i],g=games[i];const myP=tmPow(me)*(TMP[me].spec===g?1.25:1),foP=fo.pow*(raven?.9:1);const ms=myP*rnd(.6,1.4),fs=foP*rnd(.6,1.4),win=ms>fs;
+    const row=h(`<div class="tb-r"><span class="tb-av">${tmAv(me)}</span><b>${tmName(me)}</b><span class="tb-g">${TM_SPEC[g]}</span><b>${fo.name}</b><span class="tb-av">${avatarSVG(fo.id,CPU[fo.id].col,CPU[fo.id].kind)}</span><div class="tb-v"><span id="tbm${i}">…</span><span id="tbf${i}">…</span></div></div>`);$('#tbRounds').appendChild(row);AU.whoosh();
+    for(let k=0;k<10;k++){$(`#tbm${i}`).textContent=Math.round(rnd(20,140));$(`#tbf${i}`).textContent=Math.round(rnd(20,140));AU.tick();await sleep(70)}
+    $(`#tbm${i}`).textContent=Math.round(ms);$(`#tbf${i}`).textContent=Math.round(fs);win?a++:b++;row.classList.add(win?'w':'l');AU[win?'win':'lose']();$('#tbA').textContent=a;$('#tbB').textContent=b;tmExp(me,win?25:10);await sleep(700);if(a>=2||b>=2)break}
+  const won=a>b;let prize=0;if(won){prize=Math.floor(stake*2+NAT(nid).p*.01);T.wins[nid]=(T.wins[nid]||0)+1;dipHit(nid,8);achv('team1');if(Object.keys(T.wins).length>=NATIONS.length)achv('teamall')}
+  $('#tbEnd').innerHTML=`<div class="ev-t" style="color:${won?'#3dffa8':'#ff3d6e'};margin-top:8px">${won?'チームの勝利！':'チームの敗北…'}</div><p style="font-size:13px">${won?`賞金 <b class="neon-g">+${jpn(prize)} NOA</b>　${N.n}との関係 +8`:`賭け金 ${jpn(stake)} NOA を失った`}</p><button class="btn gold" id="tbOk" style="width:100%">OK</button>`;
+  if(won){lightning(innerWidth/2,innerHeight*.35,2,'#3dffa8');FX.confetti(80)}save();
+  $('#tbOk').onclick=e=>{delete $('#modal').dataset.lock;closeModal();if(prize)award(prize,e.target,{big:prize>=1e5});if(CUR==='team')VIEWS.team($('#view'))}}
+
+/* ---------- screen ---------- */
+VIEWS.team=function(v){const T=TM(),re=()=>VIEWS.team(v),tab=S.teamTab||'deck';
+  const card=(id,act)=>{const o=T.own[id],m=TMP[id],inDeck=T.deck.includes(id);return `<div class="tm-c ${inDeck?'on':''}" style="--c:${tmCol(id)}"><span class="tm-av">${tmAv(id)}</span><div style="flex:1;min-width:0"><b>${tmName(id)} ${o?`<span class="tm-lv">Lv${o.lv}</span>`:''}</b><small>「${m.t}」${m.td}</small>
+    <div class="tm-st"><span>運${tmStat(id,'luck')}</span><span>度胸${tmStat(id,'nerve')}</span><span>読み${tmStat(id,'read')}</span><span>統率${tmStat(id,'cmd')}</span><span>${TM_SPEC[m.spec]}</span></div>${o&&o.net?`<small>国庫への貢献 <b style="color:${o.net>=0?'#3dffa8':'#ff3d6e'}">${o.net>=0?'+':'−'}${jpn(Math.abs(o.net))}</b></small>`:''}</div>${act}</div>`};
+  let body='';
+  if(tab==='deck'){body=`<div class="fe-l">チーム（${T.deck.length}/4）　統率合計 ${Math.round(tmCmd())} → 軍の強さ ×${tmWarMult().toFixed(2)}</div>
+    ${T.deck.length?T.deck.map(id=>card(id,`<button class="btn ghost sm tmOut" data-id="${id}">外す</button>`)).join(''):'<div class="wr-calm">まだ誰もいない。「スカウト」でメンバーを迎えよう。</div>'}
+    <div class="fe-l">控え</div>${Object.keys(T.own).filter(id=>!T.deck.includes(id)).map(id=>card(id,`<button class="btn sm tmIn" data-id="${id}" ${T.deck.length>=4?'disabled':''}>入れる</button>`)).join('')||'<div class="dim" style="font-size:11px">控えはいない</div>'}
+    <div class="fe-l">📰 チームの賭け（直近）</div><div class="wd-news">${T.log.length?T.log.slice(0,10).map(x=>`<div style="color:${x.net>=0?'#9dffcf':'#ffa0b4'}">${x.t}</div>`).join(''):'<div class="dim">カジノで遊ぶと、チームの仲間も国庫の軍資金で賭けはじめる</div>'}</div>`}
+  if(tab==='scout'){body=`<p class="dim" style="font-size:11px">NOAを払ってメンバーをスカウトする。闇カジノの面々は、闇カジノの会員になると声をかけられる。</p>
+    ${TM_POOL.filter(m=>!T.own[m.id]).map(m=>{const lock=m.dark&&!S.darkMem;return card(m.id,lock?'<span class="dim" style="font-size:11px">🔒 闇</span>':`<button class="btn gold sm tmBuy" data-id="${m.id}" ${S.cr<m.cost?'disabled':''}>スカウト<br><small>${jpn(m.cost)}</small></button>`)}).join('')||'<div class="wr-calm">全員スカウト済み！</div>'}`}
+  if(tab==='vs'){const stakes=[1e4,1e5,1e6,1e7];body=`<p class="dim" style="font-size:11px">ライバル国家のチームと3本勝負。先に2勝したほうの勝ち。得意ゲームの回は力が1.25倍。勝てば賭け金の2倍＋賞金。</p>
+    ${NATIONS.map(N=>{const f=rivalTeam(N.id),fp=Math.round(f.reduce((a,x)=>a+x.pow,0)/3),mp=T.deck.length>=3?Math.round(T.deck.slice(0,3).reduce((a,id)=>a+tmPow(id),0)/3):0;return `<div class="tm-v" style="--c:${N.col}"><span style="font-size:24px">${N.e}</span><div style="flex:1;min-width:0"><b>${N.n}チーム</b><small>平均の力 ${fp}（あなた ${mp||'-'}）${T.wins[N.id]?`　勝利${T.wins[N.id]}回`:''}</small><div class="tm-vs">${f.map(x=>`<span class="tm-mini">${avatarSVG(x.id,CPU[x.id].col,CPU[x.id].kind)}</span>`).join('')}</div></div>
+      <select class="tm-sel" data-id="${N.id}">${stakes.map(s=>`<option value="${s}" ${S.cr<s?'disabled':''}>${jpn(s)}</option>`).join('')}</select><button class="btn red sm tmGo" data-id="${N.id}" ${T.deck.length<3?'disabled':''}>勝負</button></div>`}).join('')}`}
+  v.innerHTML=`<div class="wrap"><div class="gtop" style="padding:0 0 8px">${backBtn()}<div><div class="title neon-c">TEAM</div><div class="sub">チーム　仲間と賭け、仲間と戦う</div></div></div>
+   <div class="nt-tabs" style="grid-template-columns:repeat(3,1fr)">${[['deck','👥','チーム'],['scout','🤝','スカウト'],['vs','⚔','対抗戦']].map(([k,i,n])=>`<button class="nt-t ${tab===k?'on':''}" data-t="${k}">${i}<small>${n}</small></button>`).join('')}</div>${body}</div>`;
+  $$('.nt-t',v).forEach(b=>b.onclick=()=>{S.teamTab=b.dataset.t;re()});
+  $$('.tmOut',v).forEach(b=>b.onclick=()=>{T.deck=T.deck.filter(x=>x!==b.dataset.id);save();re()});
+  $$('.tmIn',v).forEach(b=>b.onclick=()=>{if(T.deck.length>=4)return;T.deck.push(b.dataset.id);save();AU.chip();re()});
+  $$('.tmBuy',v).forEach(b=>b.onclick=()=>{const m=TMP[b.dataset.id];if(!spend(m.cost))return;T.own[m.id]={lv:1,exp:0,net:0};if(T.deck.length<4)T.deck.push(m.id);save();AU.gacha(m.cost>=1e6?3:m.cost>=1e5?2:1);stamp('スカウト成功',{col:tmCol(m.id),sub:`${tmName(m.id)}がチームに加わった`,size:.9,shake:1.5});re()});
+  $$('.tmGo',v).forEach(b=>b.onclick=()=>{const s=+$(`.tm-sel[data-id="${b.dataset.id}"]`,v).value;tmBattle(b.dataset.id,s)})};
+ACH.push({id:'team1',name:'チームの初勝利',desc:'対抗戦で勝つ',rw:{t:3}},{id:'teamall',name:'最強チーム',desc:'8か国すべてのチームに勝つ',rw:{t:15}});
+/* entry points */
+const _dlTm=decorateLobby;decorateLobby=function(){_dlTm();const m=$('#mkLobby');if(m&&!$('#tmLobby'))m.insertAdjacentHTML('afterend',`<button class="wd-card" id="tmLobby" style="margin-top:8px" onclick="go('team')">👥 <b>チーム</b><span>${TM().deck.length?`${TM().deck.map(tmName).join('・')}`:'仲間をスカウトしよう'}</span><span class="dk-go">▶</span></button>`)};
 /* ================= v26: SAMPLED SOUND — real recorded-style SFX replace the oscillator beeps ================= */
 const SND={coin:4,chip:3,card:2,dice:2,tick:1,click:1,whoosh:1,win:1,big:1,lose:1,slam:1,heart:1,boom:1,rise:1,zap:1,gacha0:1,gacha1:1,gacha2:1,gacha3:1,reel:1};
 const SND_VOL={coin:.32,chip:.55,card:.45,dice:.6,tick:.28,click:.32,whoosh:.45,win:.7,big:.85,lose:.55,slam:.85,heart:.75,boom:.85,rise:.55,zap:.55,gacha0:.7,gacha1:.75,gacha2:.8,gacha3:.85,reel:.6};
