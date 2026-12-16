@@ -3411,7 +3411,7 @@ function darkRules(){showModal(`<h2 style="color:#ff5a4d">💀 闇カジノ「�
   <div class="rsec"><b>④ 金のない奴は叩き出す</b><p>入るには所持金100万NOA以上。10万NOAを切ったら表に戻される。ポーカー・ダイブ・ボス戦・大会は表だけ。</p></div>
   <p class="dim" style="font-size:11px">コツ：1回の賭けは所持金の数％に。×20以上で負けると、一撃で全部持っていかれる。</p>
   <button class="btn gold" style="width:100%;margin-top:8px" onclick="closeModal()">わかった</button>`)}
-function darkInvite(){S.darkInv=1;save();AU.heart();showModal(`<div class="center"><div style="font-size:48px">🎭</div><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px;margin-top:4px">INVITATION</div><h2 style="color:#ff5a4d;margin:6px 0">黒い封筒が届いた</h2>
+function darkInvite(){S.darkInv=1;save();AU.heart();showModal(`<div class="center"><img src="img/noir_1_s.webp" alt="" style="width:100%;max-height:220px;object-fit:cover;object-position:50% 25%;border-radius:12px;display:block"><div class="dim" style="font-family:var(--font-d);letter-spacing:.3em;font-size:10px;margin-top:4px">INVITATION</div><h2 style="color:#ff5a4d;margin:6px 0">黒い封筒が届いた</h2>
   <p style="font-size:13px;line-height:1.9;text-align:left">「BLACK会員様。<br>表のカジノの上限に、退屈しておられませんか。<br>この街の最下層に、<b style="color:#ffd36b">上限のない賭場</b>がございます。<br>レートは百倍。倍率は、天井知らず。<br>ご興味があれば――」<br><span class="dim">― 支配人 ノワール</span></p>
   <div class="kv" style="margin:8px 0"><div><small>入会金</small><b>${fmt(DARK_FEE)} NOA</b></div><div><small>入場条件</small><b>所持金100万〜</b></div></div>
   <div class="actions"><button class="btn ghost" onclick="closeModal()">今はやめておく</button><button class="btn red" id="dkJoin" style="flex:2">入会する</button></div></div>`);
@@ -3471,6 +3471,17 @@ Object.assign(EVENTS,{
     evModal(`<div style="font-size:54px">🎭</div><div class="ev-t" style="color:#ffd36b">仮面の大富豪</div><p>奥のVIP席から、仮面の人物がグラスを掲げた。<br>「君の張り方は面白い。<b>次の勝ち</b>、私が上乗せしよう」</p><div class="ev-n" style="color:#ffd36b">次に勝ったゲームの勝ち分 ×10</div><button class="btn gold" id="evOk" style="width:100%">光栄です</button>`);
     $('#evOk').onclick=()=>{S.luck={x:10,n:1};evClose();luckHud();stamp('パトロン',{col:'#ffd36b',sub:'次の勝ち分が10倍（闇倍率とも掛け算）',size:.9,shake:2})}}},
 });
+
+/* ---------- v18: Noir illustrations ---------- */
+Object.assign(IMGS,{noir_1:'img/noir_1.webp',noir_2:'img/noir_2.webp',noir_3:'img/noir_3.webp',noir_4:'img/noir_4.webp'});
+Object.assign(IMG_THUMB,{noir_1:'img/noir_1_s.webp',noir_2:'img/noir_2_s.webp',noir_3:'img/noir_3_s.webp',noir_4:'img/noir_4_s.webp'});
+const AV_IMG={noir:'img/noir_av.webp'};
+const _avD=avatarSVG;avatarSVG=function(seed,col,kind){return AV_IMG[seed]?`<img src="${AV_IMG[seed]}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%">`:_avD(seed,col,kind)};
+{const has=id=>!!(S.ach||{})[id];ALBUM.push({sec:'ノワール（闇カジノ）',dealer:'noir',items:[
+  {id:'noir_1',name:'ノワール「ようこそ、奈落へ」',open:()=>!!S.darkMem,cond:()=>'闇カジノに入会する'},
+  {id:'noir_2',name:'ノワール「面白い張り方だ」',open:()=>has('dark50'),cond:()=>'闇倍率×50以上で勝つ'},
+  {id:'noir_3',name:'ノワール「毒杯の余興」',open:()=>has('poison'),cond:()=>'毒杯を5杯すべて飲み干す'},
+  {id:'noir_4',name:'ノワール「玉座の夜」',open:()=>has('dark1b'),cond:()=>'所持金10億NOAに到達'}]})}
 /* ================= v17: NATIONS AT WAR — army, walls, bonds, civil war ================= */
 const NATIONS=[
   {id:'tide',n:'海賊連合ブラックタイド',e:'☠️',col:'#9aa6c8',p:3e4,d:'海を荒らす無法者の寄せ集め。まずはここから。'},
