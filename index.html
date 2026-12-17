@@ -4485,4 +4485,13 @@ function hpBankFix(){try{if(!S.hpFix5)return;if(S.hpFix6){if(!S.hpFix7){S.hpFix7
   const b0=S.bank||0,v0=typeof pVal==='function'?pVal():0;S.bank=Math.floor(b0*.1);hpCutStocks(.1);hpCutVault();const cut=(b0-S.bank)+(v0-(typeof pVal==='function'?pVal():0));save();
   if(cut>0)setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">🏦</div><h2>HOT POT 是正（銀行・株）</h2><p style="font-size:13px;line-height:1.8">回収の取りこぼしがありました。<br>銀行預金と保有株も<b class="neon-r">10分の1</b>に回収されます。</p><p style="font-size:15px">回収額 <b class="neon-r">−${fmt(cut)} NOA</b><br>預金残高 <b class="neon-g">${fmt(S.bank)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),1800)}catch(e){}}
 setTimeout(hotPotFix,2500);setTimeout(hpBankFix,2700);setTimeout(hpVaultFix,2900);
+
+/* one-time account reset for HOT POT profiteers: total assets -> 1.1億 */
+function hpReset(){try{if(S.hpFix9||!S.hpFix)return;const q=S.stats&&S.stats.poker;if(!q||!(q.net>0)){S.hpFix9=1;save();return}
+  const T=110000000,w=S.war,sv=typeof pVal==='function'?pVal():0,tot=S.cr+(S.bank||0)+(w&&w.vault||0)+sv;S.hpFix9=1;if(tot<=T){save();return}
+  S.cr=T;S.bank=0;if(w){w.vault=0;if(w.fin){const g=Math.max(5000,Math.round(T*.03));w.fin.gdp=g;if(w.fin.fyAcc){w.fin.fyAcc.g0=g;w.fin.fyAcc.inv=0}}}
+  try{const m=MK();m.hold={}}catch(e){}S.peak=T;save();WAL.set(S.cr,{dur:900});try{if(!GAMES[CUR])go(CUR)}catch(e){}
+  setTimeout(()=>showModal(`<div class="center"><div style="font-size:46px">♻️</div><h2>アカウント調整</h2><p style="font-size:13px;line-height:1.8">HOT POTで膨らんだ資産を整理しました。<br>手持ち・預金・国庫・株をまとめて<b class="neon-g">1.1億 NOA</b>にそろえ、国のGDPも資産に見合う額に戻しました。</p><p style="font-size:15px">調整前 <b class="neon-r">${fmt(tot)} NOA</b><br>調整後 <b class="neon-g">${fmt(S.cr)} NOA</b></p><button class="btn" onclick="closeModal()">了解</button></div>`),3200)}catch(e){}}
+setTimeout(hpReset,3300);
+const _asHR=applyState;applyState=function(j,r){_asHR(j,r);if(j&&!j.hpFix9)setTimeout(hpReset,1400)};
 </script></body></html>
